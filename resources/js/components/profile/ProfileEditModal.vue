@@ -5,7 +5,6 @@
     size="lg"
     content-class="rounded-3xl"
     @update:is-open="emit('update:isOpen', $event)"
-    @close="handleClose"
   >
     <template #body>
       <p class="mb-6 text-sm text-gray-500 dark:text-gray-400 lg:mb-7">
@@ -78,7 +77,7 @@ import BaseInput from '@/components/base/BaseInput.vue'
 import BaseButton from '@/components/base/BaseButton.vue'
 import BaseLabel from '@/components/base/BaseLabel.vue'
 
-interface ProfileFormData {
+export interface ProfileFormData {
   firstName: string
   lastName: string
   email: string

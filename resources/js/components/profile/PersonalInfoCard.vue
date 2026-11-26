@@ -7,30 +7,11 @@
             Personal Information
           </h4>
           <div class="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-7 2xl:gap-x-32">
-            <div>
-              <p class="mb-2 text-xs leading-normal text-gray-500 dark:text-gray-400">First Name</p>
-              <p class="text-sm font-medium text-gray-800 dark:text-white/90">Musharof</p>
-            </div>
-            <div>
-              <p class="mb-2 text-xs leading-normal text-gray-500 dark:text-gray-400">Last Name</p>
-              <p class="text-sm font-medium text-gray-800 dark:text-white/90">Chowdhury</p>
-            </div>
-            <div>
-              <p class="mb-2 text-xs leading-normal text-gray-500 dark:text-gray-400">
-                Email address
-              </p>
-              <p class="text-sm font-medium text-gray-800 dark:text-white/90">
-                randomuser@pimjo.com
-              </p>
-            </div>
-            <div>
-              <p class="mb-2 text-xs leading-normal text-gray-500 dark:text-gray-400">Phone</p>
-              <p class="text-sm font-medium text-gray-800 dark:text-white/90">+09 363 398 46</p>
-            </div>
-            <div>
-              <p class="mb-2 text-xs leading-normal text-gray-500 dark:text-gray-400">Bio</p>
-              <p class="text-sm font-medium text-gray-800 dark:text-white/90">Team Manager</p>
-            </div>
+            <KeyValueDisplay label="First Name" :value="profileData.firstName" />
+            <KeyValueDisplay label="Last Name" :value="profileData.lastName" />
+            <KeyValueDisplay label="Email address" :value="profileData.email" />
+            <KeyValueDisplay label="Phone" :value="profileData.phone" />
+            <KeyValueDisplay label="Bio" :value="profileData.bio" />
           </div>
         </div>
         <button class="edit-button" @click="isProfileInfoModal = true">
@@ -48,13 +29,14 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, reactive } from 'vue'
 import EditIcon from '@/icons/EditIcon.vue'
-import ProfileEditModal from './ProfileEditModal.vue'
+import KeyValueDisplay from '@/components/shared/KeyValueDisplay.vue'
+import ProfileEditModal, { type ProfileFormData } from './ProfileEditModal.vue'
 
 const isProfileInfoModal = ref(false)
 
-const profileData = {
+const profileData = reactive<ProfileFormData>({
   firstName: 'Musharof',
   lastName: 'Chowdhury',
   email: 'randomuser@pimjo.com',
@@ -64,9 +46,9 @@ const profileData = {
   twitter: 'https://x.com/PimjoHQ',
   linkedin: 'https://www.linkedin.com/company/pimjo/posts/?feedView=all',
   instagram: 'https://instagram.com/PimjoHQ',
-}
+})
 
-const handleSave = (data: Record<string, string>) => {
-  // TODO: Implement save logic
+const handleSave = (data: ProfileFormData) => {
+  Object.assign(profileData, data)
 }
 </script>

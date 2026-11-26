@@ -18,7 +18,7 @@
               class="flex flex-col items-center gap-1 text-center xl:flex-row xl:gap-3 xl:text-left"
             >
               <p class="text-sm text-gray-500 dark:text-gray-400">Team Manager</p>
-              <div class="hidden h-3.5 w-px bg-gray-300 dark:bg-gray-700 xl:block" />
+              <BaseVerticalDivider height="sm" class-name="hidden h-3.5 xl:block" />
               <p class="text-sm text-gray-500 dark:text-gray-400">Arizona, United States</p>
             </div>
           </div>
@@ -59,16 +59,17 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, reactive } from 'vue'
+import BaseVerticalDivider from '@/components/base/BaseVerticalDivider.vue'
 import FacebookIcon from '@/icons/FacebookIcon.vue'
 import XLogoIcon from '@/icons/XLogoIcon.vue'
 import LinkedInIcon from '@/icons/LinkedInIcon.vue'
 import EditIcon from '@/icons/EditIcon.vue'
-import ProfileEditModal from './ProfileEditModal.vue'
+import ProfileEditModal, { type ProfileFormData } from './ProfileEditModal.vue'
 
 const isProfileInfoModal = ref(false)
 
-const profileData = {
+const profileData = reactive<ProfileFormData>({
   firstName: 'Musharof',
   lastName: 'Chowdhury',
   email: 'randomuser@pimjo.com',
@@ -78,9 +79,9 @@ const profileData = {
   twitter: 'https://x.com/PimjoHQ',
   linkedin: 'https://www.linkedin.com/company/pimjo/posts/?feedView=all',
   instagram: 'https://instagram.com/PimjoHQ',
-}
+})
 
-const handleSave = (data: Record<string, string>) => {
-  // TODO: Implement save logic
+const handleSave = (data: ProfileFormData) => {
+  Object.assign(profileData, data)
 }
 </script>
