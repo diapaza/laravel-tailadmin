@@ -1,3 +1,5 @@
+import type { Component } from 'vue'
+
 export interface User {
   id: number
   name: string
@@ -60,7 +62,7 @@ export interface CalendarEvent {
 export interface MenuItem {
   name: string
   path?: string
-  icon?: React.ComponentType
+  icon?: Component
   new?: boolean
   pro?: boolean
 }
@@ -68,7 +70,7 @@ export interface MenuItem {
 export interface MenuGroup {
   title: string
   items: Array<{
-    icon?: any
+    icon?: Component
     name: string
     path?: string
     subItems?: Array<{

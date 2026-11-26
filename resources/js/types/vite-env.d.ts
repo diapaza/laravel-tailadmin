@@ -14,3 +14,24 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv
 }
+
+declare module 'dropzone' {
+  interface DropzoneOptions {
+    url?: string
+    thumbnailWidth?: number
+    maxFilesize?: number
+    acceptedFiles?: string
+    headers?: Record<string, string>
+    dictDefaultMessage?: string
+    init?: (this: Dropzone) => void
+  }
+
+  class Dropzone {
+    static autoDiscover: boolean
+    constructor(element: string | HTMLElement, options?: DropzoneOptions)
+    on(event: string, listener: (...args: unknown[]) => void): void
+    destroy(): void
+  }
+
+  export default Dropzone
+}
