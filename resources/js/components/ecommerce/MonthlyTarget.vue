@@ -26,10 +26,13 @@
             <VueApexCharts type="radialBar" height="330" :options="chartOptions" :series="series" />
           </div>
         </div>
-        <span
-          class="absolute left-1/2 top-[85%] -translate-x-1/2 -translate-y-[85%] rounded-full bg-success-50 px-3 py-1 text-xs font-medium text-success-600 dark:bg-success-500/15 dark:text-success-500"
-          >+10%</span
+        <BaseBadge
+          color="success"
+          size="sm"
+          class-name="absolute left-1/2 top-[85%] -translate-x-1/2 -translate-y-[85%] px-3 py-1"
         >
+          +10%
+        </BaseBadge>
       </div>
       <p class="mx-auto mt-1.5 w-full max-w-[380px] text-center text-sm text-gray-500 sm:text-base">
         You earn $3287 today, it's higher than last month. Keep up your good work!
@@ -49,7 +52,7 @@
         </p>
       </div>
 
-      <div class="w-px bg-gray-200 h-7 dark:bg-gray-800"></div>
+      <BaseVerticalDivider height="md" />
 
       <div>
         <p class="mb-1 text-center text-gray-500 text-theme-xs dark:text-gray-400 sm:text-sm">
@@ -63,7 +66,7 @@
         </p>
       </div>
 
-      <div class="w-px bg-gray-200 h-7 dark:bg-gray-800"></div>
+      <BaseVerticalDivider height="md" />
 
       <div>
         <p class="mb-1 text-center text-gray-500 text-theme-xs dark:text-gray-400 sm:text-sm">
@@ -81,15 +84,19 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { computed } from 'vue'
+import VueApexCharts from 'vue3-apexcharts'
+import type { ApexOptions } from 'apexcharts'
+import BaseBadge from '@/components/base/BaseBadge.vue'
+import BaseVerticalDivider from '@/components/base/BaseVerticalDivider.vue'
 import DropdownMenu from '../shared/DropdownMenu.vue'
 import HorizontalDots from '@/icons/HorizontalDots.vue'
 import TrendArrowIcon from '@/icons/TrendArrowIcon.vue'
+
 const menuItems = [
-  { label: 'View More', onClick: () => console.log('View More clicked') },
-  { label: 'Delete', onClick: () => console.log('Delete clicked') },
+  { label: 'View More', onClick: () => {} },
+  { label: 'Delete', onClick: () => {} },
 ]
-import VueApexCharts from 'vue3-apexcharts'
 
 const props = defineProps({
   value: {
@@ -100,7 +107,7 @@ const props = defineProps({
 
 const series = computed(() => [props.value])
 
-const chartOptions = {
+const chartOptions: ApexOptions = {
   colors: ['#465FFF'],
   chart: {
     fontFamily: 'Outfit, sans-serif',

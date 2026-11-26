@@ -50,9 +50,9 @@ export function createBarChartOptions(options: BarChartOptions = {}): ApexOption
       position: 'top',
       horizontalAlign: 'left',
       fontFamily: 'Outfit',
-      markers: { radius: 99 },
+      markers: { shape: 'circle' },
     },
-    yaxis: { title: false },
+    yaxis: { title: { text: undefined } },
     grid: {
       yaxis: { lines: { show: true } },
     },
@@ -94,8 +94,8 @@ export function createAreaChartOptions(options: AreaChartOptions = {}): ApexOpti
       toolbar: { show: showToolbar },
     },
     fill: {
+      type: showGradient ? 'gradient' : 'solid',
       gradient: {
-        enabled: showGradient,
         opacityFrom: 0.55,
         opacityTo: 0,
       },
@@ -105,7 +105,6 @@ export function createAreaChartOptions(options: AreaChartOptions = {}): ApexOpti
       width: [2, 2],
     },
     markers: { size: 0 },
-    labels: { show: false, position: 'top' },
     grid: {
       xaxis: { lines: { show: false } },
       yaxis: { lines: { show: true } },
