@@ -1,26 +1,18 @@
 <template>
-  <BaseModal v-model:isOpen="state.isOpen" size="sm" @close="handleClose">
+  <BaseModal v-model:is-open="state.isOpen" size="sm" @close="handleClose">
     <template #body>
       <div class="flex flex-col items-center text-center">
-        <div
-          v-if="iconComponent"
-          class="flex size-14 items-center justify-center rounded-full"
-          :class="iconBgClass"
-        >
-          <component :is="iconComponent" class="size-7" :class="iconColorClass" />
-        </div>
+        <AnimatedDialogIcon
+          v-if="state.icon"
+          :key="`${state.isOpen}-${state.icon}`"
+          :type="state.icon"
+        />
 
-        <h3
-          v-if="state.title"
-          class="mt-4 text-lg font-semibold text-gray-800 dark:text-white/90"
-        >
+        <h3 v-if="state.title" class="mt-4 text-lg font-semibold text-gray-800 dark:text-white/90">
           {{ state.title }}
         </h3>
 
-        <p
-          v-if="state.description"
-          class="mt-2 text-sm text-gray-500 dark:text-gray-400"
-        >
+        <p v-if="state.description" class="mt-2 text-sm text-gray-500 dark:text-gray-400">
           {{ state.description }}
         </p>
 
@@ -61,48 +53,13 @@
 <script setup lang="ts">
 import { ref, computed, watch, nextTick } from 'vue'
 import BaseModal from '@/components/base/BaseModal.vue'
+import AnimatedDialogIcon from '@/components/shared/AnimatedDialogIcon.vue'
 import { useDialog } from '@/composables/useDialog'
-import {
-  WarningIcon,
-  SuccessIcon,
-  ErrorIcon,
-  InfoCircleIcon,
-  QuestionIcon,
-} from '@/icons'
-import type { Component } from 'vue'
 
 const { state, close } = useDialog()
 
 const inputValue = ref('')
 const inputRef = ref<HTMLInputElement | null>(null)
-
-const iconMap: Record<string, Component> = {
-  warning: WarningIcon,
-  success: SuccessIcon,
-  error: ErrorIcon,
-  info: InfoCircleIcon,
-  question: QuestionIcon,
-}
-
-const iconBgMap: Record<string, string> = {
-  warning: 'bg-warning-50 dark:bg-warning-500/15',
-  error: 'bg-error-50 dark:bg-error-500/15',
-  success: 'bg-success-50 dark:bg-success-500/15',
-  info: 'bg-blue-light-50 dark:bg-blue-light-500/15',
-  question: 'bg-brand-50 dark:bg-brand-500/15',
-}
-
-const iconColorMap: Record<string, string> = {
-  warning: 'text-warning-500',
-  error: 'text-error-500',
-  success: 'text-success-500',
-  info: 'text-blue-light-500',
-  question: 'text-brand-500',
-}
-
-const iconComponent = computed(() => (state.icon ? iconMap[state.icon] : null))
-const iconBgClass = computed(() => (state.icon ? iconBgMap[state.icon] : ''))
-const iconColorClass = computed(() => (state.icon ? iconColorMap[state.icon] : ''))
 
 const confirmBtnClass = computed(() =>
   state.destructive
@@ -110,12 +67,15 @@ const confirmBtnClass = computed(() =>
     : 'bg-brand-500 hover:bg-brand-600 disabled:bg-brand-300',
 )
 
-watch(() => state.isOpen, (open) => {
-  if (open) {
-    inputValue.value = state.initialValue
-    nextTick(() => inputRef.value?.focus())
-  }
-})
+watch(
+  () => state.isOpen,
+  (open) => {
+    if (open) {
+      inputValue.value = state.initialValue
+      nextTick(() => inputRef.value?.focus())
+    }
+  },
+)
 
 function handleConfirm() {
   if (state.type === 'prompt') {
