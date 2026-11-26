@@ -81,14 +81,12 @@ layer(base);
   --color-gray-950: #0c111d;
   --color-gray-dark: #1a2231;
 
-  --color-navy-100: #edf4fc;
-  --color-navy-200: #d6e6f8;
-  --color-navy-300: #a6c4e8;
-  --color-navy-600: #3d6ba8;
-  --color-navy-700: #2e568c;
-  --color-navy-800: #244573;
-  --color-navy-900: #1b365d;
-  --color-navy-950: #13274a;
+  --color-sidebar-bg: #1d2d44;
+  --color-sidebar-bg-dark: #152236;
+  --color-sidebar-hover: #273c59;
+  --color-sidebar-border: #2a4060;
+  --color-sidebar-text: #d8e2ef;
+  --color-sidebar-muted: #93a7c2;
 
   --color-orange-25: #fffaf5;
   --color-orange-50: #fff6ed;
@@ -207,23 +205,23 @@ layer(base);
 }
 
 @utility menu-item-active {
-  @apply bg-brand-500/20 text-white;
+  @apply bg-white/10 text-white;
 }
 
 @utility menu-item-inactive {
-  @apply text-navy-200 hover:bg-navy-800 hover:text-white;
+  @apply text-sidebar-text hover:bg-sidebar-hover hover:text-white;
 }
 
 @utility menu-item-icon {
-  @apply text-navy-300 group-hover:text-white;
+  @apply text-sidebar-muted group-hover:text-white;
 }
 
 @utility menu-item-icon-active {
-  @apply text-brand-300;
+  @apply text-white;
 }
 
 @utility menu-item-icon-inactive {
-  @apply text-navy-300 group-hover:text-white;
+  @apply text-sidebar-muted group-hover:text-white;
 }
 
 @utility menu-item-arrow {
@@ -231,11 +229,11 @@ layer(base);
 }
 
 @utility menu-item-arrow-active {
-  @apply rotate-180 text-brand-300;
+  @apply rotate-180 text-white;
 }
 
 @utility menu-item-arrow-inactive {
-  @apply text-navy-300 group-hover:text-white;
+  @apply text-sidebar-muted group-hover:text-white;
 }
 
 @utility menu-dropdown-item {
@@ -243,11 +241,11 @@ layer(base);
 }
 
 @utility menu-dropdown-item-active {
-  @apply bg-brand-500/20 text-white;
+  @apply bg-white/10 text-white;
 }
 
 @utility menu-dropdown-item-inactive {
-  @apply text-navy-200 hover:bg-navy-800 hover:text-white;
+  @apply text-sidebar-text hover:bg-sidebar-hover hover:text-white;
 }
 
 @utility menu-dropdown-badge {
