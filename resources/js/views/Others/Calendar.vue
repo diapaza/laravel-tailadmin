@@ -1,6 +1,6 @@
 <template>
   <AdminLayout>
-    <PageBreadcrumb :pageTitle="currentPageTitle" />
+    <PageBreadcrumb :page-title="currentPageTitle" />
     <div
       class="rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-white/[0.03]"
     >
@@ -9,7 +9,13 @@
       </div>
 
       <!-- Modal -->
-      <BaseModal v-model:isOpen="isOpen" :title="selectedEvent ? 'Edit Event' : 'Add Event'" size="lg" contentClass="rounded-3xl" @close="resetModalFields">
+      <BaseModal
+        v-model:is-open="isOpen"
+        :title="selectedEvent ? 'Edit Event' : 'Add Event'"
+        size="lg"
+        content-class="rounded-3xl"
+        @close="resetModalFields"
+      >
         <template #body>
           <p class="text-sm text-gray-500 dark:text-gray-400">
             Plan your next big moment: schedule or edit an event to stay on track
@@ -18,69 +24,39 @@
           <div class="mt-8">
             <div>
               <BaseLabel label="Event Title" />
-              <input
-                v-model="eventTitle"
-                type="text"
-                class="dark:bg-dark-900 h-11 w-full rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 text-sm text-gray-800 shadow-theme-xs placeholder:text-gray-400 focus:border-brand-300 focus:outline-hidden focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-white/30 dark:focus:border-brand-800"
-              />
+              <BaseInput v-model="eventTitle" type="text" />
             </div>
 
             <div class="mt-6">
-              <label class="block mb-4 text-sm font-medium text-gray-700 dark:text-gray-400">
-                Event Color
-              </label>
-              <div class="flex flex-wrap items-center gap-4 sm:gap-5">
-                <div v-for="(value, key) in calendarsEvents" :key="key" class="n-chk">
-                  <div :class="`form-check form-check-${value} form-check-inline`">
-                    <label
-                      class="flex items-center text-sm text-gray-700 form-check-label dark:text-gray-400"
-                      :for="`modal${key}`"
-                    >
-                      <span class="relative">
-                        <input
-                          type="radio"
-                          :name="'event-level'"
-                          :value="key"
-                          :id="`modal${key}`"
-                          v-model="eventLevel"
-                          class="sr-only form-check-input"
-                        />
-                        <span
-                          class="flex items-center justify-center w-5 h-5 mr-2 border border-gray-300 rounded-full box dark:border-gray-700"
-                        >
-                          <span class="w-2 h-2 bg-white rounded-full dark:bg-transparent"></span>
-                        </span>
-                      </span>
-                      {{ key }}
-                    </label>
-                  </div>
-                </div>
-              </div>
+              <BaseLabel label="Event Color" />
+              <BaseRadio
+                v-model="eventLevel"
+                name="event-level"
+                :options="eventColorOptions"
+                class-name="!space-y-0 flex flex-wrap items-center gap-4 sm:gap-5"
+                option-class="text-gray-700 dark:text-gray-400"
+              />
             </div>
 
             <div class="mt-6">
               <BaseLabel label="Enter Start Date" />
-              <input
-                v-model="eventStartDate"
-                type="date"
-                class="dark:bg-dark-900 h-11 w-full appearance-none rounded-lg border border-gray-300 bg-transparent bg-none px-4 py-2.5 pl-4 pr-11 text-sm text-gray-800 shadow-theme-xs placeholder:text-gray-400 focus:border-brand-300 focus:outline-hidden focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-white/30 dark:focus:border-brand-800"
-              />
+              <BaseInput v-model="eventStartDate" type="date" />
             </div>
 
             <div class="mt-6">
               <BaseLabel label="Enter End Date" />
-              <input
-                v-model="eventEndDate"
-                type="date"
-                class="dark:bg-dark-900 h-11 w-full appearance-none rounded-lg border border-gray-300 bg-transparent bg-none px-4 py-2.5 pl-4 pr-11 text-sm text-gray-800 shadow-theme-xs placeholder:text-gray-400 focus:border-brand-300 focus:outline-hidden focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-white/30 dark:focus:border-brand-800"
-              />
+              <BaseInput v-model="eventEndDate" type="date" />
             </div>
           </div>
         </template>
         <template #actions>
-          <BaseButton variant="outline" @click="closeModal">Close</BaseButton>
-          <BaseButton variant="primary" @click="handleAddOrUpdateEvent">{{ selectedEvent ? 'Update Changes' : 'Add Event' }}</BaseButton>
-          <BaseButton v-if="selectedEvent" variant="danger" @click="handleDeleteEvent">Delete Event</BaseButton>
+          <BaseButton variant="outline" @click="closeModal"> Close </BaseButton>
+          <BaseButton variant="primary" @click="handleAddOrUpdateEvent">
+            {{ selectedEvent ? 'Update Changes' : 'Add Event' }}
+          </BaseButton>
+          <BaseButton v-if="selectedEvent" variant="danger" @click="handleDeleteEvent">
+            Delete Event
+          </BaseButton>
         </template>
       </BaseModal>
     </div>
@@ -88,34 +64,54 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import AdminLayout from '@/components/layout/AdminLayout.vue'
 import PageBreadcrumb from '@/components/shared/PageBreadcrumb.vue'
 import BaseModal from '@/components/base/BaseModal.vue'
 import BaseButton from '@/components/base/BaseButton.vue'
 import BaseLabel from '@/components/base/BaseLabel.vue'
+import BaseInput from '@/components/base/BaseInput.vue'
+import BaseRadio from '@/components/base/BaseRadio.vue'
 import FullCalendar from '@fullcalendar/vue3'
 import dayGridPlugin from '@fullcalendar/daygrid'
 import timeGridPlugin from '@fullcalendar/timegrid'
 import interactionPlugin from '@fullcalendar/interaction'
+import type {
+  CalendarOptions,
+  DateSelectArg,
+  EventClickArg,
+  EventContentArg,
+  EventInput,
+} from '@fullcalendar/core'
+
+interface CalendarEventItem extends EventInput {
+  id: string
+  title: string
+  start: string
+  end?: string
+  allDay?: boolean
+  extendedProps: {
+    calendar: string
+  }
+}
 
 const currentPageTitle = ref('Calendar')
 
-const calendarRef = ref(null)
+const calendarRef = ref<InstanceType<typeof FullCalendar> | null>(null)
 const isOpen = ref(false)
-const selectedEvent = ref(null)
+const selectedEvent = ref<{ id: string } | null>(null)
 const eventTitle = ref('')
 const eventStartDate = ref('')
 const eventEndDate = ref('')
-const eventLevel = ref('')
-const events = ref([])
+const eventLevel = ref('Primary')
+const events = ref<CalendarEventItem[]>([])
 
-const calendarsEvents = reactive({
-  Danger: 'danger',
-  Success: 'success',
-  Primary: 'primary',
-  Warning: 'warning',
-})
+const eventColorOptions = [
+  { value: 'Danger', label: 'Danger' },
+  { value: 'Success', label: 'Success' },
+  { value: 'Primary', label: 'Primary' },
+  { value: 'Warning', label: 'Warning' },
+]
 
 onMounted(() => {
   events.value = [
@@ -154,32 +150,32 @@ const resetModalFields = () => {
   eventTitle.value = ''
   eventStartDate.value = ''
   eventEndDate.value = ''
-  eventLevel.value = ''
+  eventLevel.value = 'Primary'
   selectedEvent.value = null
 }
 
-const handleDateSelect = (selectInfo) => {
+const handleDateSelect = (selectInfo: DateSelectArg) => {
   resetModalFields()
   eventStartDate.value = selectInfo.startStr
   eventEndDate.value = selectInfo.endStr || selectInfo.startStr
   openModal()
 }
 
-const handleEventClick = (clickInfo) => {
+const handleEventClick = (clickInfo: EventClickArg) => {
   const event = clickInfo.event
-  selectedEvent.value = event
+  selectedEvent.value = { id: event.id }
   eventTitle.value = event.title
   eventStartDate.value = event.start?.toISOString().split('T')[0] || ''
   eventEndDate.value = event.end?.toISOString().split('T')[0] || ''
-  eventLevel.value = event.extendedProps.calendar
+  eventLevel.value = (event.extendedProps.calendar as string) || 'Primary'
   openModal()
 }
 
 const handleAddOrUpdateEvent = () => {
   if (selectedEvent.value) {
-    // Update existing event
+    const selectedId = selectedEvent.value.id
     events.value = events.value.map((event) =>
-      event.id === selectedEvent.value.id
+      event.id === selectedId
         ? {
             ...event,
             title: eventTitle.value,
@@ -190,8 +186,7 @@ const handleAddOrUpdateEvent = () => {
         : event,
     )
   } else {
-    // Add new event
-    const newEvent = {
+    const newEvent: CalendarEventItem = {
       id: Date.now().toString(),
       title: eventTitle.value,
       start: eventStartDate.value,
@@ -203,27 +198,36 @@ const handleAddOrUpdateEvent = () => {
   }
   closeModal()
 }
+
 const handleDeleteEvent = () => {
   if (selectedEvent.value) {
-    events.value = events.value.filter((event) => event.id !== selectedEvent.value.id)
+    const selectedId = selectedEvent.value.id
+    events.value = events.value.filter((event) => event.id !== selectedId)
     closeModal()
   }
 }
 
-const renderEventContent = (eventInfo) => {
-  const colorClass = `fc-bg-${eventInfo.event.extendedProps.calendar.toLowerCase()}`
-  return {
-    html: `
-      <div class="event-fc-color flex fc-event-main ${colorClass} p-1 rounded-sm">
-        <div class="fc-daygrid-event-dot"></div>
-        <div class="fc-event-time">${eventInfo.timeText}</div>
-        <div class="fc-event-title">${eventInfo.event.title}</div>
-      </div>
-    `,
-  }
+const renderEventContent = (eventInfo: EventContentArg) => {
+  const calendar = String(eventInfo.event.extendedProps.calendar || 'primary').toLowerCase()
+  const container = document.createElement('div')
+  container.className = `event-fc-color flex fc-event-main fc-bg-${calendar} p-1 rounded-sm`
+
+  const dot = document.createElement('div')
+  dot.className = 'fc-daygrid-event-dot'
+
+  const time = document.createElement('div')
+  time.className = 'fc-event-time'
+  time.textContent = eventInfo.timeText
+
+  const title = document.createElement('div')
+  title.className = 'fc-event-title'
+  title.textContent = eventInfo.event.title
+
+  container.append(dot, time, title)
+  return { domNodes: [container] }
 }
 
-const calendarOptions = reactive({
+const calendarOptions = computed<CalendarOptions>(() => ({
   plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin],
   initialView: 'dayGridMonth',
   headerToolbar: {
@@ -231,7 +235,7 @@ const calendarOptions = reactive({
     center: 'title',
     right: 'dayGridMonth,timeGridWeek,timeGridDay',
   },
-  events: events,
+  events: events.value,
   selectable: true,
   select: handleDateSelect,
   eventClick: handleEventClick,
@@ -242,5 +246,5 @@ const calendarOptions = reactive({
       click: openModal,
     },
   },
-})
+}))
 </script>

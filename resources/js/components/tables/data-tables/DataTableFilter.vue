@@ -2,12 +2,12 @@
   <div>
     <div class="mb-4 flex items-center gap-3">
       <BaseLabel label-for="data-table-search" label="Search" />
-      <input
+      <BaseInput
         id="data-table-search"
         v-model="search"
         type="text"
         placeholder="Search..."
-        class="h-11 w-full max-w-sm rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 text-sm text-gray-800 shadow-theme-xs placeholder:text-gray-400 focus:border-brand-300 focus:outline-hidden focus:ring-3 focus:ring-brand-500/10 dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-white/30"
+        class-name="max-w-sm"
       />
     </div>
     <BaseDataTable v-model:global-filter="search" :columns="columns" :data="data" :page-size="5" />
@@ -17,6 +17,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import BaseLabel from '@/components/base/BaseLabel.vue'
+import BaseInput from '@/components/base/BaseInput.vue'
 import BaseDataTable from '@/components/base/BaseDataTable.vue'
 import { columns } from './data-table-demo'
 import type { User } from './data-table-demo'

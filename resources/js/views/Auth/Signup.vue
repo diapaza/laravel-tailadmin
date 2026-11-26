@@ -10,8 +10,7 @@
     <form @submit.prevent="handleSubmit">
       <div class="space-y-5">
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-          <div class="sm:col-span-1">
-            <BaseLabel label-for="fname" label="First Name" required />
+          <BaseFormField label="First Name" label-for="fname" required class="sm:col-span-1">
             <BaseInput
               id="fname"
               v-model="firstName"
@@ -19,9 +18,8 @@
               name="fname"
               placeholder="Enter your first name"
             />
-          </div>
-          <div class="sm:col-span-1">
-            <BaseLabel label-for="lname" label="Last Name" required />
+          </BaseFormField>
+          <BaseFormField label="Last Name" label-for="lname" required class="sm:col-span-1">
             <BaseInput
               id="lname"
               v-model="lastName"
@@ -29,11 +27,10 @@
               name="lname"
               placeholder="Enter your last name"
             />
-          </div>
+          </BaseFormField>
         </div>
 
-        <div>
-          <BaseLabel label-for="email" label="Email" required />
+        <BaseFormField label="Email" label-for="email" required>
           <BaseInput
             id="email"
             v-model="email"
@@ -41,24 +38,11 @@
             name="email"
             placeholder="Enter your email"
           />
-        </div>
+        </BaseFormField>
 
-        <div>
-          <BaseLabel label-for="password" label="Password" required />
-          <BaseInput
-            id="password"
-            v-model="password"
-            :type="showPassword ? 'text' : 'password'"
-            placeholder="Enter your password"
-          >
-            <template #append>
-              <span class="cursor-pointer" @click="togglePasswordVisibility">
-                <EyeOffIcon v-if="!showPassword" class="fill-gray-500 dark:fill-gray-400" />
-                <EyeIcon v-else class="fill-gray-500 dark:fill-gray-400" />
-              </span>
-            </template>
-          </BaseInput>
-        </div>
+        <BaseFormField label="Password" label-for="password" required>
+          <BasePasswordInput id="password" v-model="password" placeholder="Enter your password" />
+        </BaseFormField>
 
         <div>
           <BaseCheckbox v-model="agreeToTerms">
@@ -91,23 +75,17 @@ import { ref } from 'vue'
 import AuthLayout from '@/components/layout/AuthLayout.vue'
 import BaseSocialButton from '@/components/base/BaseSocialButton.vue'
 import BaseDivider from '@/components/base/BaseDivider.vue'
+import BaseFormField from '@/components/base/BaseFormField.vue'
 import BaseInput from '@/components/base/BaseInput.vue'
+import BasePasswordInput from '@/components/base/BasePasswordInput.vue'
 import BaseButton from '@/components/base/BaseButton.vue'
 import BaseCheckbox from '@/components/base/BaseCheckbox.vue'
-import BaseLabel from '@/components/base/BaseLabel.vue'
-import EyeIcon from '@/icons/EyeIcon.vue'
-import EyeOffIcon from '@/icons/EyeOffIcon.vue'
 
 const firstName = ref('')
 const lastName = ref('')
 const email = ref('')
 const password = ref('')
-const showPassword = ref(false)
 const agreeToTerms = ref(false)
-
-const togglePasswordVisibility = () => {
-  showPassword.value = !showPassword.value
-}
 
 const handleSubmit = () => {
   // TODO: Implement sign-up logic
