@@ -25,7 +25,6 @@
         >
           <HorizontalDots class="fill-current" />
         </button>
-        <SearchBar />
       </div>
 
       <div
@@ -49,7 +48,6 @@ import CloseIcon from '@/icons/CloseIcon.vue'
 import MenuIcon from '@/icons/MenuIcon.vue'
 import HorizontalDots from '@/icons/HorizontalDots.vue'
 import ThemeToggler from '../shared/ThemeToggler.vue'
-import SearchBar from './header/SearchBar.vue'
 import HeaderLogo from './header/HeaderLogo.vue'
 import NotificationMenu from './header/NotificationMenu.vue'
 import UserMenu from './header/UserMenu.vue'
