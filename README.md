@@ -1,59 +1,150 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel TailAdmin
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplicación SPA construida con **Laravel 12**, **Vue 3**, **TypeScript**, **Vite** y **Tailwind CSS v4**, basada en el diseño de TailAdmin.
 
-## About Laravel
+## Stack tecnológico
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Backend:** PHP `^8.2`, Laravel `^12.0`
+- **Frontend:** Vue `^3.5`, Vue Router `^5.1`, Pinia `^3.0`, TypeScript `^6.0`
+- **Estilos y build:** Tailwind CSS `^4.3`, Vite `^7.0`
+- **Base de datos por defecto:** SQLite
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Requisitos previos
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Asegúrate de tener instalados los siguientes programas antes de comenzar:
 
-## Learning Laravel
+- [Git](https://git-scm.com/)
+- [PHP >= 8.2](https://www.php.net/) (con extensiones comunes de Laravel y `pdo_sqlite`)
+- [Composer](https://getcomposer.org/)
+- [Node.js >= 20](https://nodejs.org/) y **npm**
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Descarga e instalación
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 1. Clonar el repositorio
 
-## Laravel Sponsors
+```bash
+git clone https://github.com/diapaza/laravel-tailadmin.git
+cd laravel-tailadmin
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 2. Instalar y configurar el proyecto
 
-### Premium Partners
+Puedes elegir entre la **instalación rápida** o la **instalación paso a paso**.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+#### Opción A: Instalación rápida (recomendada)
 
-## Contributing
+El proyecto incluye un script de Composer que instala dependencias de PHP y Node, crea el archivo `.env`, genera la `APP_KEY`, ejecuta las migraciones y compila los assets:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+composer setup
+```
 
-## Code of Conduct
+#### Opción B: Instalación manual paso a paso
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+1. Instalar dependencias de PHP:
 
-## Security Vulnerabilities
+   ```bash
+   composer install
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+2. Instalar dependencias de Node.js:
 
-## License
+   ```bash
+   npm install
+   ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+3. Crear el archivo de entorno `.env` a partir de `.env.example`:
+
+   - **Linux / macOS / Git Bash:**
+     ```bash
+     cp .env.example .env
+     ```
+   - **Windows (PowerShell):**
+     ```powershell
+     Copy-Item .env.example .env
+     ```
+
+4. Generar la clave de la aplicación:
+
+   ```bash
+   php artisan key:generate
+   ```
+
+5. Crear la base de datos SQLite (si no existe) y ejecutar las migraciones:
+
+   - **Linux / macOS / Git Bash:**
+     ```bash
+     touch database/database.sqlite
+     ```
+   - **Windows (PowerShell):**
+     ```powershell
+     New-Item -ItemType File -Path database/database.sqlite -Force
+     ```
+
+   Luego ejecuta:
+
+   ```bash
+   php artisan migrate
+   ```
+
+> **Nota:** Si prefieres usar MySQL o PostgreSQL, edita las variables `DB_*` en tu archivo `.env` antes de correr `php artisan migrate`.
+
+## Levantar el entorno de desarrollo
+
+### Opción A: Un solo comando (Laravel + Vite + Queue + Logs)
+
+```bash
+composer dev
+```
+
+Este comando ejecuta de forma concurrente:
+
+- `php artisan serve` (servidor Laravel)
+- `npm run dev` (servidor de desarrollo de Vite con HMR)
+- `php artisan queue:listen` (colas)
+- `php artisan pail` (visor de logs)
+
+### Opción B: En terminales separadas
+
+Si prefieres controlar cada servicio por separado, abre dos terminales en la raíz del proyecto:
+
+**Terminal 1 — Servidor Laravel:**
+
+```bash
+php artisan serve
+```
+
+**Terminal 2 — Servidor frontend (Vite / npm):**
+
+```bash
+npm run dev
+```
+
+Una vez levantados ambos servidores, abre la aplicación en tu navegador en:
+
+```text
+http://127.0.0.1:8000
+```
+
+## Compilar para producción
+
+Para generar los assets optimizados en `public/build`:
+
+```bash
+npm run build
+```
+
+## Otros comandos útiles
+
+| Acción                        | Comando             |
+| ----------------------------- | ------------------- |
+| Ejecutar pruebas (PHPUnit)    | `composer test`     |
+| Formatear código PHP (Pint)   | `./vendor/bin/pint` |
+| Verificar linter (ESLint)     | `npm run lint`      |
+| Corregir errores de linter    | `npm run lint:fix`  |
+| Formatear frontend (Prettier) | `npm run format`    |
+| Verificar tipos TypeScript    | `npm run typecheck` |
+
+## Licencia
+
+Este proyecto está bajo la licencia [MIT](https://opensource.org/licenses/MIT).
