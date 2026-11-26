@@ -2,22 +2,13 @@
   <div class="space-y-6">
     <div class="flex flex-wrap items-center gap-8">
       <!-- Default Checkbox -->
-      <label class="flex items-center text-sm font-medium text-gray-700 cursor-pointer select-none dark:text-gray-400">
-        <BaseCheckbox v-model="checkboxOne" />
-        <span class="ml-2">Default</span>
-      </label>
+      <BaseCheckbox v-model="checkboxOne" label="Default" />
 
       <!-- Checked Checkbox -->
-      <label class="flex items-center text-sm font-medium text-gray-700 cursor-pointer select-none dark:text-gray-400">
-        <BaseCheckbox v-model="checkboxTwo" />
-        <span class="ml-2">Checked</span>
-      </label>
+      <BaseCheckbox v-model="checkboxTwo" label="Checked" />
 
       <!-- Disabled Checkbox -->
-      <label class="flex items-center text-sm font-medium text-gray-300 cursor-pointer select-none dark:text-gray-700">
-        <BaseCheckbox v-model="checkboxThree" disabled />
-        <span class="ml-2">Disabled</span>
-      </label>
+      <BaseCheckbox v-model="checkboxThree" label="Disabled" disabled />
     </div>
   </div>
 </template>

@@ -3,11 +3,7 @@
     <!-- Normal Textarea -->
     <div>
       <BaseLabel label="Description" />
-      <BaseTextarea
-        v-model="normalDescription"
-        placeholder="Enter a description..."
-        rows="6"
-      />
+      <BaseTextarea v-model="normalDescription" placeholder="Enter a description..." :rows="6" />
     </div>
 
     <!-- Disabled Textarea -->
@@ -16,7 +12,7 @@
       <BaseTextarea
         v-model="disabledDescription"
         placeholder="Enter a description..."
-        rows="6"
+        :rows="6"
         disabled
       />
     </div>
@@ -27,7 +23,7 @@
       <BaseTextarea
         v-model="errorDescription"
         placeholder="Enter a description..."
-        rows="6"
+        :rows="6"
         state="error"
       />
       <p class="mt-1.5 text-theme-xs text-error-500">Please enter a message in the textarea.</p>

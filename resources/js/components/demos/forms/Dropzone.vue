@@ -1,8 +1,8 @@
 <template>
   <div class="file-uploader">
     <form
-      ref="dropzoneForm"
       :id="dropzoneId"
+      ref="dropzoneForm"
       :action="uploadUrl"
       class="border-gray-300 border-dashed dropzone rounded-xl bg-gray-50 p-7 hover:border-brand-500 dark:border-gray-700 dark:bg-gray-900 dark:hover:border-brand-500 lg:p-10"
     >
@@ -38,15 +38,18 @@ import Dropzone from 'dropzone'
 import 'dropzone/dist/dropzone.css'
 import UploadIcon from '@/icons/UploadIcon.vue'
 
-const props = withDefaults(defineProps<{
-  uploadUrl?: string
-}>(), {
-  uploadUrl: '/upload',
-})
+const props = withDefaults(
+  defineProps<{
+    uploadUrl?: string
+  }>(),
+  {
+    uploadUrl: '/upload',
+  },
+)
 
-const dropzoneForm = ref(null)
-const dropzoneId = `dropzone-${Math.random().toString(36).substr(2, 9)}`
-let dropzoneInstance = null
+const dropzoneForm = ref<HTMLFormElement | null>(null)
+const dropzoneId = `dropzone-${Math.random().toString(36).slice(2, 11)}`
+let dropzoneInstance: Dropzone | null = null
 
 onMounted(() => {
   Dropzone.autoDiscover = false
@@ -59,15 +62,9 @@ onMounted(() => {
     headers: { 'My-Awesome-Header': 'header value' },
     dictDefaultMessage: '',
     init: function () {
-      this.on('addedfile', (file) => {
-        console.log('A file has been added', file)
-      })
-      this.on('success', (file, response) => {
-        console.log('File successfully uploaded', file, response)
-      })
-      this.on('error', (file, error) => {
-        console.error('An error occurred during upload', file, error)
-      })
+      this.on('addedfile', () => {})
+      this.on('success', () => {})
+      this.on('error', () => {})
     },
   })
 })
