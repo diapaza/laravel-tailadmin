@@ -1,9 +1,6 @@
 <template>
   <div ref="dropdownRef" class="relative">
-    <button
-      class="relative flex items-center justify-center text-gray-500 transition-colors bg-white border border-gray-200 rounded-full hover:text-dark-900 h-11 w-11 hover:bg-gray-100 hover:text-gray-700 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
-      @click="toggleDropdown"
-    >
+    <button class="header-icon-button" @click="toggleDropdown">
       <span
         :class="{ hidden: !notifying, flex: notifying }"
         class="absolute right-0 top-0.5 z-1 h-2 w-2 rounded-full bg-orange-400"
@@ -23,9 +20,7 @@
         class="flex items-center justify-between pb-3 mb-3 border-b border-gray-100 dark:border-gray-800"
       >
         <h5 class="text-lg font-semibold text-gray-800 dark:text-white/90">Notification</h5>
-        <button class="text-gray-500 dark:text-gray-400" @click="closeDropdown">
-          <CloseIcon class="fill-current" />
-        </button>
+        <BaseCloseButton class-name="h-9 w-9" @click="closeDropdown" />
       </div>
 
       <ul class="flex flex-col h-auto overflow-y-auto custom-scrollbar">
@@ -76,7 +71,7 @@
 import { ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import BellIcon from '@/icons/BellIcon.vue'
-import CloseIcon from '@/icons/CloseIcon.vue'
+import BaseCloseButton from '@/components/base/BaseCloseButton.vue'
 import { useClickOutside } from '@/composables/useClickOutside'
 import { notifications as notificationData } from '@/data/notifications'
 

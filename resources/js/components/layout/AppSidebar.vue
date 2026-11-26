@@ -1,7 +1,7 @@
 <template>
   <aside
     :class="[
-      'fixed mt-16 flex flex-col lg:mt-0 top-0 px-5 left-0 bg-white dark:bg-gray-900 dark:border-gray-800 text-gray-900 h-screen transition-all duration-300 ease-in-out z-99999 border-r border-gray-200',
+      'fixed mt-16 flex flex-col lg:mt-0 top-0 px-5 left-0 bg-navy-900 dark:bg-navy-950 border-r border-navy-800 text-navy-100 h-screen transition-all duration-300 ease-in-out z-99999',
       {
         'lg:w-[290px]': isExpanded || isMobileOpen || isHovered,
         'lg:w-[90px]': !isExpanded && !isHovered,
@@ -17,15 +17,6 @@
       <router-link to="/">
         <img
           v-if="isExpanded || isHovered || isMobileOpen"
-          class="dark:hidden"
-          src="/images/logo/logo.svg"
-          alt="Logo"
-          width="150"
-          height="40"
-        />
-        <img
-          v-if="isExpanded || isHovered || isMobileOpen"
-          class="hidden dark:block"
           src="/images/logo/logo-dark.svg"
           alt="Logo"
           width="150"
@@ -40,7 +31,7 @@
           <div v-for="(menuGroup, groupIndex) in menuGroups" :key="groupIndex">
             <h2
               :class="[
-                'mb-4 text-xs uppercase flex leading-[20px] text-gray-400',
+                'mb-4 text-xs uppercase flex leading-[20px] text-navy-300/80',
                 !isExpanded && !isHovered ? 'lg:justify-center' : 'justify-start',
               ]"
             >
@@ -80,7 +71,7 @@
                     :class="[
                       'ml-auto w-5 h-5 transition-transform duration-200',
                       {
-                        'rotate-180 text-brand-500': isSubmenuOpen(groupIndex, index),
+                        'rotate-180 text-brand-300': isSubmenuOpen(groupIndex, index),
                       },
                     ]"
                   />
@@ -172,7 +163,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { ChevronDownIcon, HorizontalDots } from '@/icons'
 import { useSidebar } from '@/composables/useSidebar'
@@ -206,15 +197,16 @@ const isSubmenuOpen = (groupIndex: number, itemIndex: number) => {
   )
 }
 
-const startTransition = (el: HTMLElement) => {
-  el.style.height = 'auto'
-  const height = el.scrollHeight
-  el.style.height = '0px'
-  void el.offsetHeight
-  el.style.height = height + 'px'
+const startTransition = (el: Element) => {
+  const htmlEl = el as HTMLElement
+  htmlEl.style.height = 'auto'
+  const height = htmlEl.scrollHeight
+  htmlEl.style.height = '0px'
+  void htmlEl.offsetHeight
+  htmlEl.style.height = height + 'px'
 }
 
-const endTransition = (el: HTMLElement) => {
-  el.style.height = ''
+const endTransition = (el: Element) => {
+  ;(el as HTMLElement).style.height = ''
 }
 </script>
