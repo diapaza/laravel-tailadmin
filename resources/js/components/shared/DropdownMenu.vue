@@ -1,5 +1,5 @@
 <template>
-  <div ref="dropdown" v-click-outside="closeDropdown" class="relative">
+  <div ref="dropdownRef" class="relative">
     <!-- Dropdown Trigger Button -->
     <button :class="buttonClass" @click="toggleDropdown">
       <slot name="icon">
@@ -39,10 +39,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import vClickOutsideDirective from './directives/v-click-outside.vue'
 import HorizontalDots from '@/icons/HorizontalDots.vue'
-
-const vClickOutside = vClickOutsideDirective
+import { useClickOutside } from '@/composables/useClickOutside'
 
 interface MenuItem {
   label: string
@@ -68,6 +66,7 @@ const props = withDefaults(
 )
 
 const open = ref(false)
+const dropdownRef = ref<HTMLElement | null>(null)
 
 const toggleDropdown = () => {
   open.value = !open.value
@@ -76,6 +75,8 @@ const toggleDropdown = () => {
 const closeDropdown = () => {
   open.value = false
 }
+
+useClickOutside(dropdownRef, closeDropdown)
 
 const handleMenuItemClick = (callback?: () => void) => {
   if (typeof callback === 'function') {
