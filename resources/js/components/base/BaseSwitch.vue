@@ -12,7 +12,8 @@
       :aria-checked="modelValue"
       :disabled="disabled"
       :class="[
-        'relative inline-flex shrink-0 items-center rounded-full transition-colors duration-200 focus:outline-hidden focus:ring-3 focus:ring-brand-500/20',
+        'relative inline-flex shrink-0 items-center transition-colors duration-200 focus:outline-hidden focus:ring-3 focus:ring-brand-500/20',
+        rounded === 'lg' ? 'rounded-xl' : 'rounded-full',
         variant === 'soft' ? softTrackSizeClasses[size] : trackSizeClasses[size],
         modelValue
           ? activeColorClasses[color]
@@ -57,6 +58,7 @@ export interface BaseSwitchProps {
   description?: string
   size?: 'sm' | 'md' | 'lg'
   variant?: 'default' | 'soft'
+  rounded?: 'full' | 'lg'
   color?: 'primary' | 'success' | 'warning' | 'error'
   disabled?: boolean
   className?: string
@@ -67,6 +69,7 @@ const props = withDefaults(defineProps<BaseSwitchProps>(), {
   description: '',
   size: 'md',
   variant: 'default',
+  rounded: 'full',
   color: 'primary',
   disabled: false,
   className: '',
