@@ -24,6 +24,7 @@ import BaseMultiSelect from './BaseMultiSelect.vue'
 import BaseOtpInput from './BaseOtpInput.vue'
 import BasePasswordInput from './BasePasswordInput.vue'
 import BasePdfViewer from './BasePdfViewer.vue'
+import BasePickList from './BasePickList.vue'
 import BaseProgressBar from './BaseProgressBar.vue'
 import BaseProgressSpinner from './BaseProgressSpinner.vue'
 import BaseRadio from './BaseRadio.vue'
@@ -68,6 +69,7 @@ export {
   BaseOtpInput,
   BasePasswordInput,
   BasePdfViewer,
+  BasePickList,
   BaseProgressBar,
   BaseProgressSpinner,
   BaseRadio,
