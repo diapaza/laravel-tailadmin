@@ -24,6 +24,8 @@ export const menuGroups: MenuGroup[] = [
         icon: CalenderIcon,
         name: 'Calendar',
         path: '/calendar',
+        badge: 3,
+        badgeColor: 'primary',
       },
       {
         icon: UserCircleIcon,
@@ -41,9 +43,10 @@ export const menuGroups: MenuGroup[] = [
       {
         name: 'Tables',
         icon: TableIcon,
+        badgeColor: 'info',
         subItems: [
           { name: 'Basic Tables', path: '/basic-tables', pro: false },
-          { name: 'Data Tables', path: '/data-tables', pro: false },
+          { name: 'Data Tables', path: '/data-tables', pro: false, badge: 12, badgeColor: 'info' },
         ],
       },
       {
@@ -71,7 +74,7 @@ export const menuGroups: MenuGroup[] = [
         icon: BoxCubeIcon,
         name: 'Ui Elements',
         subItems: [
-          { name: 'Alerts', path: '/alerts', pro: false },
+          { name: 'Alerts', path: '/alerts', pro: false, badge: 5, badgeColor: 'error' },
           { name: 'Avatars', path: '/avatars', pro: false },
           { name: 'Badge', path: '/badge', pro: false },
           { name: 'Buttons', path: '/buttons', pro: false },

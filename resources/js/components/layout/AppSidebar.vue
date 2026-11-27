@@ -3,7 +3,7 @@
     :class="[
       'fixed mt-16 flex flex-col lg:mt-0 top-0 px-5 left-0 bg-sidebar-bg dark:bg-sidebar-bg-dark border-r border-sidebar-border text-sidebar-text h-screen transition-all duration-300 ease-in-out z-99999',
       {
-        'lg:w-[290px]': isExpanded || isMobileOpen || isHovered,
+        'lg:w-[290px]': isOpen,
         'lg:w-[90px]': !isExpanded && !isHovered,
         'translate-x-0 w-[290px]': isMobileOpen,
         '-translate-x-full': !isMobileOpen,
@@ -15,16 +15,11 @@
   >
     <div :class="['py-8 flex', !isExpanded && !isHovered ? 'lg:justify-center' : 'justify-start']">
       <router-link to="/">
-        <img
-          v-if="isExpanded || isHovered || isMobileOpen"
-          src="/images/logo/logo-dark.svg"
-          alt="Logo"
-          width="150"
-          height="40"
-        />
+        <img v-if="isOpen" src="/images/logo/logo-dark.svg" alt="Logo" width="150" height="40" />
         <img v-else src="/images/logo/logo-icon.svg" alt="Logo" width="32" height="32" />
       </router-link>
     </div>
+
     <div class="flex flex-col overflow-y-auto duration-300 ease-linear no-scrollbar">
       <nav class="mb-6">
         <div class="flex flex-col gap-4">
@@ -35,13 +30,15 @@
                 !isExpanded && !isHovered ? 'lg:justify-center' : 'justify-start',
               ]"
             >
-              <template v-if="isExpanded || isHovered || isMobileOpen">
+              <template v-if="isOpen">
                 {{ menuGroup.title }}
               </template>
               <HorizontalDots v-else />
             </h2>
+
             <ul class="flex flex-col gap-4">
               <li v-for="(item, index) in menuGroup.items" :key="item.name">
+                <!-- Parent Item with Submenu -->
                 <button
                   v-if="item.subItems"
                   :class="[
@@ -56,26 +53,48 @@
                 >
                   <span
                     :class="[
+                      'relative',
                       isSubmenuOpen(groupIndex, index)
                         ? 'menu-item-icon-active'
                         : 'menu-item-icon-inactive',
                     ]"
                   >
                     <component :is="item.icon" />
+                    <span
+                      v-if="!isOpen && getItemBadgeCount(item) > 0"
+                      :class="[
+                        'absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[9px] font-bold text-white ring-2 ring-sidebar-bg dark:ring-sidebar-bg-dark',
+                        collapsedDotClass(item.badgeColor),
+                      ]"
+                    >
+                      {{ formatBadge(getItemBadgeCount(item)) }}
+                    </span>
                   </span>
-                  <span v-if="isExpanded || isHovered || isMobileOpen" class="menu-item-text">{{
-                    item.name
-                  }}</span>
-                  <ChevronDownIcon
-                    v-if="isExpanded || isHovered || isMobileOpen"
-                    :class="[
-                      'ml-auto w-5 h-5 transition-transform duration-200',
-                      {
-                        'rotate-180 text-white': isSubmenuOpen(groupIndex, index),
-                      },
-                    ]"
-                  />
+
+                  <span v-if="isOpen" class="menu-item-text truncate">{{ item.name }}</span>
+
+                  <span v-if="isOpen" class="ml-auto flex items-center gap-2">
+                    <BaseBadge
+                      v-if="getItemBadgeCount(item) > 0"
+                      variant="solid"
+                      size="sm"
+                      :color="item.badgeColor ?? 'error'"
+                      class-name="!px-1.5 !py-0 h-5 min-w-5 text-[11px] font-semibold tabular-nums"
+                    >
+                      {{ formatBadge(getItemBadgeCount(item)) }}
+                    </BaseBadge>
+                    <ChevronDownIcon
+                      :class="[
+                        'h-5 w-5 transition-transform duration-200',
+                        {
+                          'rotate-180 text-white': isSubmenuOpen(groupIndex, index),
+                        },
+                      ]"
+                    />
+                  </span>
                 </button>
+
+                <!-- Direct Link Item -->
                 <router-link
                   v-else-if="item.path"
                   :to="item.path"
@@ -85,30 +104,48 @@
                       'menu-item-active': isActive(item.path),
                       'menu-item-inactive': !isActive(item.path),
                     },
+                    !isExpanded && !isHovered ? 'lg:justify-center' : 'lg:justify-start',
                   ]"
                 >
                   <span
                     :class="[
+                      'relative',
                       isActive(item.path) ? 'menu-item-icon-active' : 'menu-item-icon-inactive',
                     ]"
                   >
                     <component :is="item.icon" />
+                    <span
+                      v-if="!isOpen && getItemBadgeCount(item) > 0"
+                      :class="[
+                        'absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[9px] font-bold text-white ring-2 ring-sidebar-bg dark:ring-sidebar-bg-dark',
+                        collapsedDotClass(item.badgeColor),
+                      ]"
+                    >
+                      {{ formatBadge(getItemBadgeCount(item)) }}
+                    </span>
                   </span>
-                  <span v-if="isExpanded || isHovered || isMobileOpen" class="menu-item-text">{{
-                    item.name
-                  }}</span>
+
+                  <span v-if="isOpen" class="menu-item-text truncate">{{ item.name }}</span>
+
+                  <BaseBadge
+                    v-if="isOpen && getItemBadgeCount(item) > 0"
+                    variant="solid"
+                    size="sm"
+                    :color="item.badgeColor ?? 'error'"
+                    class-name="ml-auto !px-1.5 !py-0 h-5 min-w-5 text-[11px] font-semibold tabular-nums"
+                  >
+                    {{ formatBadge(getItemBadgeCount(item)) }}
+                  </BaseBadge>
                 </router-link>
+
+                <!-- Submenu List -->
                 <transition
                   @enter="startTransition"
                   @after-enter="endTransition"
                   @before-leave="startTransition"
                   @after-leave="endTransition"
                 >
-                  <div
-                    v-show="
-                      isSubmenuOpen(groupIndex, index) && (isExpanded || isHovered || isMobileOpen)
-                    "
-                  >
+                  <div v-show="isSubmenuOpen(groupIndex, index) && isOpen">
                     <ul class="mt-2 space-y-1 ml-9">
                       <li v-for="subItem in item.subItems" :key="subItem.name">
                         <router-link
@@ -121,8 +158,17 @@
                             },
                           ]"
                         >
-                          {{ subItem.name }}
-                          <span class="flex items-center gap-1 ml-auto">
+                          <span class="truncate">{{ subItem.name }}</span>
+                          <span class="ml-auto flex items-center gap-1.5">
+                            <BaseBadge
+                              v-if="getSubItemBadgeCount(subItem) > 0"
+                              variant="solid"
+                              size="sm"
+                              :color="subItem.badgeColor ?? 'error'"
+                              class-name="!px-1.5 !py-0 h-5 min-w-5 text-[11px] font-semibold tabular-nums"
+                            >
+                              {{ formatBadge(getSubItemBadgeCount(subItem)) }}
+                            </BaseBadge>
                             <span
                               v-if="subItem.new"
                               :class="[
@@ -165,15 +211,47 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
+import BaseBadge from '@/components/base/BaseBadge.vue'
 import { ChevronDownIcon, HorizontalDots } from '@/icons'
 import { useSidebar } from '@/composables/useSidebar'
+import { useSidebarBadges } from '@/composables/useSidebarBadges'
 import { menuGroups } from '@/constants/menu'
+import type { MenuBadgeColor, MenuItem, MenuSubItem } from '@/types'
 
 const route = useRoute()
 
 const { isExpanded, isMobileOpen, isHovered, openSubmenu } = useSidebar()
+const { getBadge, formatBadge } = useSidebarBadges()
+
+const isOpen = computed(() => isExpanded.value || isHovered.value || isMobileOpen.value)
 
 const isActive = (path: string) => route.path === path
+
+const getSubItemBadgeCount = (subItem: MenuSubItem): number => getBadge(subItem.path, subItem.badge)
+
+const getItemBadgeCount = (item: MenuItem): number => {
+  if (item.path) {
+    return getBadge(item.path, item.badge)
+  }
+  if (item.badge !== undefined) {
+    return getBadge(item.name, item.badge)
+  }
+  if (item.subItems) {
+    return item.subItems.reduce((sum, sub) => sum + getSubItemBadgeCount(sub), 0)
+  }
+  return 0
+}
+
+const collapsedDotClass = (color?: MenuBadgeColor): string => {
+  const map: Record<MenuBadgeColor, string> = {
+    primary: 'bg-brand-500',
+    success: 'bg-success-500',
+    error: 'bg-error-500',
+    warning: 'bg-warning-500',
+    info: 'bg-blue-light-500',
+  }
+  return map[color ?? 'error']
+}
 
 const toggleSubmenu = (groupIndex: number, itemIndex: number) => {
   const key = `${groupIndex}-${itemIndex}`
