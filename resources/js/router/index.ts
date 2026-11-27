@@ -200,6 +200,15 @@ const routes: RouteRecordRaw[] = [
     },
   },
   {
+    path: '/timeline',
+    name: 'Timeline',
+    component: () => import('../views/UiElements/Timeline.vue'),
+    meta: {
+      title: 'Timeline',
+      requiresAuth: false,
+    },
+  },
+  {
     path: '/images',
     name: 'Images',
     component: () => import('../views/UiElements/Images.vue'),
