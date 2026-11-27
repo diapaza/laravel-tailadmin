@@ -18,10 +18,16 @@
         <ComponentCard title="Inputs States">
           <InputState />
         </ComponentCard>
+        <ComponentCard title="Switches & Rating">
+          <ToggleSwitchDemo />
+        </ComponentCard>
       </div>
       <div class="space-y-6">
         <ComponentCard title="Inputs Group">
           <InputGroup />
+        </ComponentCard>
+        <ComponentCard title="Advanced Inputs (Slider, Number, Tags, Color)">
+          <AdvancedInputsDemo />
         </ComponentCard>
         <ComponentCard title="File Input">
           <div>
@@ -51,6 +57,7 @@ import BaseFileInput from '@/components/base/BaseFileInput.vue'
 import BaseLabel from '@/components/base/BaseLabel.vue'
 import ComponentCard from '@/components/shared/ComponentCard.vue'
 import PageBreadcrumb from '@/components/shared/PageBreadcrumb.vue'
+import AdvancedInputsDemo from '@/components/demos/forms/AdvancedInputsDemo.vue'
 import CheckboxInput from '@/components/demos/forms/CheckboxInput.vue'
 import DefaultInputs from '@/components/demos/forms/DefaultInputs.vue'
 import InputGroup from '@/components/demos/forms/InputGroup.vue'
@@ -59,6 +66,7 @@ import OtpInputDemo from '@/components/demos/forms/OtpInputDemo.vue'
 import SelectInput from '@/components/demos/forms/SelectInput.vue'
 import SelectSearch from '@/components/demos/forms/SelectSearch.vue'
 import TextArea from '@/components/demos/forms/TextArea.vue'
+import ToggleSwitchDemo from '@/components/demos/forms/ToggleSwitchDemo.vue'
 
 const currentPageTitle = ref('Form Elements')
 </script>
