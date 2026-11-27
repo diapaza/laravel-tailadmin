@@ -59,25 +59,29 @@ export interface CalendarEvent {
   description?: string
 }
 
+export type MenuBadgeColor = 'primary' | 'success' | 'error' | 'warning' | 'info'
+
+export interface MenuSubItem {
+  name: string
+  path: string
+  new?: boolean
+  pro?: boolean
+  badge?: number
+  badgeColor?: MenuBadgeColor
+}
+
 export interface MenuItem {
   name: string
   path?: string
   icon?: Component
   new?: boolean
   pro?: boolean
+  badge?: number
+  badgeColor?: MenuBadgeColor
+  subItems?: MenuSubItem[]
 }
 
 export interface MenuGroup {
   title: string
-  items: Array<{
-    icon?: Component
-    name: string
-    path?: string
-    subItems?: Array<{
-      name: string
-      path: string
-      new?: boolean
-      pro?: boolean
-    }>
-  }>
+  items: MenuItem[]
 }

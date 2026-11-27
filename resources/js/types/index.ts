@@ -4,5 +4,8 @@ export {
   type Notification,
   type TeamMember,
   type CalendarEvent,
+  type MenuBadgeColor,
+  type MenuItem,
+  type MenuSubItem,
   type MenuGroup,
 } from './models'
