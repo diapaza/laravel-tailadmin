@@ -32,6 +32,9 @@
         <ComponentCard title="Checkboxes">
           <CheckboxInput />
         </ComponentCard>
+        <ComponentCard title="OTP Input">
+          <OtpInputDemo />
+        </ComponentCard>
         <ComponentCard title="Dropzone">
           <BaseDropzone />
         </ComponentCard>
@@ -52,6 +55,7 @@ import CheckboxInput from '@/components/demos/forms/CheckboxInput.vue'
 import DefaultInputs from '@/components/demos/forms/DefaultInputs.vue'
 import InputGroup from '@/components/demos/forms/InputGroup.vue'
 import InputState from '@/components/demos/forms/InputState.vue'
+import OtpInputDemo from '@/components/demos/forms/OtpInputDemo.vue'
 import SelectInput from '@/components/demos/forms/SelectInput.vue'
 import SelectSearch from '@/components/demos/forms/SelectSearch.vue'
 import TextArea from '@/components/demos/forms/TextArea.vue'
