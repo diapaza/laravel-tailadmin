@@ -13,7 +13,7 @@
       :disabled="disabled"
       :class="[
         'relative inline-flex shrink-0 items-center transition-colors duration-200 focus:outline-hidden focus:ring-3 focus:ring-brand-500/20',
-        rounded === 'lg' ? 'rounded-xl' : 'rounded-full',
+        rounded === 'lg' ? softRoundedClasses[size] : 'rounded-full',
         variant === 'soft' ? softTrackSizeClasses[size] : trackSizeClasses[size],
         modelValue
           ? activeColorClasses[color]
@@ -121,6 +121,12 @@ const softThumbTranslateClasses = {
   sm: 'translate-x-6',
   md: 'translate-x-7',
   lg: 'translate-x-9',
+}
+
+const softRoundedClasses = {
+  sm: 'rounded-lg',
+  md: 'rounded-[10px]',
+  lg: 'rounded-2xl',
 }
 
 const activeColorClasses = {

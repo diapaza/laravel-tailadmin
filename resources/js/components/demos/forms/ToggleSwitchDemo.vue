@@ -21,14 +21,14 @@
           v-model="softToggle"
           variant="soft"
           rounded="lg"
-          size="md"
+          size="sm"
           :label="softToggle ? 'Activado' : 'Desactivado'"
         />
         <BaseSwitch
           v-model="softToggleActive"
           variant="soft"
           rounded="full"
-          size="md"
+          size="sm"
           :label="softToggleActive ? 'Activado' : 'Desactivado'"
         />
       </div>
