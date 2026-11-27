@@ -227,6 +227,15 @@ const routes: RouteRecordRaw[] = [
     },
   },
   {
+    path: '/pick-list',
+    name: 'PickList',
+    component: () => import('../views/UiElements/PickList.vue'),
+    meta: {
+      title: 'PickList',
+      requiresAuth: false,
+    },
+  },
+  {
     path: '/images',
     name: 'Images',
     component: () => import('../views/UiElements/Images.vue'),

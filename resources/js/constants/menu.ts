@@ -89,6 +89,7 @@ export const menuGroups: MenuGroup[] = [
           { name: 'Interactive Map 2D', path: '/interactive-map', pro: false },
           { name: 'Timeline', path: '/timeline', pro: false },
           { name: 'PDF Viewer', path: '/pdf-viewer', pro: false },
+          { name: 'PickList', path: '/pick-list', pro: false },
         ],
       },
       {
