@@ -1,7 +1,7 @@
 <template>
   <AdminLayout>
-    <PageBreadcrumb :pageTitle="currentPageTitle" />
-    <div className="space-y-5 sm:space-y-6">
+    <PageBreadcrumb :page-title="currentPageTitle" />
+    <div class="space-y-5 sm:space-y-6">
       <ComponentCard title="Responsive Image">
         <ResponsiveImage />
       </ComponentCard>
@@ -15,7 +15,7 @@
   </AdminLayout>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 import PageBreadcrumb from '@/components/shared/PageBreadcrumb.vue'
 import AdminLayout from '@/components/layout/AdminLayout.vue'

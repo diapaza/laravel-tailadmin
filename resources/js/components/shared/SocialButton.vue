@@ -9,7 +9,7 @@
 </template>
 
 <script setup lang="ts">
-import BaseButton from './BaseButton.vue'
+import BaseButton from '@/components/base/BaseButton.vue'
 import GoogleIcon from '@/icons/GoogleIcon.vue'
 import XLogoIcon from '@/icons/XLogoIcon.vue'
 import FacebookIcon from '@/icons/FacebookIcon.vue'

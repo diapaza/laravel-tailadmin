@@ -1,8 +1,8 @@
 <template>
   <AuthLayout title="Sign Up" description="Enter your email and password to sign up!">
     <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5">
-      <BaseSocialButton provider="google" label="Sign up with Google" />
-      <BaseSocialButton provider="x" label="Sign up with X" />
+      <SocialButton provider="google" label="Sign up with Google" />
+      <SocialButton provider="x" label="Sign up with X" />
     </div>
 
     <BaseDivider />
@@ -73,7 +73,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import AuthLayout from '@/components/layout/AuthLayout.vue'
-import BaseSocialButton from '@/components/base/BaseSocialButton.vue'
+import SocialButton from '@/components/shared/SocialButton.vue'
 import BaseDivider from '@/components/base/BaseDivider.vue'
 import BaseFormField from '@/components/base/BaseFormField.vue'
 import BaseInput from '@/components/base/BaseInput.vue'
