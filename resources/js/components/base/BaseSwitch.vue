@@ -12,8 +12,7 @@
       :aria-checked="modelValue"
       :disabled="disabled"
       :class="[
-        'relative inline-flex shrink-0 items-center transition-colors duration-200 focus:outline-hidden focus:ring-3 focus:ring-brand-500/20',
-        variant === 'soft' ? 'rounded-2xl' : 'rounded-full',
+        'relative inline-flex shrink-0 items-center rounded-full transition-colors duration-200 focus:outline-hidden focus:ring-3 focus:ring-brand-500/20',
         variant === 'soft' ? softTrackSizeClasses[size] : trackSizeClasses[size],
         modelValue
           ? activeColorClasses[color]

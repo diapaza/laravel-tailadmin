@@ -16,7 +16,7 @@
 
     <div class="border-t border-gray-100 pt-4 dark:border-gray-800">
       <BaseLabel label="Soft Pill Switch" />
-      <div class="mt-3 flex flex-wrap items-center gap-6">
+      <div class="mt-3 flex flex-wrap items-center gap-12">
         <BaseSwitch v-model="softToggle" variant="soft" size="md" />
         <BaseSwitch v-model="softToggleActive" variant="soft" size="md" label="Activado" />
       </div>
