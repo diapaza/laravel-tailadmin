@@ -4,6 +4,7 @@ import BaseCard from './BaseCard.vue'
 import BaseChart from './BaseChart.vue'
 import BaseCheckbox from './BaseCheckbox.vue'
 import BaseCloseButton from './BaseCloseButton.vue'
+import BaseContextMenu from './BaseContextMenu.vue'
 import BaseDataTable from './BaseDataTable.vue'
 import BaseDivider from './BaseDivider.vue'
 import BaseDropzone from './BaseDropzone.vue'
@@ -39,6 +40,7 @@ export {
   BaseChart,
   BaseCheckbox,
   BaseCloseButton,
+  BaseContextMenu,
   BaseDataTable,
   BaseDivider,
   BaseDropzone,
