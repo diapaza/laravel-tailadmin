@@ -17,31 +17,16 @@
 
     <!-- Viewport & History Controls -->
     <div class="flex flex-wrap items-center gap-2">
-      <div class="inline-flex items-center rounded-lg border border-gray-200 dark:border-gray-700">
-        <button
-          type="button"
-          class="px-2.5 py-1.5 text-sm font-medium text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-white/5"
-          title="Zoom Out"
-          @click="emit('zoom-out')"
-        >
+      <div class="inline-flex items-center gap-1">
+        <BaseButton size="sm" variant="outline" title="Zoom Out" @click="emit('zoom-out')">
           −
-        </button>
-        <button
-          type="button"
-          class="border-x border-gray-200 px-2.5 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-100 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-white/5"
-          title="Reset Zoom"
-          @click="emit('reset-view')"
-        >
+        </BaseButton>
+        <BaseButton size="sm" variant="outline" title="Reset Zoom" @click="emit('reset-view')">
           {{ Math.round(scale * 100) }}%
-        </button>
-        <button
-          type="button"
-          class="px-2.5 py-1.5 text-sm font-medium text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-white/5"
-          title="Zoom In"
-          @click="emit('zoom-in')"
-        >
+        </BaseButton>
+        <BaseButton size="sm" variant="outline" title="Zoom In" @click="emit('zoom-in')">
           +
-        </button>
+        </BaseButton>
       </div>
 
       <BaseButton

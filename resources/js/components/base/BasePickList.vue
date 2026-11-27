@@ -1,144 +1,45 @@
 <template>
   <div :class="['flex flex-col gap-4 lg:flex-row lg:items-stretch', className]">
     <!-- Source List -->
-    <div
-      :class="[
-        'flex min-w-0 flex-1 flex-col overflow-hidden rounded-xl border bg-white transition-colors dark:bg-gray-900/50',
-        dragOverList === 'source'
-          ? 'border-brand-400 ring-2 ring-brand-500/15 dark:border-brand-500'
-          : 'border-gray-200 dark:border-gray-800',
-      ]"
-      @dragover.prevent="onListDragOver('source')"
-      @dragleave="onListDragLeave('source')"
-      @drop.prevent="onListDrop('source')"
+    <BasePickListPanel
+      side="source"
+      :header="sourceHeader"
+      :items="filteredSource"
+      :selected-keys="sourceSelectedKeys"
+      :all-selected="allSourceSelected"
+      :some-selected="someSourceSelected"
+      :show-checkboxes="showCheckboxes"
+      :show-reorder-controls="showReorderControls"
+      :draggable="draggable"
+      :filterable="filterable"
+      :filter-value="sourceFilter"
+      :filter-placeholder="sourceFilterPlaceholder"
+      :list-height="listHeight"
+      empty-text="No items available"
+      :is-drag-over-list="dragOverList === 'source'"
+      :get-item-key="getItemKey"
+      :get-fallback-label="getFallbackLabel"
+      :get-item-classes="(item) => getItemClasses('source', item)"
+      @update:filter-value="sourceFilter = $event"
+      @toggle-select-all="toggleSelectAll('source')"
+      @reorder="reorder('source', $event)"
+      @toggle-selection="(item, e) => toggleSelection('source', item, e)"
+      @move-single="(item) => moveSingle('source', item)"
+      @drag-start="(item, e) => onDragStart('source', item, e)"
+      @drag-end="onDragEnd"
+      @list-drag-over="onListDragOver('source')"
+      @list-drag-leave="onListDragLeave('source')"
+      @list-drop="onListDrop('source')"
+      @item-drag-over="(item) => onItemDragOver('source', item)"
+      @item-drop="(item) => onItemDrop('source', item)"
     >
-      <!-- Source Header -->
-      <div
-        class="flex items-center justify-between gap-2 border-b border-gray-100 bg-gray-50/80 px-4 py-3 dark:border-gray-800 dark:bg-white/[0.02]"
-      >
-        <div class="flex items-center gap-2.5">
-          <button
-            v-if="showCheckboxes"
-            type="button"
-            :aria-label="`Select all ${sourceHeader}`"
-            :class="[
-              'flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors',
-              allSourceSelected || someSourceSelected
-                ? 'border-brand-500 bg-brand-500 text-white'
-                : 'border-gray-300 bg-white dark:border-gray-700 dark:bg-gray-900',
-            ]"
-            @click="toggleSelectAll('source')"
-          >
-            <CheckIcon v-if="allSourceSelected" class="h-3 w-3 stroke-white" />
-            <span v-else-if="someSourceSelected" class="h-0.5 w-2 rounded-full bg-white" />
-          </button>
-
-          <slot name="source-header">
-            <span class="text-sm font-semibold text-gray-800 dark:text-white/90">
-              {{ sourceHeader }}
-            </span>
-          </slot>
-          <span
-            class="rounded-full bg-gray-200/80 px-2 py-0.5 text-[11px] font-semibold text-gray-600 dark:bg-gray-800 dark:text-gray-400"
-          >
-            {{ filteredSource.length }}
-          </span>
-        </div>
-
-        <div v-if="showReorderControls" class="flex items-center gap-1">
-          <button
-            type="button"
-            title="Move Up"
-            :disabled="sourceSelectedKeys.size === 0"
-            class="rounded-md p-1 text-gray-500 transition-colors hover:bg-gray-200/70 hover:text-gray-800 disabled:cursor-not-allowed disabled:opacity-35 dark:text-gray-400 dark:hover:bg-white/10 dark:hover:text-white"
-            @click="reorder('source', 'up')"
-          >
-            <ArrowUpIcon class="h-3.5 w-3.5" />
-          </button>
-          <button
-            type="button"
-            title="Move Down"
-            :disabled="sourceSelectedKeys.size === 0"
-            class="rounded-md p-1 text-gray-500 transition-colors hover:bg-gray-200/70 hover:text-gray-800 disabled:cursor-not-allowed disabled:opacity-35 dark:text-gray-400 dark:hover:bg-white/10 dark:hover:text-white"
-            @click="reorder('source', 'down')"
-          >
-            <ArrowDownIcon class="h-3.5 w-3.5" />
-          </button>
-        </div>
-      </div>
-
-      <!-- Source Filter -->
-      <div v-if="filterable" class="border-b border-gray-100 p-2.5 dark:border-gray-800">
-        <BaseInput
-          v-model="sourceFilter"
-          type="text"
-          :placeholder="sourceFilterPlaceholder"
-          class-name="h-9 text-xs"
-        >
-          <template #prepend>
-            <SearchIcon class="h-3.5 w-3.5 fill-gray-400" />
-          </template>
-        </BaseInput>
-      </div>
-
-      <!-- Source Items -->
-      <ul
-        role="listbox"
-        aria-multiselectable="true"
-        class="flex-1 space-y-1 overflow-y-auto p-2 custom-scrollbar"
-        :style="{ height: listHeight }"
-      >
-        <li
-          v-for="item in filteredSource"
-          :key="getItemKey(item)"
-          role="option"
-          :aria-selected="sourceSelectedKeys.has(getItemKey(item))"
-          :draggable="draggable"
-          :class="getItemClasses('source', item)"
-          @click="toggleSelection('source', item, $event)"
-          @dblclick="moveSingle('source', item)"
-          @dragstart="onDragStart('source', item, $event)"
-          @dragend="onDragEnd"
-          @dragover.prevent="onItemDragOver('source', item)"
-          @drop.prevent.stop="onItemDrop('source', item)"
-        >
-          <span
-            v-if="showCheckboxes"
-            :class="[
-              'flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors',
-              sourceSelectedKeys.has(getItemKey(item))
-                ? 'border-brand-500 bg-brand-500 text-white'
-                : 'border-gray-300 bg-transparent dark:border-gray-700',
-            ]"
-          >
-            <CheckIcon
-              v-if="sourceSelectedKeys.has(getItemKey(item))"
-              class="h-3 w-3 stroke-white"
-            />
-          </span>
-
-          <div class="min-w-0 flex-1">
-            <slot
-              name="option"
-              :item="item"
-              :selected="sourceSelectedKeys.has(getItemKey(item))"
-              list="source"
-            >
-              <span class="block truncate text-sm text-gray-800 dark:text-white/90">
-                {{ getFallbackLabel(item) }}
-              </span>
-            </slot>
-          </div>
-        </li>
-
-        <li
-          v-if="filteredSource.length === 0"
-          class="flex h-full min-h-[120px] items-center justify-center text-center text-theme-xs text-gray-400 dark:text-gray-500"
-        >
-          No items available
-        </li>
-      </ul>
-    </div>
+      <template v-if="$slots['source-header']" #header>
+        <slot name="source-header" />
+      </template>
+      <template #option="slotProps">
+        <slot name="option" v-bind="slotProps" />
+      </template>
+    </BasePickListPanel>
 
     <!-- Transfer Controls -->
     <div class="flex flex-row items-center justify-center gap-2 lg:flex-col">
@@ -185,155 +86,52 @@
     </div>
 
     <!-- Target List -->
-    <div
-      :class="[
-        'flex min-w-0 flex-1 flex-col overflow-hidden rounded-xl border bg-white transition-colors dark:bg-gray-900/50',
-        dragOverList === 'target'
-          ? 'border-brand-400 ring-2 ring-brand-500/15 dark:border-brand-500'
-          : 'border-gray-200 dark:border-gray-800',
-      ]"
-      @dragover.prevent="onListDragOver('target')"
-      @dragleave="onListDragLeave('target')"
-      @drop.prevent="onListDrop('target')"
+    <BasePickListPanel
+      side="target"
+      :header="targetHeader"
+      :items="filteredTarget"
+      :selected-keys="targetSelectedKeys"
+      :all-selected="allTargetSelected"
+      :some-selected="someTargetSelected"
+      :show-checkboxes="showCheckboxes"
+      :show-reorder-controls="showReorderControls"
+      :draggable="draggable"
+      :filterable="filterable"
+      :filter-value="targetFilter"
+      :filter-placeholder="targetFilterPlaceholder"
+      :list-height="listHeight"
+      empty-text="No items selected"
+      :is-drag-over-list="dragOverList === 'target'"
+      :get-item-key="getItemKey"
+      :get-fallback-label="getFallbackLabel"
+      :get-item-classes="(item) => getItemClasses('target', item)"
+      @update:filter-value="targetFilter = $event"
+      @toggle-select-all="toggleSelectAll('target')"
+      @reorder="reorder('target', $event)"
+      @toggle-selection="(item, e) => toggleSelection('target', item, e)"
+      @move-single="(item) => moveSingle('target', item)"
+      @drag-start="(item, e) => onDragStart('target', item, e)"
+      @drag-end="onDragEnd"
+      @list-drag-over="onListDragOver('target')"
+      @list-drag-leave="onListDragLeave('target')"
+      @list-drop="onListDrop('target')"
+      @item-drag-over="(item) => onItemDragOver('target', item)"
+      @item-drop="(item) => onItemDrop('target', item)"
     >
-      <!-- Target Header -->
-      <div
-        class="flex items-center justify-between gap-2 border-b border-gray-100 bg-gray-50/80 px-4 py-3 dark:border-gray-800 dark:bg-white/[0.02]"
-      >
-        <div class="flex items-center gap-2.5">
-          <button
-            v-if="showCheckboxes"
-            type="button"
-            :aria-label="`Select all ${targetHeader}`"
-            :class="[
-              'flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors',
-              allTargetSelected || someTargetSelected
-                ? 'border-brand-500 bg-brand-500 text-white'
-                : 'border-gray-300 bg-white dark:border-gray-700 dark:bg-gray-900',
-            ]"
-            @click="toggleSelectAll('target')"
-          >
-            <CheckIcon v-if="allTargetSelected" class="h-3 w-3 stroke-white" />
-            <span v-else-if="someTargetSelected" class="h-0.5 w-2 rounded-full bg-white" />
-          </button>
-
-          <slot name="target-header">
-            <span class="text-sm font-semibold text-gray-800 dark:text-white/90">
-              {{ targetHeader }}
-            </span>
-          </slot>
-          <span
-            class="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-600 dark:bg-brand-500/15 dark:text-brand-400"
-          >
-            {{ filteredTarget.length }}
-          </span>
-        </div>
-
-        <div v-if="showReorderControls" class="flex items-center gap-1">
-          <button
-            type="button"
-            title="Move Up"
-            :disabled="targetSelectedKeys.size === 0"
-            class="rounded-md p-1 text-gray-500 transition-colors hover:bg-gray-200/70 hover:text-gray-800 disabled:cursor-not-allowed disabled:opacity-35 dark:text-gray-400 dark:hover:bg-white/10 dark:hover:text-white"
-            @click="reorder('target', 'up')"
-          >
-            <ArrowUpIcon class="h-3.5 w-3.5" />
-          </button>
-          <button
-            type="button"
-            title="Move Down"
-            :disabled="targetSelectedKeys.size === 0"
-            class="rounded-md p-1 text-gray-500 transition-colors hover:bg-gray-200/70 hover:text-gray-800 disabled:cursor-not-allowed disabled:opacity-35 dark:text-gray-400 dark:hover:bg-white/10 dark:hover:text-white"
-            @click="reorder('target', 'down')"
-          >
-            <ArrowDownIcon class="h-3.5 w-3.5" />
-          </button>
-        </div>
-      </div>
-
-      <!-- Target Filter -->
-      <div v-if="filterable" class="border-b border-gray-100 p-2.5 dark:border-gray-800">
-        <BaseInput
-          v-model="targetFilter"
-          type="text"
-          :placeholder="targetFilterPlaceholder"
-          class-name="h-9 text-xs"
-        >
-          <template #prepend>
-            <SearchIcon class="h-3.5 w-3.5 fill-gray-400" />
-          </template>
-        </BaseInput>
-      </div>
-
-      <!-- Target Items -->
-      <ul
-        role="listbox"
-        aria-multiselectable="true"
-        class="flex-1 space-y-1 overflow-y-auto p-2 custom-scrollbar"
-        :style="{ height: listHeight }"
-      >
-        <li
-          v-for="item in filteredTarget"
-          :key="getItemKey(item)"
-          role="option"
-          :aria-selected="targetSelectedKeys.has(getItemKey(item))"
-          :draggable="draggable"
-          :class="getItemClasses('target', item)"
-          @click="toggleSelection('target', item, $event)"
-          @dblclick="moveSingle('target', item)"
-          @dragstart="onDragStart('target', item, $event)"
-          @dragend="onDragEnd"
-          @dragover.prevent="onItemDragOver('target', item)"
-          @drop.prevent.stop="onItemDrop('target', item)"
-        >
-          <span
-            v-if="showCheckboxes"
-            :class="[
-              'flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors',
-              targetSelectedKeys.has(getItemKey(item))
-                ? 'border-brand-500 bg-brand-500 text-white'
-                : 'border-gray-300 bg-transparent dark:border-gray-700',
-            ]"
-          >
-            <CheckIcon
-              v-if="targetSelectedKeys.has(getItemKey(item))"
-              class="h-3 w-3 stroke-white"
-            />
-          </span>
-
-          <div class="min-w-0 flex-1">
-            <slot
-              name="option"
-              :item="item"
-              :selected="targetSelectedKeys.has(getItemKey(item))"
-              list="target"
-            >
-              <span class="block truncate text-sm text-gray-800 dark:text-white/90">
-                {{ getFallbackLabel(item) }}
-              </span>
-            </slot>
-          </div>
-        </li>
-
-        <li
-          v-if="filteredTarget.length === 0"
-          class="flex h-full min-h-[120px] items-center justify-center text-center text-theme-xs text-gray-400 dark:text-gray-500"
-        >
-          No items selected
-        </li>
-      </ul>
-    </div>
+      <template v-if="$slots['target-header']" #header>
+        <slot name="target-header" />
+      </template>
+      <template #option="slotProps">
+        <slot name="option" v-bind="slotProps" />
+      </template>
+    </BasePickListPanel>
   </div>
 </template>
 
 <script setup lang="ts" generic="T extends Record<string, unknown>">
 import { computed, ref } from 'vue'
 import BaseButton from './BaseButton.vue'
-import BaseInput from './BaseInput.vue'
-import ArrowDownIcon from '@/icons/ArrowDownIcon.vue'
-import ArrowUpIcon from '@/icons/ArrowUpIcon.vue'
-import CheckIcon from '@/icons/CheckIcon.vue'
-import SearchIcon from '@/icons/SearchIcon.vue'
+import BasePickListPanel from './BasePickListPanel.vue'
 
 type ListSide = 'source' | 'target'
 
@@ -555,7 +353,6 @@ const reorder = (side: ListSide, direction: 'up' | 'down') => {
   )
 }
 
-// Drag & Drop
 const onDragStart = (side: ListSide, item: T, event: DragEvent) => {
   if (!props.draggable) return
   const key = getItemKey(item)
