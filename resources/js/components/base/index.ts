@@ -29,6 +29,7 @@ import BaseSelectSearch from './BaseSelectSearch.vue'
 import BaseSkeleton from './BaseSkeleton.vue'
 import BaseSocialButton from './BaseSocialButton.vue'
 import BaseTable from './BaseTable.vue'
+import BaseTabs from './BaseTabs.vue'
 import BaseTextarea from './BaseTextarea.vue'
 import BaseToast from './BaseToast.vue'
 import BaseVerticalDivider from './BaseVerticalDivider.vue'
@@ -65,6 +66,7 @@ export {
   BaseSkeleton,
   BaseSocialButton,
   BaseTable,
+  BaseTabs,
   BaseTextarea,
   BaseToast,
   BaseVerticalDivider,
