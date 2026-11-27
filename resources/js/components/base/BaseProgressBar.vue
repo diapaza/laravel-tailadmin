@@ -111,7 +111,7 @@ const trackClasses = computed(() => [
 
 <style scoped>
 .progress-indeterminate {
-  animation: progress-slide 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: progress-slide 2.8s ease-in-out infinite;
 }
 
 .progress-striped {
@@ -133,13 +133,13 @@ const trackClasses = computed(() => [
     transform: translateX(-100%);
   }
   100% {
-    transform: translateX(350%);
+    transform: translateX(260%);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .progress-indeterminate {
-    animation-duration: 3s;
+    animation-duration: 5s;
   }
 }
 </style>

@@ -48,10 +48,8 @@
         :key="item.label"
         :title="`${item.label}: ${item.displayPercent}%`"
         :class="[
-          'transition-all duration-500 ease-out first:rounded-l-full last:rounded-r-full',
-          orientation === 'vertical'
-            ? 'w-full first:rounded-t-full first:rounded-bl-none last:rounded-b-full last:rounded-tr-none'
-            : 'h-full',
+          'shrink-0 transition-all duration-500 ease-out',
+          orientation === 'vertical' ? 'w-full' : 'h-full',
           item.bgColorClass,
         ]"
         :style="
@@ -187,9 +185,9 @@ const normalizedItems = computed(() =>
 
 const trackClasses = computed(() => {
   if (props.orientation === 'vertical') {
-    const widths = { sm: 'w-2', md: 'w-3', lg: 'w-4' }
+    const widths = { sm: 'w-2.5', md: 'w-3.5', lg: 'w-5' }
     return [
-      'flex flex-col-reverse overflow-hidden rounded-full bg-gray-100 dark:bg-gray-800 min-h-[160px]',
+      'flex h-44 flex-col-reverse overflow-hidden rounded-full bg-gray-100 dark:bg-gray-800',
       widths[props.size],
     ]
   }

@@ -110,13 +110,13 @@ const determinateOffset = computed(() => circumference.value * (1 - clampedValue
 
 <style scoped>
 .spinner-rotate {
-  animation: spinner-spin 1.4s linear infinite;
+  animation: spinner-spin 2.2s linear infinite;
 }
 
 .spinner-dash {
   stroke-dasharray: 85, 150;
   stroke-dashoffset: 0;
-  animation: spinner-stroke 1.4s ease-in-out infinite;
+  animation: spinner-stroke 2.2s ease-in-out infinite;
 }
 
 @keyframes spinner-spin {
