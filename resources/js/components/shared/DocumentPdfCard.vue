@@ -16,6 +16,7 @@
         <BaseLabel label-for="pdf-upload-input" label="Open a local PDF file" />
         <BaseFileInput
           id="pdf-upload-input"
+          :key="fileInputKey"
           accept="application/pdf"
           @update:model-value="onFileChange"
         />
@@ -55,6 +56,7 @@ const props = withDefaults(
 )
 
 const uploadedFile = ref<File | null>(null)
+const fileInputKey = ref(0)
 
 const activeFileName = computed(() => uploadedFile.value?.name || props.defaultFileName)
 
@@ -70,5 +72,6 @@ const onFileChange = (value: File | File[] | null) => {
 
 const clearUploaded = () => {
   uploadedFile.value = null
+  fileInputKey.value += 1
 }
 </script>
