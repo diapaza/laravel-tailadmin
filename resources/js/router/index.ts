@@ -155,6 +155,15 @@ const routes: RouteRecordRaw[] = [
     },
   },
   {
+    path: '/context-menu',
+    name: 'ContextMenu',
+    component: () => import('../views/UiElements/ContextMenu.vue'),
+    meta: {
+      title: 'ContextMenu',
+      requiresAuth: false,
+    },
+  },
+  {
     path: '/images',
     name: 'Images',
     component: () => import('../views/UiElements/Images.vue'),
