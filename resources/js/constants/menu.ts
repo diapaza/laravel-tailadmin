@@ -83,6 +83,7 @@ export const menuGroups: MenuGroup[] = [
           { name: 'Tabs', path: '/tabs', pro: false },
           { name: 'Tree', path: '/tree', pro: false },
           { name: 'TreeTable', path: '/tree-table', pro: false },
+          { name: 'Interactive Map 2D', path: '/interactive-map', pro: false },
         ],
       },
       {

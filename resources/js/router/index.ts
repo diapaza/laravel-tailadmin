@@ -191,6 +191,15 @@ const routes: RouteRecordRaw[] = [
     },
   },
   {
+    path: '/interactive-map',
+    name: 'InteractiveMap',
+    component: () => import('../views/UiElements/InteractiveMap.vue'),
+    meta: {
+      title: 'Interactive Map 2D',
+      requiresAuth: false,
+    },
+  },
+  {
     path: '/images',
     name: 'Images',
     component: () => import('../views/UiElements/Images.vue'),
