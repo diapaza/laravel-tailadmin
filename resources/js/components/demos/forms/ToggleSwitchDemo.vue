@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-5">
-    <div class="space-y-3">
+    <div class="flex flex-col items-start gap-3.5">
       <BaseSwitch
         v-model="notificationsEnabled"
         label="Notificaciones push"
@@ -12,7 +12,12 @@
         label="Respaldo automático"
         description="Sincronizar cambios diariamente a medianoche"
       />
-      <BaseSwitch v-model="maintenanceMode" color="warning" size="sm" label="Modo mantenimiento" />
+      <BaseSwitch
+        v-model="maintenanceMode"
+        color="warning"
+        label="Modo mantenimiento"
+        description="Restringe el acceso temporalmente durante actualizaciones"
+      />
       <BaseSwitch v-model="lockedOption" disabled label="Opción bloqueada por política" />
     </div>
 

@@ -85,9 +85,9 @@ const thumbSizeClasses = {
 }
 
 const thumbTranslateClasses = {
-  sm: 'translate-x-4',
-  md: 'translate-x-5',
-  lg: 'translate-x-6',
+  sm: 'translate-x-[18px]',
+  md: 'translate-x-[22px]',
+  lg: 'translate-x-[26px]',
 }
 
 const activeColorClasses = {
