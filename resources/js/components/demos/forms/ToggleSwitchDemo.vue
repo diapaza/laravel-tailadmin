@@ -12,13 +12,14 @@
         label="Respaldo automático"
         description="Sincronizar cambios diariamente a medianoche"
       />
-      <BaseSwitch
-        v-model="maintenanceMode"
-        color="warning"
-        label="Modo mantenimiento"
-        description="Restringe el acceso temporalmente durante actualizaciones"
-      />
-      <BaseSwitch v-model="lockedOption" disabled label="Opción bloqueada por política" />
+    </div>
+
+    <div class="border-t border-gray-100 pt-4 dark:border-gray-800">
+      <BaseLabel label="Soft Pill Switch" />
+      <div class="mt-3 flex flex-wrap items-center gap-6">
+        <BaseSwitch v-model="softToggle" variant="soft" size="md" />
+        <BaseSwitch v-model="softToggleActive" variant="soft" size="md" label="Activado" />
+      </div>
     </div>
 
     <div class="border-t border-gray-100 pt-4 dark:border-gray-800">
@@ -39,7 +40,7 @@ import BaseSwitch from '@/components/base/BaseSwitch.vue'
 
 const notificationsEnabled = ref(true)
 const autoBackup = ref(true)
-const maintenanceMode = ref(false)
-const lockedOption = ref(false)
+const softToggle = ref(false)
+const softToggleActive = ref(true)
 const rating = ref(4)
 </script>

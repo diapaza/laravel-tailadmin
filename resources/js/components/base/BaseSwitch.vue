@@ -12,17 +12,28 @@
       :aria-checked="modelValue"
       :disabled="disabled"
       :class="[
-        'relative inline-flex shrink-0 items-center rounded-full transition-colors duration-200 focus:outline-hidden focus:ring-3 focus:ring-brand-500/20',
-        trackSizeClasses[size],
-        modelValue ? activeColorClasses[color] : 'bg-gray-200 dark:bg-gray-700',
+        'relative inline-flex shrink-0 items-center transition-colors duration-200 focus:outline-hidden focus:ring-3 focus:ring-brand-500/20',
+        variant === 'soft' ? 'rounded-2xl' : 'rounded-full',
+        variant === 'soft' ? softTrackSizeClasses[size] : trackSizeClasses[size],
+        modelValue
+          ? activeColorClasses[color]
+          : variant === 'soft'
+            ? 'bg-slate-300/90 dark:bg-slate-700'
+            : 'bg-gray-200 dark:bg-gray-700',
       ]"
       @click="toggle"
     >
       <span
         :class="[
-          'inline-block transform rounded-full bg-white shadow-theme-xs transition-transform duration-200',
-          thumbSizeClasses[size],
-          modelValue ? thumbTranslateClasses[size] : 'translate-x-0.5',
+          'inline-block transform rounded-full shadow-theme-xs transition-all duration-200',
+          variant === 'soft' ? softThumbSizeClasses[size] : thumbSizeClasses[size],
+          variant === 'soft'
+            ? modelValue
+              ? `${softThumbTranslateClasses[size]} bg-white`
+              : 'translate-x-1 bg-slate-600 dark:bg-slate-300'
+            : modelValue
+              ? `${thumbTranslateClasses[size]} bg-white`
+              : 'translate-x-0.5 bg-white',
         ]"
       />
     </button>
@@ -46,6 +57,7 @@ export interface BaseSwitchProps {
   label?: string
   description?: string
   size?: 'sm' | 'md' | 'lg'
+  variant?: 'default' | 'soft'
   color?: 'primary' | 'success' | 'warning' | 'error'
   disabled?: boolean
   className?: string
@@ -55,6 +67,7 @@ const props = withDefaults(defineProps<BaseSwitchProps>(), {
   label: '',
   description: '',
   size: 'md',
+  variant: 'default',
   color: 'primary',
   disabled: false,
   className: '',
@@ -88,6 +101,24 @@ const thumbTranslateClasses = {
   sm: 'translate-x-[18px]',
   md: 'translate-x-[22px]',
   lg: 'translate-x-[26px]',
+}
+
+const softTrackSizeClasses = {
+  sm: 'h-6 w-11',
+  md: 'h-8 w-14',
+  lg: 'h-10 w-18',
+}
+
+const softThumbSizeClasses = {
+  sm: 'h-4 w-4',
+  md: 'h-6 w-6',
+  lg: 'h-8 w-8',
+}
+
+const softThumbTranslateClasses = {
+  sm: 'translate-x-6',
+  md: 'translate-x-7',
+  lg: 'translate-x-9',
 }
 
 const activeColorClasses = {
