@@ -164,6 +164,15 @@ const routes: RouteRecordRaw[] = [
     },
   },
   {
+    path: '/tabs',
+    name: 'Tabs',
+    component: () => import('../views/UiElements/Tabs.vue'),
+    meta: {
+      title: 'Tabs',
+      requiresAuth: false,
+    },
+  },
+  {
     path: '/images',
     name: 'Images',
     component: () => import('../views/UiElements/Images.vue'),

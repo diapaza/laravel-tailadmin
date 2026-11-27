@@ -80,6 +80,7 @@ export const menuGroups: MenuGroup[] = [
           { name: 'MeterGroup', path: '/meter-group', pro: false },
           { name: 'Progress', path: '/progress', pro: false },
           { name: 'ContextMenu', path: '/context-menu', pro: false },
+          { name: 'Tabs', path: '/tabs', pro: false },
         ],
       },
       {
