@@ -1,5 +1,6 @@
 import BaseBadge from './BaseBadge.vue'
 import BaseButton from './BaseButton.vue'
+import BaseCanvasMap from './BaseCanvasMap.vue'
 import BaseCard from './BaseCard.vue'
 import BaseChart from './BaseChart.vue'
 import BaseCheckbox from './BaseCheckbox.vue'
@@ -39,6 +40,7 @@ import BaseVerticalDivider from './BaseVerticalDivider.vue'
 export {
   BaseBadge,
   BaseButton,
+  BaseCanvasMap,
   BaseCard,
   BaseChart,
   BaseCheckbox,
