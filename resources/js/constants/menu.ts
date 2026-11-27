@@ -81,6 +81,8 @@ export const menuGroups: MenuGroup[] = [
           { name: 'Progress', path: '/progress', pro: false },
           { name: 'ContextMenu', path: '/context-menu', pro: false },
           { name: 'Tabs', path: '/tabs', pro: false },
+          { name: 'Tree', path: '/tree', pro: false },
+          { name: 'TreeTable', path: '/tree-table', pro: false },
         ],
       },
       {

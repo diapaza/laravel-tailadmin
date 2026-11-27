@@ -173,6 +173,24 @@ const routes: RouteRecordRaw[] = [
     },
   },
   {
+    path: '/tree',
+    name: 'Tree',
+    component: () => import('../views/UiElements/Tree.vue'),
+    meta: {
+      title: 'Tree',
+      requiresAuth: false,
+    },
+  },
+  {
+    path: '/tree-table',
+    name: 'TreeTable',
+    component: () => import('../views/UiElements/TreeTable.vue'),
+    meta: {
+      title: 'TreeTable',
+      requiresAuth: false,
+    },
+  },
+  {
     path: '/images',
     name: 'Images',
     component: () => import('../views/UiElements/Images.vue'),
