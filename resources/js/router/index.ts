@@ -38,6 +38,15 @@ const routes: RouteRecordRaw[] = [
     },
   },
   {
+    path: '/form-stepper',
+    name: 'Form Stepper',
+    component: () => import('../views/Forms/FormStepper.vue'),
+    meta: {
+      title: 'Form Stepper',
+      requiresAuth: false,
+    },
+  },
+  {
     path: '/basic-tables',
     name: 'Basic Tables',
     component: () => import('../views/Tables/BasicTables.vue'),
@@ -205,6 +214,15 @@ const routes: RouteRecordRaw[] = [
     component: () => import('../views/UiElements/Timeline.vue'),
     meta: {
       title: 'Timeline',
+      requiresAuth: false,
+    },
+  },
+  {
+    path: '/pdf-viewer',
+    name: 'PdfViewer',
+    component: () => import('../views/UiElements/PdfViewer.vue'),
+    meta: {
+      title: 'PDF Viewer',
       requiresAuth: false,
     },
   },

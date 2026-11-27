@@ -21,7 +21,9 @@ import BaseLoader from './BaseLoader.vue'
 import BaseMeterGroup from './BaseMeterGroup.vue'
 import BaseModal from './BaseModal.vue'
 import BaseMultiSelect from './BaseMultiSelect.vue'
+import BaseOtpInput from './BaseOtpInput.vue'
 import BasePasswordInput from './BasePasswordInput.vue'
+import BasePdfViewer from './BasePdfViewer.vue'
 import BaseProgressBar from './BaseProgressBar.vue'
 import BaseProgressSpinner from './BaseProgressSpinner.vue'
 import BaseRadio from './BaseRadio.vue'
@@ -29,6 +31,7 @@ import BaseSelect from './BaseSelect.vue'
 import BaseSelectSearch from './BaseSelectSearch.vue'
 import BaseSkeleton from './BaseSkeleton.vue'
 import BaseSocialButton from './BaseSocialButton.vue'
+import BaseStepper from './BaseStepper.vue'
 import BaseTable from './BaseTable.vue'
 import BaseTabs from './BaseTabs.vue'
 import BaseTextarea from './BaseTextarea.vue'
@@ -62,7 +65,9 @@ export {
   BaseMeterGroup,
   BaseModal,
   BaseMultiSelect,
+  BaseOtpInput,
   BasePasswordInput,
+  BasePdfViewer,
   BaseProgressBar,
   BaseProgressSpinner,
   BaseRadio,
@@ -70,6 +75,7 @@ export {
   BaseSelectSearch,
   BaseSkeleton,
   BaseSocialButton,
+  BaseStepper,
   BaseTable,
   BaseTabs,
   BaseTextarea,

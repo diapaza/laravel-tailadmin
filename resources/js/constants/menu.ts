@@ -33,7 +33,10 @@ export const menuGroups: MenuGroup[] = [
       {
         name: 'Forms',
         icon: ListIcon,
-        subItems: [{ name: 'Form Elements', path: '/form-elements', pro: false }],
+        subItems: [
+          { name: 'Form Elements', path: '/form-elements', pro: false },
+          { name: 'Form Stepper', path: '/form-stepper', pro: false },
+        ],
       },
       {
         name: 'Tables',
@@ -85,6 +88,7 @@ export const menuGroups: MenuGroup[] = [
           { name: 'TreeTable', path: '/tree-table', pro: false },
           { name: 'Interactive Map 2D', path: '/interactive-map', pro: false },
           { name: 'Timeline', path: '/timeline', pro: false },
+          { name: 'PDF Viewer', path: '/pdf-viewer', pro: false },
         ],
       },
       {
