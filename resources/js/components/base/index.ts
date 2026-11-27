@@ -32,6 +32,8 @@ import BaseTable from './BaseTable.vue'
 import BaseTabs from './BaseTabs.vue'
 import BaseTextarea from './BaseTextarea.vue'
 import BaseToast from './BaseToast.vue'
+import BaseTree from './BaseTree.vue'
+import BaseTreeTable from './BaseTreeTable.vue'
 import BaseVerticalDivider from './BaseVerticalDivider.vue'
 
 export {
@@ -69,5 +71,7 @@ export {
   BaseTabs,
   BaseTextarea,
   BaseToast,
+  BaseTree,
+  BaseTreeTable,
   BaseVerticalDivider,
 }
