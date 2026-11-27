@@ -2,15 +2,17 @@
   <div
     class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gray-200 bg-white p-3 dark:border-gray-800 dark:bg-white/[0.03]"
   >
-    <!-- Add Objects -->
+    <!-- Add Inventory Objects -->
     <div class="flex flex-wrap items-center gap-2">
-      <BaseButton size="sm" variant="primary" @click="emit('add', 'rect')">
-        + Desk / Box
+      <BaseButton
+        v-for="(preset, idx) in presets"
+        :key="preset.key"
+        size="sm"
+        :variant="idx === 0 ? 'primary' : 'outline'"
+        @click="emit('add-preset', preset.key)"
+      >
+        + {{ preset.label }}
       </BaseButton>
-      <BaseButton size="sm" variant="outline" @click="emit('add', 'circle')">
-        + Round Table
-      </BaseButton>
-      <BaseButton size="sm" variant="outline" @click="emit('add', 'zone')"> + Zone </BaseButton>
     </div>
 
     <!-- Viewport & History Controls -->
@@ -47,7 +49,7 @@
         :variant="showGrid ? 'primary' : 'outline'"
         @click="emit('toggle-grid')"
       >
-        Grid
+        Grilla
       </BaseButton>
       <BaseButton
         size="sm"
@@ -58,32 +60,51 @@
       </BaseButton>
 
       <BaseButton size="sm" variant="outline" :disabled="!canUndo" @click="emit('undo')">
-        Undo
+        Deshacer
       </BaseButton>
       <BaseButton size="sm" variant="outline" :disabled="!canRedo" @click="emit('redo')">
-        Redo
+        Rehacer
       </BaseButton>
 
-      <BaseButton size="sm" variant="outline" @click="emit('export-png')"> Export PNG </BaseButton>
-      <BaseButton size="sm" variant="outline" @click="emit('export-json')"> Copy JSON </BaseButton>
+      <BaseButton size="sm" variant="outline" @click="emit('export-png')">
+        Exportar PNG
+      </BaseButton>
+      <BaseButton size="sm" variant="outline" @click="emit('export-json')">
+        Copiar JSON
+      </BaseButton>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import BaseButton from '@/components/base/BaseButton.vue'
-import type { CanvasMapShape } from '@/composables/useCanvasMap'
 
-defineProps<{
-  scale: number
-  showGrid: boolean
-  snapToGrid: boolean
-  canUndo: boolean
-  canRedo: boolean
-}>()
+export interface MapAddPreset {
+  key: string
+  label: string
+}
+
+withDefaults(
+  defineProps<{
+    presets?: MapAddPreset[]
+    scale: number
+    showGrid: boolean
+    snapToGrid: boolean
+    canUndo: boolean
+    canRedo: boolean
+  }>(),
+  {
+    presets: () => [
+      { key: 'rack', label: 'Rack / Estante' },
+      { key: 'pc', label: 'Equipo PC' },
+      { key: 'server', label: 'Servidor / Red' },
+      { key: 'zone', label: 'Zona Almacén' },
+    ],
+  },
+)
 
 const emit = defineEmits<{
-  (e: 'add', shape: CanvasMapShape): void
+  (e: 'add-preset', presetKey: string): void
   (e: 'zoom-in'): void
   (e: 'zoom-out'): void
   (e: 'reset-view'): void
