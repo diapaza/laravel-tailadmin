@@ -6,14 +6,18 @@ import BaseCheckbox from './BaseCheckbox.vue'
 import BaseCloseButton from './BaseCloseButton.vue'
 import BaseDataTable from './BaseDataTable.vue'
 import BaseDivider from './BaseDivider.vue'
+import BaseDropzone from './BaseDropzone.vue'
 import BaseEmptyState from './BaseEmptyState.vue'
 import BaseErrorBoundary from './BaseErrorBoundary.vue'
+import BaseFileInput from './BaseFileInput.vue'
 import BaseFormField from './BaseFormField.vue'
 import BaseIcon from './BaseIcon.vue'
 import BaseInput from './BaseInput.vue'
+import BaseInputGroup from './BaseInputGroup.vue'
 import BaseLabel from './BaseLabel.vue'
 import BaseLoader from './BaseLoader.vue'
 import BaseModal from './BaseModal.vue'
+import BaseMultiSelect from './BaseMultiSelect.vue'
 import BasePasswordInput from './BasePasswordInput.vue'
 import BaseRadio from './BaseRadio.vue'
 import BaseSelect from './BaseSelect.vue'
@@ -34,14 +38,18 @@ export {
   BaseCloseButton,
   BaseDataTable,
   BaseDivider,
+  BaseDropzone,
   BaseEmptyState,
   BaseErrorBoundary,
+  BaseFileInput,
   BaseFormField,
   BaseIcon,
   BaseInput,
+  BaseInputGroup,
   BaseLabel,
   BaseLoader,
   BaseModal,
+  BaseMultiSelect,
   BasePasswordInput,
   BaseRadio,
   BaseSelect,
