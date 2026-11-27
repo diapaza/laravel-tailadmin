@@ -202,8 +202,9 @@ const buildItemNode = (item: CanvasMapItem): Konva.Group => {
   }
 
   const labelText = item.locked ? `🔒 ${item.label}` : item.label
+  const displayText = item.code && item.shape !== 'zone' ? `${labelText}\n${item.code}` : labelText
   const textNode = new Konva.Text({
-    text: labelText,
+    text: displayText,
     width: item.width,
     height: item.shape === 'zone' ? 28 : item.height,
     x: 0,
@@ -211,13 +212,34 @@ const buildItemNode = (item: CanvasMapItem): Konva.Group => {
     align: 'center',
     verticalAlign: item.shape === 'zone' ? 'top' : 'middle',
     fontFamily: 'Outfit, sans-serif',
-    fontSize: 13,
+    fontSize: item.shape === 'zone' ? 13 : 12,
     fontStyle: '600',
+    lineHeight: 1.35,
     fill: item.shape === 'zone' ? (isDarkMode() ? '#e5eef9' : '#1d2939') : '#ffffff',
     padding: 6,
     listening: false,
   })
   group.add(textNode)
+
+  if (item.status && item.shape !== 'zone') {
+    const statusDotColors: Record<string, string> = {
+      Disponible: '#12b76a',
+      Asignado: '#0ba5ec',
+      Mantenimiento: '#f79009',
+      Baja: '#f04438',
+    }
+    group.add(
+      new Konva.Circle({
+        x: item.shape === 'circle' ? item.width - 14 : item.width - 10,
+        y: item.shape === 'circle' ? 14 : 10,
+        radius: 5,
+        fill: statusDotColors[item.status] ?? '#98a2b3',
+        stroke: '#ffffff',
+        strokeWidth: 1.5,
+        listening: false,
+      }),
+    )
+  }
 
   group.on('mousedown touchstart', (e) => {
     e.cancelBubble = true

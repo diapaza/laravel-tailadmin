@@ -15,6 +15,9 @@ export interface CanvasMapItem {
   stroke?: string
   locked?: boolean
   category?: string
+  code?: string
+  status?: string
+  assignedTo?: string
 }
 
 const MAX_HISTORY = 50
@@ -73,6 +76,9 @@ export function useCanvasMap(initialItems: CanvasMapItem[] = []) {
       stroke: partial.stroke,
       locked: partial.locked ?? false,
       category: partial.category,
+      code: partial.code,
+      status: partial.status,
+      assignedTo: partial.assignedTo,
     }
 
     items.value = [...items.value, newItem]
