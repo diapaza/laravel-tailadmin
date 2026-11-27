@@ -2,7 +2,11 @@
   <div :class="groupClasses">
     <div
       v-if="$slots.prepend"
-      class="flex shrink-0 items-center border-r border-gray-200 px-3.5 text-sm text-gray-600 dark:border-gray-800 dark:text-gray-400"
+      :class="[
+        'flex shrink-0 items-center text-sm text-gray-600 dark:text-gray-400',
+        prependDivider ? 'border-r border-gray-200 dark:border-gray-800' : '',
+        prependFlush ? '' : 'pl-3.5 pr-2',
+      ]"
     >
       <slot name="prepend" />
     </div>
@@ -13,7 +17,11 @@
 
     <div
       v-if="$slots.append"
-      class="flex shrink-0 items-center border-l border-gray-200 px-3.5 text-sm text-gray-600 dark:border-gray-800 dark:text-gray-400"
+      :class="[
+        'flex shrink-0 items-center text-sm text-gray-600 dark:text-gray-400',
+        appendDivider ? 'border-l border-gray-200 dark:border-gray-800' : '',
+        appendFlush ? '' : 'pl-2 pr-3.5',
+      ]"
     >
       <slot name="append" />
     </div>
@@ -27,11 +35,19 @@ const props = withDefaults(
   defineProps<{
     state?: 'default' | 'error' | 'success'
     disabled?: boolean
+    prependDivider?: boolean
+    appendDivider?: boolean
+    prependFlush?: boolean
+    appendFlush?: boolean
     className?: string
   }>(),
   {
     state: 'default',
     disabled: false,
+    prependDivider: true,
+    appendDivider: true,
+    prependFlush: false,
+    appendFlush: false,
     className: '',
   },
 )

@@ -1,5 +1,5 @@
 <template>
-  <div ref="selectRef" :class="['relative w-full', wrapperClass]">
+  <div ref="selectRef" :class="['relative', borderless ? 'h-full' : 'w-full', wrapperClass]">
     <input v-if="name" type="hidden" :name="name" :value="modelValue" />
 
     <!-- Trigger -->
@@ -38,7 +38,10 @@
     >
       <div
         v-if="isOpen"
-        class="absolute z-50 w-full mt-1 bg-white rounded-lg shadow-theme-xs border border-gray-200 dark:bg-gray-900 dark:border-gray-700"
+        :class="[
+          'absolute z-50 w-full mt-1 bg-white rounded-lg shadow-theme-xs border border-gray-200 dark:bg-gray-900 dark:border-gray-700',
+          dropdownClass,
+        ]"
       >
         <ul class="max-h-60 overflow-y-auto py-1 custom-scrollbar" role="listbox">
           <li
@@ -86,8 +89,10 @@ const props = withDefaults(
     id?: string
     name?: string
     state?: 'default' | 'error' | 'success'
+    borderless?: boolean
     className?: string
     wrapperClass?: string
+    dropdownClass?: string
   }>(),
   {
     modelValue: '',
@@ -95,8 +100,10 @@ const props = withDefaults(
     placeholder: '',
     disabled: false,
     state: 'default',
+    borderless: false,
     className: '',
     wrapperClass: '',
+    dropdownClass: '',
   },
 )
 
@@ -118,8 +125,10 @@ const stateClasses = {
 }
 
 const triggerClasses = computed(() => [
-  'h-11 w-full rounded-lg border bg-transparent px-4 py-2.5 text-sm text-gray-800 shadow-theme-xs focus:outline-hidden focus:ring-3 dark:bg-gray-900 dark:text-white/90 flex items-center justify-between',
-  stateClasses[props.state],
+  props.borderless
+    ? 'h-full w-full border-0 bg-transparent px-3 text-sm text-gray-700 focus:outline-hidden dark:text-gray-300 flex items-center justify-between gap-1'
+    : 'h-11 w-full rounded-lg border bg-transparent px-4 py-2.5 text-sm text-gray-800 shadow-theme-xs focus:outline-hidden focus:ring-3 dark:bg-gray-900 dark:text-white/90 flex items-center justify-between',
+  props.borderless ? '' : stateClasses[props.state],
   props.disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer',
   props.className,
 ])

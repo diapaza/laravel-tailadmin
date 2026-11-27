@@ -3,7 +3,7 @@
     <!-- Email Input -->
     <div>
       <BaseLabel label="Email" />
-      <BaseInputGroup>
+      <BaseInputGroup :prepend-divider="false">
         <template #prepend>
           <MailIcon class="fill-current" />
         </template>
@@ -11,7 +11,8 @@
           v-model="email"
           type="email"
           placeholder="info@gmail.com"
-          class-name="h-full border-0 shadow-none focus:ring-0"
+          borderless
+          class-name="pl-1"
         />
       </BaseInputGroup>
     </div>
@@ -19,41 +20,33 @@
     <!-- Phone Input with Prepended Country Code -->
     <div>
       <BaseLabel label="Phone" />
-      <BaseInputGroup>
+      <BaseInputGroup prepend-flush>
         <template #prepend>
           <BaseSelect
             v-model="selectedCountry"
             :options="countryOptions"
-            wrapper-class="w-20 -mx-3.5"
-            class-name="h-full border-0 shadow-none focus:ring-0 px-3"
+            borderless
+            wrapper-class="w-20"
+            dropdown-class="min-w-[88px]"
             @change="updatePhoneNumber"
           />
         </template>
-        <BaseInput
-          v-model="phoneNumber"
-          type="tel"
-          placeholder="+1 (555) 000-0000"
-          class-name="h-full border-0 shadow-none focus:ring-0"
-        />
+        <BaseInput v-model="phoneNumber" type="tel" placeholder="+1 (555) 000-0000" borderless />
       </BaseInputGroup>
     </div>
 
     <!-- Phone Input with Appended Country Code -->
     <div>
       <BaseLabel label="Phone" />
-      <BaseInputGroup>
-        <BaseInput
-          v-model="phoneNumber2"
-          type="tel"
-          placeholder="+1 (555) 000-0000"
-          class-name="h-full border-0 shadow-none focus:ring-0"
-        />
+      <BaseInputGroup append-flush>
+        <BaseInput v-model="phoneNumber2" type="tel" placeholder="+1 (555) 000-0000" borderless />
         <template #append>
           <BaseSelect
             v-model="selectedCountry2"
             :options="countryOptions"
-            wrapper-class="w-20 -mx-3.5"
-            class-name="h-full border-0 shadow-none focus:ring-0 px-3"
+            borderless
+            wrapper-class="w-20"
+            dropdown-class="right-0 min-w-[88px]"
             @change="updatePhoneNumber2"
           />
         </template>
@@ -63,7 +56,7 @@
     <!-- URL Input -->
     <div>
       <BaseLabel label="URL" />
-      <BaseInputGroup>
+      <BaseInputGroup :prepend-divider="false">
         <template #prepend>
           <span class="font-medium">http://</span>
         </template>
@@ -71,7 +64,8 @@
           v-model="url"
           type="url"
           placeholder="www.tailadmin.com"
-          class-name="h-full border-0 shadow-none focus:ring-0"
+          borderless
+          class-name="pl-0.5"
         />
       </BaseInputGroup>
     </div>
@@ -79,16 +73,12 @@
     <!-- Website Input with Copy Button -->
     <div>
       <BaseLabel label="Website" />
-      <BaseInputGroup>
-        <BaseInput
-          v-model="website"
-          type="url"
-          class-name="h-full border-0 shadow-none focus:ring-0"
-        />
+      <BaseInputGroup append-flush>
+        <BaseInput v-model="website" type="url" borderless />
         <template #append>
           <button
             type="button"
-            class="inline-flex cursor-pointer items-center gap-1.5 font-medium text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
+            class="inline-flex h-full cursor-pointer items-center gap-1.5 px-3.5 font-medium text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
             @click="copyWebsite"
           >
             <svg
