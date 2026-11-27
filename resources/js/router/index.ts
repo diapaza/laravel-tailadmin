@@ -137,6 +137,15 @@ const routes: RouteRecordRaw[] = [
     },
   },
   {
+    path: '/progress',
+    name: 'Progress',
+    component: () => import('../views/UiElements/Progress.vue'),
+    meta: {
+      title: 'Progress & Meters',
+      requiresAuth: false,
+    },
+  },
+  {
     path: '/images',
     name: 'Images',
     component: () => import('../views/UiElements/Images.vue'),
