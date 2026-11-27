@@ -1,6 +1,6 @@
 <template>
   <div :class="['relative rounded-full', sizeClasses[size]]">
-    <img :src="src" :alt="alt" class="object-cover rounded-full" />
+    <img :src="src" :alt="alt" class="h-full w-full object-cover rounded-full" />
     <span
       v-if="status !== 'none'"
       :class="[
@@ -8,19 +8,19 @@
         statusSizeClasses[size],
         statusColorClasses[status] || '',
       ]"
-    ></span>
+    />
   </div>
 </template>
 
 <script setup lang="ts">
-interface AvatarProps {
+export interface BaseAvatarProps {
   src: string
   alt?: string
   size?: 'xsmall' | 'small' | 'medium' | 'large' | 'xlarge' | 'xxlarge'
   status?: 'online' | 'offline' | 'busy' | 'none'
 }
 
-const props = withDefaults(defineProps<AvatarProps>(), {
+withDefaults(defineProps<BaseAvatarProps>(), {
   alt: 'User Avatar',
   size: 'medium',
   status: 'none',

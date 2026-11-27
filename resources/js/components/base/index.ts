@@ -1,3 +1,5 @@
+import BaseAlert from './BaseAlert.vue'
+import BaseAvatar from './BaseAvatar.vue'
 import BaseBadge from './BaseBadge.vue'
 import BaseButton from './BaseButton.vue'
 import BaseCanvasMap from './BaseCanvasMap.vue'
@@ -43,6 +45,8 @@ import BaseTreeTable from './BaseTreeTable.vue'
 import BaseVerticalDivider from './BaseVerticalDivider.vue'
 
 export {
+  BaseAlert,
+  BaseAvatar,
   BaseBadge,
   BaseButton,
   BaseCanvasMap,

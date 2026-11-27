@@ -10,7 +10,9 @@
           {{ title }}
         </h4>
 
-        <p class="text-sm text-gray-500 dark:text-gray-400">{{ message }}</p>
+        <p class="text-sm text-gray-500 dark:text-gray-400">
+          {{ message }}
+        </p>
 
         <router-link
           v-if="showLink"
@@ -26,9 +28,8 @@
 
 <script setup lang="ts">
 import { SuccessIcon, ErrorIcon, WarningIcon, InfoCircleIcon } from '@/icons'
-import { computed } from 'vue'
 
-interface AlertProps {
+interface BaseAlertProps {
   variant: 'success' | 'error' | 'warning' | 'info'
   title: string
   message: string
@@ -37,7 +38,7 @@ interface AlertProps {
   linkText?: string
 }
 
-const props = withDefaults(defineProps<AlertProps>(), {
+withDefaults(defineProps<BaseAlertProps>(), {
   showLink: false,
   linkHref: '#',
   linkText: 'Learn more',
