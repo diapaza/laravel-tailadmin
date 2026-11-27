@@ -32,6 +32,7 @@ import BaseSocialButton from './BaseSocialButton.vue'
 import BaseTable from './BaseTable.vue'
 import BaseTabs from './BaseTabs.vue'
 import BaseTextarea from './BaseTextarea.vue'
+import BaseTimeline from './BaseTimeline.vue'
 import BaseToast from './BaseToast.vue'
 import BaseTree from './BaseTree.vue'
 import BaseTreeTable from './BaseTreeTable.vue'
@@ -72,6 +73,7 @@ export {
   BaseTable,
   BaseTabs,
   BaseTextarea,
+  BaseTimeline,
   BaseToast,
   BaseTree,
   BaseTreeTable,
