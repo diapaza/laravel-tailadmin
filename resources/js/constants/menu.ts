@@ -93,6 +93,10 @@ export const menuGroups: MenuGroup[] = [
           { name: 'Timeline', path: '/timeline', pro: false },
           { name: 'PDF Viewer', path: '/pdf-viewer', pro: false },
           { name: 'PickList', path: '/pick-list', pro: false },
+          { name: 'Drawer', path: '/drawer', pro: false },
+          { name: 'Accordion', path: '/accordion', pro: false },
+          { name: 'Tooltips & Popovers', path: '/tooltips-popovers', pro: false },
+          { name: 'Navigation & Utilities', path: '/navigation-utilities', pro: false },
         ],
       },
       {

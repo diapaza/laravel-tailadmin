@@ -8,16 +8,19 @@
     >
       <app-header />
       <div class="p-4 mx-auto max-w-(--breakpoint-2xl) md:p-6 dark:bg-gray-900">
-        <slot></slot>
+        <slot />
       </div>
     </div>
+    <GlobalCommandPalette />
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import AppSidebar from './AppSidebar.vue'
 import AppHeader from './AppHeader.vue'
-import { useSidebar } from '@/composables/useSidebar'
 import Backdrop from './Backdrop.vue'
+import GlobalCommandPalette from '@/components/shared/GlobalCommandPalette.vue'
+import { useSidebar } from '@/composables/useSidebar'
+
 const { isExpanded, isHovered } = useSidebar()
 </script>

@@ -236,6 +236,42 @@ const routes: RouteRecordRaw[] = [
     },
   },
   {
+    path: '/drawer',
+    name: 'Drawer',
+    component: () => import('../views/UiElements/Drawer.vue'),
+    meta: {
+      title: 'Drawer / SlideOver',
+      requiresAuth: false,
+    },
+  },
+  {
+    path: '/accordion',
+    name: 'Accordion',
+    component: () => import('../views/UiElements/Accordion.vue'),
+    meta: {
+      title: 'Accordion',
+      requiresAuth: false,
+    },
+  },
+  {
+    path: '/tooltips-popovers',
+    name: 'TooltipsPopovers',
+    component: () => import('../views/UiElements/TooltipsPopovers.vue'),
+    meta: {
+      title: 'Tooltips & Popovers',
+      requiresAuth: false,
+    },
+  },
+  {
+    path: '/navigation-utilities',
+    name: 'NavigationUtilities',
+    component: () => import('../views/UiElements/NavigationUtilities.vue'),
+    meta: {
+      title: 'Navigation & Utilities',
+      requiresAuth: false,
+    },
+  },
+  {
     path: '/images',
     name: 'Images',
     component: () => import('../views/UiElements/Images.vue'),
