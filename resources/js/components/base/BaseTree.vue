@@ -21,6 +21,7 @@
         :depth="0"
         :expanded-set="effectiveExpandedSet"
         :selected-set="selectedSet"
+        :indeterminate-set="indeterminateSet"
         :selection-mode="selectionMode"
         :show-lines="showLines"
         @toggle-expand="toggleExpand"
@@ -39,9 +40,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { toRef } from 'vue'
 import BaseInput from './BaseInput.vue'
 import BaseTreeNode, { type TreeNode } from './BaseTreeNode.vue'
+import { useTreeState } from '@/composables/useTreeState'
 import SearchIcon from '@/icons/SearchIcon.vue'
 
 export type { TreeNode }
@@ -52,6 +54,7 @@ const props = withDefaults(
     selectionMode?: 'none' | 'single' | 'multiple'
     selectedKeys?: string[]
     expandedKeys?: string[]
+    propagateSelection?: boolean
     filterable?: boolean
     filterPlaceholder?: string
     showLines?: boolean
@@ -59,6 +62,7 @@ const props = withDefaults(
   }>(),
   {
     selectionMode: 'none',
+    propagateSelection: true,
     filterable: false,
     filterPlaceholder: 'Search nodes...',
     showLines: false,
@@ -72,115 +76,27 @@ const emit = defineEmits<{
   (e: 'node-select', node: TreeNode): void
 }>()
 
-const searchQuery = ref('')
-const internalExpanded = ref<string[]>(props.expandedKeys ? [...props.expandedKeys] : [])
-const internalSelected = ref<string[]>(props.selectedKeys ? [...props.selectedKeys] : [])
-
-watch(
-  () => props.expandedKeys,
-  (val) => {
-    if (val !== undefined) internalExpanded.value = [...val]
-  },
-)
-
-watch(
-  () => props.selectedKeys,
-  (val) => {
-    if (val !== undefined) internalSelected.value = [...val]
-  },
-)
-
-const expandedSet = computed(
-  () => new Set(props.expandedKeys !== undefined ? props.expandedKeys : internalExpanded.value),
-)
-const selectedSet = computed(
-  () => new Set(props.selectedKeys !== undefined ? props.selectedKeys : internalSelected.value),
-)
-
-const filterTree = (list: TreeNode[], query: string, autoExpand: Set<string>): TreeNode[] => {
-  const result: TreeNode[] = []
-  for (const node of list) {
-    const matchesSelf = node.label.toLowerCase().includes(query)
-    const matchedChildren = node.children ? filterTree(node.children, query, autoExpand) : []
-    if (matchesSelf || matchedChildren.length > 0) {
-      if (matchedChildren.length > 0) {
-        autoExpand.add(node.key)
-      }
-      result.push({
-        ...node,
-        children: matchedChildren.length > 0 ? matchedChildren : node.children,
-      })
-    }
-  }
-  return result
-}
-
-const filterResult = computed(() => {
-  const query = searchQuery.value.trim().toLowerCase()
-  if (!query) {
-    return { nodes: props.nodes, autoExpand: new Set<string>() }
-  }
-  const autoExpand = new Set<string>()
-  return { nodes: filterTree(props.nodes, query, autoExpand), autoExpand }
+const {
+  searchQuery,
+  filteredNodes,
+  effectiveExpandedSet,
+  selectedSet,
+  indeterminateSet,
+  toggleExpand,
+  toggleSelect,
+  expandAll,
+  collapseAll,
+} = useTreeState<TreeNode>({
+  nodes: toRef(props, 'nodes'),
+  selectionMode: toRef(props, 'selectionMode'),
+  selectedKeys: toRef(props, 'selectedKeys'),
+  expandedKeys: toRef(props, 'expandedKeys'),
+  propagateSelection: toRef(props, 'propagateSelection'),
+  matchNode: (node, query) => node.label.toLowerCase().includes(query),
+  onUpdateSelected: (keys) => emit('update:selectedKeys', keys),
+  onUpdateExpanded: (keys) => emit('update:expandedKeys', keys),
+  onNodeSelect: (node) => emit('node-select', node),
 })
-
-const filteredNodes = computed(() => filterResult.value.nodes)
-
-const effectiveExpandedSet = computed(() => {
-  if (filterResult.value.autoExpand.size === 0) return expandedSet.value
-  return new Set([...expandedSet.value, ...filterResult.value.autoExpand])
-})
-
-const toggleExpand = (key: string) => {
-  const next = new Set(expandedSet.value)
-  if (next.has(key)) {
-    next.delete(key)
-  } else {
-    next.add(key)
-  }
-  const arr = Array.from(next)
-  internalExpanded.value = arr
-  emit('update:expandedKeys', arr)
-}
-
-const toggleSelect = (node: TreeNode) => {
-  let next: string[]
-  if (props.selectionMode === 'single') {
-    next = selectedSet.value.has(node.key) ? [] : [node.key]
-  } else {
-    const set = new Set(selectedSet.value)
-    if (set.has(node.key)) {
-      set.delete(node.key)
-    } else {
-      set.add(node.key)
-    }
-    next = Array.from(set)
-  }
-  internalSelected.value = next
-  emit('update:selectedKeys', next)
-  emit('node-select', node)
-}
-
-const collectAllParentKeys = (list: TreeNode[], acc: string[] = []): string[] => {
-  for (const node of list) {
-    if (node.children && node.children.length > 0) {
-      acc.push(node.key)
-      collectAllParentKeys(node.children, acc)
-    }
-  }
-  return acc
-}
-
-const expandAll = () => {
-  const allKeys = collectAllParentKeys(props.nodes)
-  internalExpanded.value = allKeys
-  emit('update:expandedKeys', allKeys)
-}
-
-const collapseAll = () => {
-  internalExpanded.value = []
-  emit('update:expandedKeys', [])
-}
 
 defineExpose({ expandAll, collapseAll })
 </script>

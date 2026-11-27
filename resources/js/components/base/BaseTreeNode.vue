@@ -25,12 +25,13 @@
         v-if="selectionMode === 'multiple'"
         :class="[
           'flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors',
-          isSelected
+          isSelected || isIndeterminate
             ? 'border-brand-500 bg-brand-500 text-white'
             : 'border-gray-300 bg-transparent dark:border-gray-700',
         ]"
       >
         <CheckIcon v-if="isSelected" class="h-3 w-3 stroke-white" />
+        <span v-else-if="isIndeterminate" class="h-0.5 w-2 rounded-full bg-white" />
       </span>
 
       <!-- Node Icon -->
@@ -75,6 +76,7 @@
         :depth="showLines ? 0 : depth + 1"
         :expanded-set="expandedSet"
         :selected-set="selectedSet"
+        :indeterminate-set="indeterminateSet"
         :selection-mode="selectionMode"
         :show-lines="showLines"
         @toggle-expand="emit('toggle-expand', $event)"
@@ -110,6 +112,7 @@ const props = defineProps<{
   depth: number
   expandedSet: Set<string>
   selectedSet: Set<string>
+  indeterminateSet: Set<string>
   selectionMode: 'none' | 'single' | 'multiple'
   showLines: boolean
 }>()
@@ -126,6 +129,7 @@ defineSlots<{
 const hasChildren = computed(() => Boolean(props.node.children && props.node.children.length > 0))
 const isExpanded = computed(() => props.expandedSet.has(props.node.key))
 const isSelected = computed(() => props.selectedSet.has(props.node.key))
+const isIndeterminate = computed(() => props.indeterminateSet.has(props.node.key))
 
 const rowClasses = computed(() => [
   'flex items-center gap-2 rounded-lg py-1.5 pr-3 transition-colors select-none',
