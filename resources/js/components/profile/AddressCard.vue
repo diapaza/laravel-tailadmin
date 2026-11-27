@@ -1,22 +1,14 @@
 <template>
   <div>
-    <div class="p-5 border border-gray-200 rounded-2xl dark:border-gray-800 lg:p-6">
-      <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-        <div>
-          <h4 class="text-lg font-semibold text-gray-800 dark:text-white/90 lg:mb-6">Address</h4>
-          <div class="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-7 2xl:gap-x-32">
-            <KeyValueDisplay label="Country" :value="address.country" />
-            <KeyValueDisplay label="City/State" :value="address.cityState" />
-            <KeyValueDisplay label="Postal Code" :value="address.postalCode" />
-            <KeyValueDisplay label="TAX ID" :value="address.taxId" />
-          </div>
-        </div>
-        <button class="edit-button" @click="isProfileAddressModal = true">
-          <EditIcon class="fill-current" />
-          Edit
-        </button>
+    <ProfileSectionCard title="Address" @edit="isProfileAddressModal = true">
+      <div class="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-7 2xl:gap-x-32">
+        <KeyValueDisplay label="Country" :value="address.country" />
+        <KeyValueDisplay label="City/State" :value="address.cityState" />
+        <KeyValueDisplay label="Postal Code" :value="address.postalCode" />
+        <KeyValueDisplay label="TAX ID" :value="address.taxId" />
       </div>
-    </div>
+    </ProfileSectionCard>
+
     <BaseModal
       v-model:is-open="isProfileAddressModal"
       title="Edit Address"
@@ -63,7 +55,7 @@ import BaseInput from '@/components/base/BaseInput.vue'
 import BaseButton from '@/components/base/BaseButton.vue'
 import BaseLabel from '@/components/base/BaseLabel.vue'
 import KeyValueDisplay from '@/components/shared/KeyValueDisplay.vue'
-import EditIcon from '@/icons/EditIcon.vue'
+import ProfileSectionCard from '@/components/shared/ProfileSectionCard.vue'
 
 const isProfileAddressModal = ref(false)
 

@@ -11,25 +11,7 @@
       </div>
 
       <div class="flex items-center gap-3">
-        <div class="relative">
-          <div
-            class="inline-flex items-center gap-0.5 rounded-lg bg-gray-100 p-0.5 dark:bg-gray-900"
-          >
-            <button
-              v-for="option in options"
-              :key="option.value"
-              :class="[
-                selected === option.value
-                  ? 'shadow-theme-xs text-gray-900 dark:text-white bg-white dark:bg-gray-800'
-                  : 'text-gray-500 dark:text-gray-400',
-                'px-3 py-2 font-medium rounded-md text-theme-sm hover:text-gray-900 hover:shadow-theme-xs dark:hover:bg-gray-800 dark:hover:text-white',
-              ]"
-              @click="selected = option.value"
-            >
-              {{ option.label }}
-            </button>
-          </div>
-        </div>
+        <BaseSegmentedControl v-model="selected" :options="options" />
 
         <div class="relative">
           <flat-pickr
@@ -61,6 +43,7 @@
 import { ref } from 'vue'
 import flatPickr from 'vue-flatpickr-component'
 import BaseChart from '@/components/base/BaseChart.vue'
+import BaseSegmentedControl from '@/components/base/BaseSegmentedControl.vue'
 import CalenderIcon from '@/icons/CalenderIcon.vue'
 import { createAreaChartOptions } from '@/components/charts/chart-options'
 

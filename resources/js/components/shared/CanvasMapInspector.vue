@@ -70,21 +70,11 @@
 
       <div>
         <BaseLabel label="Color" />
-        <div class="flex flex-wrap gap-2">
-          <button
-            v-for="swatch in swatches"
-            :key="swatch"
-            type="button"
-            class="h-6 w-6 rounded-full border-2 transition-transform hover:scale-110"
-            :class="
-              item.fill === swatch
-                ? 'border-gray-900 scale-110 dark:border-white'
-                : 'border-transparent'
-            "
-            :style="{ backgroundColor: swatch }"
-            @click="update({ fill: swatch })"
-          />
-        </div>
+        <BaseColorPicker
+          :model-value="item.fill"
+          :swatches="swatches"
+          @update:model-value="update({ fill: $event })"
+        />
       </div>
 
       <div class="grid grid-cols-2 gap-3">
@@ -161,6 +151,7 @@
 <script setup lang="ts">
 import BaseBadge from '@/components/base/BaseBadge.vue'
 import BaseButton from '@/components/base/BaseButton.vue'
+import BaseColorPicker from '@/components/base/BaseColorPicker.vue'
 import BaseCheckbox from '@/components/base/BaseCheckbox.vue'
 import BaseInput from '@/components/base/BaseInput.vue'
 import BaseLabel from '@/components/base/BaseLabel.vue'
