@@ -23,7 +23,7 @@
       </template>
 
       <template #panel-notifications>
-        <div class="space-y-4">
+        <div class="flex flex-col gap-3 text-gray-700 dark:text-gray-300">
           <BaseCheckbox v-model="settings.emailAlerts" label="Email notifications for new orders" />
           <BaseCheckbox v-model="settings.weeklyDigest" label="Weekly analytics digest report" />
           <BaseCheckbox
