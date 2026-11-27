@@ -8,7 +8,8 @@
 
     <!-- Multiple Select Input -->
     <div>
-      <MultipleSelect v-model="selectedItems" :options="optionss" class="w-full" />
+      <BaseLabel label="Multiple Select Input" />
+      <BaseMultiSelect v-model="selectedItems" :options="optionss" />
     </div>
   </div>
 </template>
@@ -17,7 +18,7 @@
 import { ref } from 'vue'
 import BaseLabel from '@/components/base/BaseLabel.vue'
 import BaseSelect from '@/components/base/BaseSelect.vue'
-import MultipleSelect from './MultipleSelect.vue'
+import BaseMultiSelect from '@/components/base/BaseMultiSelect.vue'
 import type { SelectOption } from '@/composables/useSelect'
 
 const optionss: SelectOption[] = [

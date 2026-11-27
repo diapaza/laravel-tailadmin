@@ -12,7 +12,7 @@
         <ComponentCard title="Select Search">
           <SelectSearch />
         </ComponentCard>
-        <ComponentCard title="Inputs States">
+        <ComponentCard title="Textarea Input">
           <TextArea />
         </ComponentCard>
         <ComponentCard title="Inputs States">
@@ -24,33 +24,37 @@
           <InputGroup />
         </ComponentCard>
         <ComponentCard title="File Input">
-          <FileInput />
+          <div>
+            <BaseLabel label="Upload file" />
+            <BaseFileInput />
+          </div>
         </ComponentCard>
         <ComponentCard title="Checkboxes">
           <CheckboxInput />
         </ComponentCard>
         <ComponentCard title="Dropzone">
-          <Dropzone />
+          <BaseDropzone />
         </ComponentCard>
       </div>
     </div>
   </AdminLayout>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
-import PageBreadcrumb from '@/components/shared/PageBreadcrumb.vue'
 import AdminLayout from '@/components/layout/AdminLayout.vue'
-import DefaultInputs from '@/components/demos/forms/DefaultInputs.vue'
+import BaseDropzone from '@/components/base/BaseDropzone.vue'
+import BaseFileInput from '@/components/base/BaseFileInput.vue'
+import BaseLabel from '@/components/base/BaseLabel.vue'
 import ComponentCard from '@/components/shared/ComponentCard.vue'
+import PageBreadcrumb from '@/components/shared/PageBreadcrumb.vue'
+import CheckboxInput from '@/components/demos/forms/CheckboxInput.vue'
+import DefaultInputs from '@/components/demos/forms/DefaultInputs.vue'
+import InputGroup from '@/components/demos/forms/InputGroup.vue'
+import InputState from '@/components/demos/forms/InputState.vue'
 import SelectInput from '@/components/demos/forms/SelectInput.vue'
 import SelectSearch from '@/components/demos/forms/SelectSearch.vue'
-import InputState from '@/components/demos/forms/InputState.vue'
 import TextArea from '@/components/demos/forms/TextArea.vue'
-import InputGroup from '@/components/demos/forms/InputGroup.vue'
-import Dropzone from '@/components/demos/forms/Dropzone.vue'
-import FileInput from '@/components/demos/forms/FileInput.vue'
-import CheckboxInput from '@/components/demos/forms/CheckboxInput.vue'
 
 const currentPageTitle = ref('Form Elements')
 </script>
