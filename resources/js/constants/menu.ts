@@ -97,6 +97,8 @@ export const menuGroups: MenuGroup[] = [
           { name: 'Accordion', path: '/accordion', pro: false },
           { name: 'Tooltips & Popovers', path: '/tooltips-popovers', pro: false },
           { name: 'Navigation & Utilities', path: '/navigation-utilities', pro: false },
+          { name: 'Kanban Board', path: '/kanban', pro: false },
+          { name: 'Advanced Controls', path: '/advanced-controls', pro: false },
         ],
       },
       {

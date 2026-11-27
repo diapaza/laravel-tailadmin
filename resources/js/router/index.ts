@@ -272,6 +272,24 @@ const routes: RouteRecordRaw[] = [
     },
   },
   {
+    path: '/kanban',
+    name: 'Kanban',
+    component: () => import('../views/UiElements/Kanban.vue'),
+    meta: {
+      title: 'Kanban Board',
+      requiresAuth: false,
+    },
+  },
+  {
+    path: '/advanced-controls',
+    name: 'AdvancedControls',
+    component: () => import('../views/UiElements/AdvancedControls.vue'),
+    meta: {
+      title: 'Advanced Controls',
+      requiresAuth: false,
+    },
+  },
+  {
     path: '/images',
     name: 'Images',
     component: () => import('../views/UiElements/Images.vue'),

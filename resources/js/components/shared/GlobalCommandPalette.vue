@@ -8,15 +8,16 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import BaseCommandPalette, {
   type CommandPaletteItem,
 } from '@/components/base/BaseCommandPalette.vue'
+import { useCommandPalette } from '@/composables/useCommandPalette'
 import { menuGroups } from '@/constants/menu'
 
 const router = useRouter()
-const isOpen = ref(false)
+const { isOpen, toggle } = useCommandPalette()
 
 const commandItems = computed<CommandPaletteItem[]>(() => {
   const result: CommandPaletteItem[] = []
@@ -54,15 +55,9 @@ const onSelect = (item: CommandPaletteItem) => {
 const onKeydown = (e: KeyboardEvent) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault()
-    isOpen.value = !isOpen.value
+    toggle()
   }
 }
-
-const open = () => {
-  isOpen.value = true
-}
-
-defineExpose({ open })
 
 onMounted(() => window.addEventListener('keydown', onKeydown))
 onUnmounted(() => window.removeEventListener('keydown', onKeydown))

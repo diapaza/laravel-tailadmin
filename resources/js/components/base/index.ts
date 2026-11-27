@@ -15,6 +15,7 @@ import BaseCommandPalette from './BaseCommandPalette.vue'
 import BaseContextMenu from './BaseContextMenu.vue'
 import BaseCopyButton from './BaseCopyButton.vue'
 import BaseDataTable from './BaseDataTable.vue'
+import BaseDatePicker from './BaseDatePicker.vue'
 import BaseDivider from './BaseDivider.vue'
 import BaseDrawer from './BaseDrawer.vue'
 import BaseDropzone from './BaseDropzone.vue'
@@ -25,7 +26,10 @@ import BaseFormField from './BaseFormField.vue'
 import BaseIcon from './BaseIcon.vue'
 import BaseInput from './BaseInput.vue'
 import BaseInputGroup from './BaseInputGroup.vue'
+import BaseKanban from './BaseKanban.vue'
+import BaseKbd from './BaseKbd.vue'
 import BaseLabel from './BaseLabel.vue'
+import BaseLightbox from './BaseLightbox.vue'
 import BaseLoader from './BaseLoader.vue'
 import BaseMeterGroup from './BaseMeterGroup.vue'
 import BaseModal from './BaseModal.vue'
@@ -41,11 +45,12 @@ import BaseProgressBar from './BaseProgressBar.vue'
 import BaseProgressSpinner from './BaseProgressSpinner.vue'
 import BaseRadio from './BaseRadio.vue'
 import BaseRating from './BaseRating.vue'
+import BaseSegmentedControl from './BaseSegmentedControl.vue'
 import BaseSelect from './BaseSelect.vue'
 import BaseSelectSearch from './BaseSelectSearch.vue'
 import BaseSkeleton from './BaseSkeleton.vue'
 import BaseSlider from './BaseSlider.vue'
-import BaseSocialButton from './BaseSocialButton.vue'
+import BaseSplitButton from './BaseSplitButton.vue'
 import BaseStepper from './BaseStepper.vue'
 import BaseSwitch from './BaseSwitch.vue'
 import BaseTable from './BaseTable.vue'
@@ -77,6 +82,7 @@ export {
   BaseContextMenu,
   BaseCopyButton,
   BaseDataTable,
+  BaseDatePicker,
   BaseDivider,
   BaseDrawer,
   BaseDropzone,
@@ -87,7 +93,10 @@ export {
   BaseIcon,
   BaseInput,
   BaseInputGroup,
+  BaseKanban,
+  BaseKbd,
   BaseLabel,
+  BaseLightbox,
   BaseLoader,
   BaseMeterGroup,
   BaseModal,
@@ -103,11 +112,12 @@ export {
   BaseProgressSpinner,
   BaseRadio,
   BaseRating,
+  BaseSegmentedControl,
   BaseSelect,
   BaseSelectSearch,
   BaseSkeleton,
   BaseSlider,
-  BaseSocialButton,
+  BaseSplitButton,
   BaseStepper,
   BaseSwitch,
   BaseTable,

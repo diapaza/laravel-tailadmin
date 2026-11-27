@@ -24,11 +24,7 @@
               class="w-full bg-transparent text-sm text-gray-800 placeholder:text-gray-400 focus:outline-hidden dark:text-white/90"
               @keydown="onKeydown"
             />
-            <kbd
-              class="rounded border border-gray-200 bg-gray-50 px-1.5 py-0.5 text-[11px] font-medium text-gray-500 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400"
-            >
-              ESC
-            </kbd>
+            <BaseKbd>ESC</BaseKbd>
           </div>
 
           <!-- Results -->
@@ -87,6 +83,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
+import BaseKbd from './BaseKbd.vue'
 import SearchIcon from '@/icons/SearchIcon.vue'
 
 export interface CommandPaletteItem {

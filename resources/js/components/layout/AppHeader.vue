@@ -32,6 +32,7 @@
         class="items-center justify-between w-full gap-4 px-5 py-4 shadow-theme-md lg:flex lg:justify-end lg:px-0 lg:shadow-none"
       >
         <div class="flex items-center gap-2 2xsm:gap-3">
+          <CommandPaletteTrigger />
           <ThemeToggler />
           <NotificationMenu />
         </div>
@@ -47,6 +48,7 @@ import { useSidebar } from '@/composables/useSidebar'
 import CloseIcon from '@/icons/CloseIcon.vue'
 import MenuIcon from '@/icons/MenuIcon.vue'
 import HorizontalDots from '@/icons/HorizontalDots.vue'
+import CommandPaletteTrigger from '../shared/CommandPaletteTrigger.vue'
 import ThemeToggler from '../shared/ThemeToggler.vue'
 import HeaderLogo from './header/HeaderLogo.vue'
 import NotificationMenu from './header/NotificationMenu.vue'

@@ -28,6 +28,11 @@
     </div>
 
     <div>
+      <BaseLabel label="Fecha de auditoría (DatePicker con presets)" />
+      <BaseDatePicker v-model="auditDate" />
+    </div>
+
+    <div>
       <BaseLabel label="Color de etiqueta / zona" />
       <BaseColorPicker v-model="zoneColor" />
     </div>
@@ -37,6 +42,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import BaseColorPicker from '@/components/base/BaseColorPicker.vue'
+import BaseDatePicker from '@/components/base/BaseDatePicker.vue'
 import BaseLabel from '@/components/base/BaseLabel.vue'
 import BaseNumberInput from '@/components/base/BaseNumberInput.vue'
 import BaseSlider from '@/components/base/BaseSlider.vue'
@@ -46,5 +52,6 @@ const cpuThreshold = ref(75)
 const stockQty = ref(24)
 const unitPrice = ref(450)
 const assetTags = ref(['TI', 'Almacén A', 'Garantía'])
+const auditDate = ref(new Date().toISOString().split('T')[0])
 const zoneColor = ref('#465FFF')
 </script>
