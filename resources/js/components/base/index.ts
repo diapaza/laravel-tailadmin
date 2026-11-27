@@ -16,9 +16,12 @@ import BaseInput from './BaseInput.vue'
 import BaseInputGroup from './BaseInputGroup.vue'
 import BaseLabel from './BaseLabel.vue'
 import BaseLoader from './BaseLoader.vue'
+import BaseMeterGroup from './BaseMeterGroup.vue'
 import BaseModal from './BaseModal.vue'
 import BaseMultiSelect from './BaseMultiSelect.vue'
 import BasePasswordInput from './BasePasswordInput.vue'
+import BaseProgressBar from './BaseProgressBar.vue'
+import BaseProgressSpinner from './BaseProgressSpinner.vue'
 import BaseRadio from './BaseRadio.vue'
 import BaseSelect from './BaseSelect.vue'
 import BaseSelectSearch from './BaseSelectSearch.vue'
@@ -48,9 +51,12 @@ export {
   BaseInputGroup,
   BaseLabel,
   BaseLoader,
+  BaseMeterGroup,
   BaseModal,
   BaseMultiSelect,
   BasePasswordInput,
+  BaseProgressBar,
+  BaseProgressSpinner,
   BaseRadio,
   BaseSelect,
   BaseSelectSearch,
