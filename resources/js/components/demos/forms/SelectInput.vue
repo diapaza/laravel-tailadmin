@@ -3,11 +3,7 @@
     <!-- Single Select Input -->
     <div>
       <BaseLabel label="Select Input" />
-      <BaseSelect
-        v-model="singleSelect"
-        placeholder="Select Option"
-        :options="selectOptions"
-      />
+      <BaseSelect v-model="singleSelect" placeholder="Select Option" :options="selectOptions" />
     </div>
 
     <!-- Multiple Select Input -->
@@ -18,12 +14,13 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
 import BaseLabel from '@/components/base/BaseLabel.vue'
 import BaseSelect from '@/components/base/BaseSelect.vue'
 import MultipleSelect from './MultipleSelect.vue'
+import type { SelectOption } from '@/composables/useSelect'
 
-const optionss = [
+const optionss: SelectOption[] = [
   { value: 'apple', label: 'Apple' },
   { value: 'banana', label: 'Banana' },
   { value: 'cherry', label: 'Cherry' },
@@ -32,22 +29,13 @@ const optionss = [
   { value: 'graphs', label: 'Graphs' },
 ]
 
-const selectedItems = ref([])
+const selectedItems = ref<SelectOption[]>([])
 
 const singleSelect = ref('')
 
-const selectOptions = [
+const selectOptions: SelectOption[] = [
   { value: 'marketing', label: 'Marketing' },
   { value: 'template', label: 'Template' },
   { value: 'development', label: 'Development' },
 ]
-
-const options = ref([
-  { text: 'Option 1', selected: false },
-  { text: 'Option 2', selected: false },
-  { text: 'Option 3', selected: false },
-  { text: 'Option 4', selected: false },
-])
-
-const selected = computed(() => options.value.filter((option) => option.selected))
 </script>
