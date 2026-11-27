@@ -137,11 +137,20 @@ const routes: RouteRecordRaw[] = [
     },
   },
   {
+    path: '/meter-group',
+    name: 'MeterGroup',
+    component: () => import('../views/UiElements/MeterGroup.vue'),
+    meta: {
+      title: 'MeterGroup',
+      requiresAuth: false,
+    },
+  },
+  {
     path: '/progress',
     name: 'Progress',
     component: () => import('../views/UiElements/Progress.vue'),
     meta: {
-      title: 'Progress & Meters',
+      title: 'Progress',
       requiresAuth: false,
     },
   },

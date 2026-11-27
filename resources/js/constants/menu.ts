@@ -77,7 +77,8 @@ export const menuGroups: MenuGroup[] = [
           { name: 'Modal', path: '/modal', pro: false },
           { name: 'Dialogs', path: '/dialogs', pro: false },
           { name: 'Toasts', path: '/toasts', pro: false },
-          { name: 'Progress & Meters', path: '/progress', pro: false },
+          { name: 'MeterGroup', path: '/meter-group', pro: false },
+          { name: 'Progress', path: '/progress', pro: false },
         ],
       },
       {
