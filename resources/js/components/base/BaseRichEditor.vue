@@ -205,6 +205,66 @@
         <Unlink class="h-4 w-4" />
       </button>
 
+      <!-- Image -->
+      <template v-if="enableImages">
+        <BasePopover title="Insertar imagen" position="bottom-start" class-name="w-72">
+          <template #trigger>
+            <button
+              type="button"
+              title="Insertar imagen"
+              :disabled="disabled"
+              :class="btnClass(editor.isActive('image'))"
+            >
+              <ImagePlus class="h-4 w-4" />
+            </button>
+          </template>
+          <template #default="{ close }">
+            <div class="space-y-3">
+              <div class="flex items-center gap-2">
+                <BaseInput
+                  v-model="imageUrl"
+                  type="url"
+                  placeholder="https://ejemplo.com/imagen.png"
+                  class-name="h-9 text-xs"
+                  @keydown.enter.prevent="insertImageFromUrl(close)"
+                />
+                <BaseButton
+                  size="sm"
+                  variant="primary"
+                  :disabled="!imageUrl.trim()"
+                  @click="insertImageFromUrl(close)"
+                >
+                  Insertar
+                </BaseButton>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <span class="h-px flex-1 bg-gray-200 dark:bg-gray-800" />
+                <span class="text-[11px] text-gray-400">o</span>
+                <span class="h-px flex-1 bg-gray-200 dark:bg-gray-800" />
+              </div>
+
+              <BaseButton
+                size="sm"
+                variant="outline"
+                class-name="w-full"
+                @click="triggerImageUpload(close)"
+              >
+                <Upload class="h-3.5 w-3.5" />
+                Subir desde dispositivo
+              </BaseButton>
+            </div>
+          </template>
+        </BasePopover>
+        <input
+          ref="fileInputRef"
+          type="file"
+          accept="image/*"
+          class="hidden"
+          @change="onImageFileSelected"
+        />
+      </template>
+
       <!-- Table Controls -->
       <template v-if="enableTables">
         <span class="mx-1 h-5 w-px bg-gray-200 dark:bg-gray-700" />
@@ -271,7 +331,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import {
   AlignCenter,
   AlignLeft,
@@ -282,6 +342,7 @@ import {
   Heading1,
   Heading2,
   Heading3,
+  ImagePlus,
   Italic,
   Link2,
   List,
@@ -296,12 +357,17 @@ import {
   Underline,
   Undo2,
   Unlink,
+  Upload,
 } from '@lucide/vue'
+import Image from '@tiptap/extension-image'
 import Placeholder from '@tiptap/extension-placeholder'
 import { Table, TableCell, TableHeader, TableRow } from '@tiptap/extension-table'
 import TextAlign from '@tiptap/extension-text-align'
 import StarterKit from '@tiptap/starter-kit'
 import { EditorContent, useEditor } from '@tiptap/vue-3'
+import BaseButton from './BaseButton.vue'
+import BaseInput from './BaseInput.vue'
+import BasePopover from './BasePopover.vue'
 
 const props = withDefaults(
   defineProps<{
@@ -310,6 +376,7 @@ const props = withDefaults(
     minHeight?: string
     disabled?: boolean
     readonly?: boolean
+    enableImages?: boolean
     enableTables?: boolean
     showWordCount?: boolean
     className?: string
@@ -319,6 +386,7 @@ const props = withDefaults(
     minHeight: '220px',
     disabled: false,
     readonly: false,
+    enableImages: true,
     enableTables: true,
     showWordCount: true,
     className: '',
@@ -328,6 +396,10 @@ const props = withDefaults(
 const emit = defineEmits<{
   (e: 'update:modelValue', value: string): void
 }>()
+
+const imageUrl = ref('')
+const fileInputRef = ref<HTMLInputElement | null>(null)
+let closePopoverAfterUpload: (() => void) | null = null
 
 const editor = useEditor({
   content: props.modelValue,
@@ -344,6 +416,7 @@ const editor = useEditor({
     TextAlign.configure({
       types: ['heading', 'paragraph'],
     }),
+    ...(props.enableImages ? [Image.configure({ inline: false, allowBase64: true })] : []),
     ...(props.enableTables
       ? [Table.configure({ resizable: true }), TableRow, TableHeader, TableCell]
       : []),
@@ -390,6 +463,37 @@ const setLink = () => {
     return
   }
   editor.value.chain().focus().extendMarkRange('link').setLink({ href: url }).run()
+}
+
+const insertImageFromUrl = (close: () => void) => {
+  const url = imageUrl.value.trim()
+  if (!url || !editor.value) return
+  editor.value.chain().focus().setImage({ src: url }).run()
+  imageUrl.value = ''
+  close()
+}
+
+const triggerImageUpload = (close: () => void) => {
+  closePopoverAfterUpload = close
+  fileInputRef.value?.click()
+}
+
+const onImageFileSelected = (event: Event) => {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+  if (!file || !editor.value) return
+
+  const reader = new FileReader()
+  reader.onload = () => {
+    const result = typeof reader.result === 'string' ? reader.result : ''
+    if (result) {
+      editor.value?.chain().focus().setImage({ src: result, alt: file.name }).run()
+    }
+    closePopoverAfterUpload?.()
+    closePopoverAfterUpload = null
+  }
+  reader.readAsDataURL(file)
+  input.value = ''
 }
 
 const btnClass = (active: boolean) => [
@@ -494,5 +598,18 @@ const btnClass = (active: boolean) => [
   background-color: rgba(148, 163, 184, 0.12);
   font-weight: 600;
   text-align: left;
+}
+
+.rich-editor-content :deep(.tiptap img) {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  margin: 0.75rem 0;
+  display: block;
+}
+
+.rich-editor-content :deep(.tiptap img.ProseMirror-selectednode) {
+  outline: 2px solid #465fff;
+  outline-offset: 2px;
 }
 </style>
