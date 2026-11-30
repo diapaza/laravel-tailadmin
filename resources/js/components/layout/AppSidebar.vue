@@ -20,7 +20,11 @@
       </router-link>
     </div>
 
-    <div class="flex flex-col overflow-y-auto duration-300 ease-linear no-scrollbar">
+    <div
+      ref="scrollContainerRef"
+      class="flex flex-col overflow-y-auto duration-300 ease-linear no-scrollbar"
+      @scroll="handleScroll"
+    >
       <nav class="mb-6">
         <div class="flex flex-col gap-4">
           <div v-for="(menuGroup, groupIndex) in menuGroups" :key="groupIndex">
@@ -209,7 +213,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import BaseBadge from '@/components/base/BaseBadge.vue'
 import { ChevronDownIcon, HorizontalDots } from '@/icons'
@@ -220,8 +224,58 @@ import type { MenuBadgeColor, MenuItem, MenuSubItem } from '@/types'
 
 const route = useRoute()
 
-const { isExpanded, isMobileOpen, isHovered, openSubmenu } = useSidebar()
+const { isExpanded, isMobileOpen, isHovered, openSubmenu, sidebarScrollTop, setSidebarScrollTop } =
+  useSidebar()
 const { getBadge, formatBadge } = useSidebarBadges()
+
+const scrollContainerRef = ref<HTMLElement | null>(null)
+
+const handleScroll = () => {
+  if (scrollContainerRef.value) {
+    setSidebarScrollTop(scrollContainerRef.value.scrollTop)
+  }
+}
+
+const scrollActiveItemIntoView = (behavior: ScrollBehavior = 'smooth') => {
+  const container = scrollContainerRef.value
+  if (!container) return
+
+  const activeEl = container.querySelector<HTMLElement>(
+    'a.menu-dropdown-item-active, a.menu-item-active',
+  )
+  if (!activeEl) return
+
+  const containerRect = container.getBoundingClientRect()
+  const activeRect = activeEl.getBoundingClientRect()
+  const isVisible =
+    activeRect.top >= containerRect.top + 12 && activeRect.bottom <= containerRect.bottom - 12
+
+  if (!isVisible) {
+    const offsetTop = activeRect.top - containerRect.top + container.scrollTop
+    const targetTop = Math.max(
+      0,
+      offsetTop - container.clientHeight / 2 + activeEl.clientHeight / 2,
+    )
+    container.scrollTo({ top: targetTop, behavior })
+    setSidebarScrollTop(targetTop)
+  }
+}
+
+onMounted(async () => {
+  if (scrollContainerRef.value && sidebarScrollTop.value > 0) {
+    scrollContainerRef.value.scrollTop = sidebarScrollTop.value
+  }
+  await nextTick()
+  scrollActiveItemIntoView('auto')
+})
+
+watch(
+  () => route.path,
+  async () => {
+    await nextTick()
+    scrollActiveItemIntoView('smooth')
+  },
+)
 
 const isOpen = computed(() => isExpanded.value || isHovered.value || isMobileOpen.value)
 
