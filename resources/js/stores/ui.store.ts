@@ -1,7 +1,9 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
+import { useToast } from '@/composables/useToast'
 
 export const useUIStore = defineStore('ui', () => {
+  const toast = useToast()
   const isSidebarExpanded = ref(true)
   const isMobileSidebarOpen = ref(false)
   const isAppLoading = ref(false)
@@ -31,6 +33,7 @@ export const useUIStore = defineStore('ui', () => {
   }) => {
     const id = Date.now()
     notifications.value.push({ id, ...notification })
+    toast[notification.type](notification.message)
     setTimeout(() => {
       removeNotification(id)
     }, 5000)
