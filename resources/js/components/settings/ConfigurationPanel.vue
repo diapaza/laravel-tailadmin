@@ -2,21 +2,28 @@
   <div class="space-y-6">
     <!-- Top Action Bar -->
     <div
-      class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-gray-200 bg-white px-5 py-4 dark:border-gray-800 dark:bg-white/[0.03]"
+      class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-gray-200 bg-white px-5 py-4 shadow-theme-sm dark:border-gray-800 dark:bg-white/[0.03]"
     >
-      <div>
-        <div class="flex items-center gap-2.5">
-          <h2 class="text-base font-semibold text-gray-800 dark:text-white/90">
-            Configuración del Sistema
-          </h2>
-          <BaseBadge v-if="isDirty" color="warning" variant="light" size="sm">
-            Cambios sin guardar
-          </BaseBadge>
-          <BaseBadge v-else color="success" variant="light" size="sm"> Sincronizado </BaseBadge>
+      <div class="flex items-center gap-3.5">
+        <div
+          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-400"
+        >
+          <Settings class="h-5 w-5" />
         </div>
-        <p class="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
-          Administra organización, apariencia, notificaciones, seguridad e integraciones API.
-        </p>
+        <div>
+          <div class="flex items-center gap-2.5">
+            <h2 class="text-base font-semibold text-gray-800 dark:text-white/90">
+              Configuración del Sistema
+            </h2>
+            <BaseBadge v-if="isDirty" color="warning" variant="light" size="sm">
+              Sin guardar
+            </BaseBadge>
+            <BaseBadge v-else color="success" variant="light" size="sm"> Sincronizado </BaseBadge>
+          </div>
+          <p class="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
+            Organización, apariencia, alertas, seguridad e integraciones API.
+          </p>
+        </div>
       </div>
 
       <BaseSplitButton
@@ -63,6 +70,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { Bell, Building2, Palette, ShieldCheck, Settings, Webhook } from '@lucide/vue'
 import BaseBadge from '@/components/base/BaseBadge.vue'
 import BaseSplitButton, { type SplitButtonItem } from '@/components/base/BaseSplitButton.vue'
 import BaseTabs, { type TabItem } from '@/components/base/BaseTabs.vue'
@@ -73,7 +81,6 @@ import NotificationsSettingsTab from '@/components/settings/NotificationsSetting
 import SecuritySettingsTab from '@/components/settings/SecuritySettingsTab.vue'
 import { useAppSettings } from '@/composables/useAppSettings'
 import { useDialog } from '@/composables/useDialog'
-import { BellIcon, GridIcon, PlugInIcon, SettingsIcon, UserCircleIcon } from '@/icons'
 import { useUIStore } from '@/stores/ui.store'
 
 const uiStore = useUIStore()
@@ -92,16 +99,16 @@ const {
 const activeTab = ref('general')
 
 const tabs = computed<TabItem[]>(() => [
-  { value: 'general', label: 'General', icon: SettingsIcon },
-  { value: 'appearance', label: 'Apariencia', icon: GridIcon },
-  { value: 'notifications', label: 'Notificaciones', icon: BellIcon },
+  { value: 'general', label: 'General', icon: Building2 },
+  { value: 'appearance', label: 'Apariencia', icon: Palette },
+  { value: 'notifications', label: 'Notificaciones', icon: Bell },
   {
     value: 'security',
     label: 'Seguridad',
-    icon: UserCircleIcon,
+    icon: ShieldCheck,
     badge: sessions.value.length,
   },
-  { value: 'integrations', label: 'Integraciones y API', icon: PlugInIcon },
+  { value: 'integrations', label: 'Integraciones y API', icon: Webhook },
 ])
 
 const saveMenuItems: SplitButtonItem[] = [

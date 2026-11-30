@@ -1,23 +1,21 @@
 <template>
   <div class="space-y-6">
-    <ComponentCard
-      title="Acceso API y Webhooks"
-      desc="Credenciales y endpoints para integraciones externas."
-    >
+    <ComponentCard title="Acceso API y Webhooks">
       <div class="space-y-5">
         <div>
           <BaseLabel label="API Key de producción" />
           <div class="flex flex-wrap items-center gap-2">
             <div class="min-w-0 flex-1">
-              <BaseInput
-                :model-value="integrations.apiKey"
-                readonly
-                class-name="font-mono text-xs"
-              />
+              <BaseInput :model-value="integrations.apiKey" readonly class-name="font-mono text-xs">
+                <template #prepend>
+                  <Key class="h-4 w-4 text-gray-400" />
+                </template>
+              </BaseInput>
             </div>
             <BaseCopyButton :text="integrations.apiKey" label="Copiar" copied-label="Copiado" />
             <BaseButton size="sm" variant="outline" @click="confirmRegenerateKey">
-              Rotar clave
+              <RotateCcw class="h-3.5 w-3.5" />
+              Rotar
             </BaseButton>
           </div>
         </div>
@@ -29,7 +27,11 @@
             v-model="integrations.webhookUrl"
             type="url"
             placeholder="https://api.empresa.com/webhooks"
-          />
+          >
+            <template #prepend>
+              <Webhook class="h-4 w-4 text-gray-400" />
+            </template>
+          </BaseInput>
         </div>
 
         <div>
@@ -42,30 +44,31 @@
         </div>
 
         <SettingsRow
-          title="Modo Sandbox (Pruebas)"
-          description="Envía los eventos a un entorno de prueba sin afectar producción."
+          title="Modo Sandbox"
+          description="Envía eventos a pruebas sin afectar producción."
+          :icon="FlaskConical"
+          icon-tone="warning"
         >
           <BaseSwitch v-model="integrations.sandboxMode" color="warning" size="sm" />
         </SettingsRow>
       </div>
     </ComponentCard>
 
-    <ComponentCard
-      title="Respaldo y Zona de Peligro"
-      desc="Exporta tu configuración actual o restablece los valores predeterminados."
-    >
+    <ComponentCard title="Respaldo y Zona de Peligro">
       <BaseAlert
         variant="warning"
         title="Restablecer configuración"
-        message="Esta acción devolverá todas las pestañas de configuración a sus valores de fábrica."
+        message="Devolverá todas las pestañas a sus valores de fábrica."
       />
 
       <div class="mt-4 flex flex-wrap items-center justify-end gap-3">
         <BaseButton size="sm" variant="outline" @click="emit('export-json')">
+          <Download class="h-3.5 w-3.5" />
           Exportar JSON
         </BaseButton>
         <BaseButton size="sm" variant="danger" @click="confirmReset">
-          Restablecer valores
+          <RotateCcw class="h-3.5 w-3.5" />
+          Restablecer
         </BaseButton>
       </div>
     </ComponentCard>
@@ -74,6 +77,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { Download, FlaskConical, Key, RotateCcw, Webhook } from '@lucide/vue'
 import BaseAlert from '@/components/base/BaseAlert.vue'
 import BaseButton from '@/components/base/BaseButton.vue'
 import BaseCopyButton from '@/components/base/BaseCopyButton.vue'

@@ -1,60 +1,64 @@
 <template>
   <div class="space-y-6">
-    <ComponentCard
-      title="Canales de Notificación"
-      desc="Elige qué eventos disparan alertas por correo o notificaciones en tiempo real."
-    >
+    <ComponentCard title="Canales de Notificación">
       <SettingsRow
-        title="Nuevos pedidos y movimientos"
-        description="Enviar correo al registrarse una nueva orden o solicitud."
+        title="Pedidos y movimientos"
+        description="Avisos al registrar nuevas órdenes."
+        :icon="ShoppingBag"
+        icon-tone="brand"
       >
         <BaseSwitch v-model="notifications.emailOrders" color="primary" size="sm" />
       </SettingsRow>
 
       <SettingsRow
         title="Alertas de inventario TI"
-        description="Notificar cuando un equipo pase a mantenimiento o stock crítico."
+        description="Cambios a mantenimiento o stock crítico."
+        :icon="Package"
+        icon-tone="warning"
       >
         <BaseSwitch v-model="notifications.emailInventory" color="warning" size="sm" />
       </SettingsRow>
 
       <SettingsRow
-        title="Alertas de seguridad e inicios de sesión"
-        description="Avisar inmediatamente ante accesos desde dispositivos nuevos."
+        title="Seguridad y accesos"
+        description="Inicios de sesión desde dispositivos nuevos."
+        :icon="ShieldAlert"
+        icon-tone="error"
       >
         <BaseSwitch v-model="notifications.emailSecurity" color="error" size="sm" />
       </SettingsRow>
 
       <SettingsRow
-        title="Notificaciones Push en navegador"
-        description="Mostrar alertas instantáneas mientras el panel esté abierto."
+        title="Notificaciones Push"
+        description="Alertas instantáneas en el navegador."
+        :icon="BellRing"
+        icon-tone="success"
       >
         <BaseSwitch v-model="notifications.pushAlerts" color="success" size="sm" />
       </SettingsRow>
 
       <SettingsRow
-        title="Resumen periódico de actividad"
-        description="Recibir un consolidado de métricas y tareas completadas."
+        title="Resumen periódico"
+        description="Consolidado automático por correo."
+        :icon="Mail"
+        icon-tone="neutral"
       >
         <BaseSwitch v-model="notifications.weeklyDigest" size="sm" />
       </SettingsRow>
     </ComponentCard>
 
-    <ComponentCard
-      title="Programación y Horario Silencioso"
-      desc="Evita interrupciones fuera de horario laboral."
-    >
+    <ComponentCard title="Horario Silencioso">
       <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
         <div>
           <BaseLabel label="Frecuencia de resumen" />
           <BaseSelect v-model="notifications.digestFrequency" :options="frequencyOptions" />
         </div>
         <div>
-          <BaseLabel label-for="cfg-quiet-start" label="Inicio silencio" />
+          <BaseLabel label-for="cfg-quiet-start" label="Desde" />
           <BaseInput id="cfg-quiet-start" v-model="notifications.quietHoursStart" type="time" />
         </div>
         <div>
-          <BaseLabel label-for="cfg-quiet-end" label="Fin silencio" />
+          <BaseLabel label-for="cfg-quiet-end" label="Hasta" />
           <BaseInput id="cfg-quiet-end" v-model="notifications.quietHoursEnd" type="time" />
         </div>
       </div>
@@ -63,6 +67,7 @@
 </template>
 
 <script setup lang="ts">
+import { BellRing, Mail, Package, ShieldAlert, ShoppingBag } from '@lucide/vue'
 import BaseInput from '@/components/base/BaseInput.vue'
 import BaseLabel from '@/components/base/BaseLabel.vue'
 import BaseSelect from '@/components/base/BaseSelect.vue'
