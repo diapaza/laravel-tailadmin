@@ -1,14 +1,6 @@
 <template>
   <div
-    :class="[
-      'flex min-w-0 flex-1 flex-col overflow-hidden rounded-xl border bg-white transition-colors dark:bg-gray-900/50',
-      isDragOverList
-        ? 'border-brand-400 ring-2 ring-brand-500/15 dark:border-brand-500'
-        : 'border-gray-200 dark:border-gray-800',
-    ]"
-    @dragover.prevent="emit('list-drag-over')"
-    @dragleave="emit('list-drag-leave')"
-    @drop.prevent="emit('list-drop')"
+    class="flex min-w-0 flex-1 flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition-colors dark:border-gray-800 dark:bg-gray-900/50"
   >
     <!-- Header -->
     <div
@@ -45,7 +37,7 @@
               : 'bg-gray-200/80 text-gray-600 dark:bg-gray-800 dark:text-gray-400',
           ]"
         >
-          {{ items.length }}
+          {{ localItems.length }}
         </span>
       </div>
 
@@ -86,26 +78,23 @@
       </BaseInput>
     </div>
 
-    <!-- Items -->
+    <!-- Items (FormKit DnD) -->
     <ul
+      ref="listRef"
       role="listbox"
       aria-multiselectable="true"
       class="flex-1 space-y-1 overflow-y-auto p-2 custom-scrollbar"
       :style="{ height: listHeight }"
     >
       <li
-        v-for="item in items"
+        v-for="item in localItems"
         :key="getItemKey(item)"
+        data-picklist-item="true"
         role="option"
         :aria-selected="selectedKeys.has(getItemKey(item))"
-        :draggable="draggable"
         :class="getItemClasses(item)"
         @click="emit('toggle-selection', item, $event)"
         @dblclick="emit('move-single', item)"
-        @dragstart="emit('drag-start', item, $event)"
-        @dragend="emit('drag-end')"
-        @dragover.prevent="emit('item-drag-over', item)"
-        @drop.prevent.stop="emit('item-drop', item)"
       >
         <span
           v-if="showCheckboxes"
@@ -134,7 +123,7 @@
       </li>
 
       <li
-        v-if="items.length === 0"
+        v-if="localItems.length === 0"
         class="flex h-full min-h-[120px] items-center justify-center text-center text-theme-xs text-gray-400 dark:text-gray-500"
       >
         {{ emptyText }}
@@ -144,14 +133,15 @@
 </template>
 
 <script setup lang="ts" generic="T extends Record<string, unknown>">
+import { ref, watch, type Ref } from 'vue'
+import { animations } from '@formkit/drag-and-drop'
+import { dragAndDrop } from '@formkit/drag-and-drop/vue'
 import BaseInput from './BaseInput.vue'
-import { ArrowDownIcon } from '@/icons'
-import { ArrowUpIcon } from '@/icons'
-import { CheckIcon } from '@/icons'
-import { SearchIcon } from '@/icons'
+import { ArrowDownIcon, ArrowUpIcon, CheckIcon, SearchIcon } from '@/icons'
 
-defineProps<{
+const props = defineProps<{
   side: 'source' | 'target'
+  group: string
   header: string
   items: T[]
   selectedKeys: Set<string>
@@ -165,7 +155,6 @@ defineProps<{
   filterPlaceholder: string
   listHeight: string
   emptyText: string
-  isDragOverList: boolean
   getItemKey: (item: T) => string
   getFallbackLabel: (item: T) => string
   getItemClasses: (item: T) => string[]
@@ -175,14 +164,44 @@ const emit = defineEmits<{
   (e: 'toggle-select-all'): void
   (e: 'reorder', direction: 'up' | 'down'): void
   (e: 'update:filterValue', value: string): void
+  (e: 'update:items', items: T[]): void
   (e: 'toggle-selection', item: T, event: MouseEvent): void
   (e: 'move-single', item: T): void
-  (e: 'drag-start', item: T, event: DragEvent): void
-  (e: 'drag-end'): void
-  (e: 'list-drag-over'): void
-  (e: 'list-drag-leave'): void
-  (e: 'list-drop'): void
-  (e: 'item-drag-over', item: T): void
-  (e: 'item-drop', item: T): void
 }>()
+
+const listRef = ref<HTMLElement | undefined>(undefined)
+const localItems = ref([...props.items]) as Ref<T[]>
+let syncingFromProp = false
+
+watch(
+  () => props.items,
+  (next) => {
+    const currentIds = (localItems.value ?? []).map(props.getItemKey).join(',')
+    const nextIds = next.map(props.getItemKey).join(',')
+    if (currentIds !== nextIds) {
+      syncingFromProp = true
+      localItems.value = [...next]
+      syncingFromProp = false
+    }
+  },
+)
+
+dragAndDrop({
+  parent: listRef,
+  values: localItems,
+  group: props.group,
+  disabled: !props.draggable,
+  plugins: [animations()],
+  draggable: (el) => el.hasAttribute('data-picklist-item'),
+  dragPlaceholderClass: 'opacity-40',
+})
+
+watch(
+  localItems,
+  (next) => {
+    if (syncingFromProp || !next) return
+    emit('update:items', [...next])
+  },
+  { deep: false },
+)
 </script>

@@ -3,6 +3,7 @@
     <!-- Source List -->
     <BasePickListPanel
       side="source"
+      :group="groupName"
       :header="sourceHeader"
       :items="filteredSource"
       :selected-keys="sourceSelectedKeys"
@@ -16,22 +17,15 @@
       :filter-placeholder="sourceFilterPlaceholder"
       :list-height="listHeight"
       empty-text="No items available"
-      :is-drag-over-list="dragOverList === 'source'"
       :get-item-key="getItemKey"
       :get-fallback-label="getFallbackLabel"
       :get-item-classes="(item) => getItemClasses('source', item)"
       @update:filter-value="sourceFilter = $event"
+      @update:items="onDndUpdate('source', $event)"
       @toggle-select-all="toggleSelectAll('source')"
       @reorder="reorder('source', $event)"
       @toggle-selection="(item, e) => toggleSelection('source', item, e)"
       @move-single="(item) => moveSingle('source', item)"
-      @drag-start="(item, e) => onDragStart('source', item, e)"
-      @drag-end="onDragEnd"
-      @list-drag-over="onListDragOver('source')"
-      @list-drag-leave="onListDragLeave('source')"
-      @list-drop="onListDrop('source')"
-      @item-drag-over="(item) => onItemDragOver('source', item)"
-      @item-drop="(item) => onItemDrop('source', item)"
     >
       <template v-if="$slots['source-header']" #header>
         <slot name="source-header" />
@@ -88,6 +82,7 @@
     <!-- Target List -->
     <BasePickListPanel
       side="target"
+      :group="groupName"
       :header="targetHeader"
       :items="filteredTarget"
       :selected-keys="targetSelectedKeys"
@@ -101,22 +96,15 @@
       :filter-placeholder="targetFilterPlaceholder"
       :list-height="listHeight"
       empty-text="No items selected"
-      :is-drag-over-list="dragOverList === 'target'"
       :get-item-key="getItemKey"
       :get-fallback-label="getFallbackLabel"
       :get-item-classes="(item) => getItemClasses('target', item)"
       @update:filter-value="targetFilter = $event"
+      @update:items="onDndUpdate('target', $event)"
       @toggle-select-all="toggleSelectAll('target')"
       @reorder="reorder('target', $event)"
       @toggle-selection="(item, e) => toggleSelection('target', item, e)"
       @move-single="(item) => moveSingle('target', item)"
-      @drag-start="(item, e) => onDragStart('target', item, e)"
-      @drag-end="onDragEnd"
-      @list-drag-over="onListDragOver('target')"
-      @list-drag-leave="onListDragLeave('target')"
-      @list-drop="onListDrop('target')"
-      @item-drag-over="(item) => onItemDragOver('target', item)"
-      @item-drop="(item) => onItemDrop('target', item)"
     >
       <template v-if="$slots['target-header']" #header>
         <slot name="target-header" />
@@ -129,7 +117,7 @@
 </template>
 
 <script setup lang="ts" generic="T extends Record<string, unknown>">
-import { computed, ref } from 'vue'
+import { computed, ref, useId } from 'vue'
 import BaseButton from './BaseButton.vue'
 import BasePickListPanel from './BasePickListPanel.vue'
 
@@ -171,14 +159,12 @@ const emit = defineEmits<{
   (e: 'update:modelValue', value: [T[], T[]]): void
 }>()
 
+const groupName = `picklist-${useId()}`
+
 const sourceSelectedKeys = ref<Set<string>>(new Set())
 const targetSelectedKeys = ref<Set<string>>(new Set())
 const sourceFilter = ref('')
 const targetFilter = ref('')
-
-const dragState = ref<{ side: ListSide; key: string } | null>(null)
-const dragOverList = ref<ListSide | null>(null)
-const dragOverItemKey = ref<string | null>(null)
 
 const sourceList = computed(() => props.modelValue[0] ?? [])
 const targetList = computed(() => props.modelValue[1] ?? [])
@@ -230,21 +216,35 @@ const someTargetSelected = computed(
     filteredTarget.value.some((item) => targetSelectedKeys.value.has(getItemKey(item))),
 )
 
-const getItemClasses = (side: ListSide, item: T) => {
+const getItemClasses = (side: ListSide, item: T): string[] => {
   const key = getItemKey(item)
   const selected =
     side === 'source' ? sourceSelectedKeys.value.has(key) : targetSelectedKeys.value.has(key)
-  const isDropTarget = dragOverItemKey.value === key && dragState.value?.key !== key
 
   return [
     'flex items-center gap-3 rounded-lg border px-3 py-2.5 transition-all select-none',
     props.draggable ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer',
-    isDropTarget
-      ? 'border-brand-500 bg-brand-50/70 dark:bg-brand-500/15'
-      : selected
-        ? 'border-brand-200 bg-brand-50/70 dark:border-brand-500/40 dark:bg-brand-500/15'
-        : 'border-transparent hover:bg-gray-50 dark:hover:bg-white/[0.03]',
+    selected
+      ? 'border-brand-200 bg-brand-50/70 dark:border-brand-500/40 dark:bg-brand-500/15'
+      : 'border-transparent hover:bg-gray-50 dark:hover:bg-white/[0.03]',
   ]
+}
+
+const onDndUpdate = (side: ListSide, nextVisible: T[]) => {
+  const query = side === 'source' ? sourceFilter.value : targetFilter.value
+  const currentFull = side === 'source' ? sourceList.value : targetList.value
+  const otherFull = side === 'source' ? targetList.value : sourceList.value
+
+  const hiddenInSide = query.trim() ? currentFull.filter((item) => !matchesFilter(item, query)) : []
+  const updatedSide = [...nextVisible, ...hiddenInSide]
+  const updatedSideKeys = new Set(updatedSide.map(getItemKey))
+  const deduplicatedOther = otherFull.filter((item) => !updatedSideKeys.has(getItemKey(item)))
+
+  if (side === 'source') {
+    emit('update:modelValue', [updatedSide, deduplicatedOther])
+  } else {
+    emit('update:modelValue', [deduplicatedOther, updatedSide])
+  }
 }
 
 const toggleSelection = (side: ListSide, item: T, event: MouseEvent) => {
@@ -351,95 +351,5 @@ const reorder = (side: ListSide, direction: 'up' | 'down') => {
     'update:modelValue',
     side === 'source' ? [list, [...targetList.value]] : [[...sourceList.value], list],
   )
-}
-
-const onDragStart = (side: ListSide, item: T, event: DragEvent) => {
-  if (!props.draggable) return
-  const key = getItemKey(item)
-  dragState.value = { side, key }
-  event.dataTransfer?.setData('text/plain', key)
-  if (event.dataTransfer) {
-    event.dataTransfer.effectAllowed = 'move'
-  }
-}
-
-const onListDragOver = (side: ListSide) => {
-  if (!dragState.value) return
-  dragOverList.value = side
-}
-
-const onListDragLeave = (side: ListSide) => {
-  if (dragOverList.value === side) {
-    dragOverList.value = null
-  }
-}
-
-const onItemDragOver = (side: ListSide, item: T) => {
-  if (!dragState.value) return
-  dragOverList.value = side
-  dragOverItemKey.value = getItemKey(item)
-}
-
-const onItemDrop = (targetSide: ListSide, dropTargetItem: T) => {
-  if (!dragState.value) return
-  const { side: fromSide, key: draggedKey } = dragState.value
-  const dropKey = getItemKey(dropTargetItem)
-
-  const nextSource = [...sourceList.value]
-  const nextTarget = [...targetList.value]
-  const fromArr = fromSide === 'source' ? nextSource : nextTarget
-  const toArr = targetSide === 'source' ? nextSource : nextTarget
-
-  const fromIdx = fromArr.findIndex((i) => getItemKey(i) === draggedKey)
-  if (fromIdx === -1) {
-    onDragEnd()
-    return
-  }
-
-  const [moved] = fromArr.splice(fromIdx, 1)
-  const dropIdx = toArr.findIndex((i) => getItemKey(i) === dropKey)
-  if (dropIdx === -1) {
-    toArr.push(moved)
-  } else {
-    toArr.splice(dropIdx, 0, moved)
-  }
-
-  if (fromSide !== targetSide) {
-    sourceSelectedKeys.value.delete(draggedKey)
-    targetSelectedKeys.value.delete(draggedKey)
-  }
-
-  emit('update:modelValue', [nextSource, nextTarget])
-  onDragEnd()
-}
-
-const onListDrop = (targetSide: ListSide) => {
-  if (!dragState.value) return
-  const { side: fromSide, key: draggedKey } = dragState.value
-  if (fromSide === targetSide) {
-    onDragEnd()
-    return
-  }
-
-  const nextSource = [...sourceList.value]
-  const nextTarget = [...targetList.value]
-  const fromArr = fromSide === 'source' ? nextSource : nextTarget
-  const toArr = targetSide === 'source' ? nextSource : nextTarget
-
-  const fromIdx = fromArr.findIndex((i) => getItemKey(i) === draggedKey)
-  if (fromIdx !== -1) {
-    const [moved] = fromArr.splice(fromIdx, 1)
-    toArr.push(moved)
-    sourceSelectedKeys.value.delete(draggedKey)
-    targetSelectedKeys.value.delete(draggedKey)
-    emit('update:modelValue', [nextSource, nextTarget])
-  }
-  onDragEnd()
-}
-
-const onDragEnd = () => {
-  dragState.value = null
-  dragOverList.value = null
-  dragOverItemKey.value = null
 }
 </script>
