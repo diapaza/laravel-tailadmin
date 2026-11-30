@@ -13,7 +13,7 @@
       >
         {{ displayLabel || placeholder }}
       </span>
-      <CalenderIcon class="h-4 w-4 shrink-0 fill-gray-400" />
+      <CalenderIcon class="h-4 w-4 shrink-0 text-gray-400" />
     </button>
 
     <div
@@ -89,7 +89,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useClickOutside } from '@/composables/useClickOutside'
-import CalenderIcon from '@/icons/CalenderIcon.vue'
+import { CalenderIcon } from '@/icons'
 
 const props = withDefaults(
   defineProps<{

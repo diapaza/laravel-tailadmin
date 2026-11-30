@@ -45,10 +45,12 @@
     "vue-tsc": "^3.3.3"
   },
   "dependencies": {
+    "@formkit/drag-and-drop": "^0.9.0",
     "@fullcalendar/daygrid": "^6.1.20",
     "@fullcalendar/interaction": "^6.1.20",
     "@fullcalendar/timegrid": "^6.1.20",
     "@fullcalendar/vue3": "^6.1.20",
+    "@lucide/vue": "^1.84.0",
     "@tanstack/vue-table": "^8.21.3",
     "@vitejs/plugin-vue": "^6.0.7",
     "apexcharts": "^5.13.0",

@@ -15,7 +15,7 @@
         class="shrink-0 rounded-full"
         @click="emit('edit')"
       >
-        <EditIcon class="h-4 w-4 fill-current" />
+        <EditIcon class="h-4 w-4 text-current" />
         <span>{{ editLabel }}</span>
       </BaseButton>
     </div>
@@ -24,7 +24,7 @@
 
 <script setup lang="ts">
 import BaseButton from '@/components/base/BaseButton.vue'
-import EditIcon from '@/icons/EditIcon.vue'
+import { EditIcon } from '@/icons'
 
 withDefaults(
   defineProps<{

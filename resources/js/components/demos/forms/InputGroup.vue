@@ -5,7 +5,7 @@
       <BaseLabel label="Email" />
       <BaseInputGroup :prepend-divider="false">
         <template #prepend>
-          <MailIcon class="fill-current" />
+          <MailIcon class="text-current" />
         </template>
         <BaseInput
           v-model="email"
@@ -96,7 +96,7 @@ import BaseInput from '@/components/base/BaseInput.vue'
 import BaseInputGroup from '@/components/base/BaseInputGroup.vue'
 import BaseLabel from '@/components/base/BaseLabel.vue'
 import BaseSelect from '@/components/base/BaseSelect.vue'
-import MailIcon from '@/icons/MailIcon.vue'
+import { MailIcon } from '@/icons'
 import type { SelectOption } from '@/composables/useSelect'
 
 const email = ref('')

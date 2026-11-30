@@ -6,7 +6,7 @@
     @click="open"
   >
     <span class="inline-flex items-center gap-2">
-      <SearchIcon class="h-3.5 w-3.5 fill-current" />
+      <SearchIcon class="h-3.5 w-3.5 text-current" />
       <span class="text-xs font-normal">Buscar...</span>
     </span>
     <BaseKbd>Ctrl+K</BaseKbd>
@@ -16,7 +16,7 @@
 <script setup lang="ts">
 import BaseButton from '@/components/base/BaseButton.vue'
 import BaseKbd from '@/components/base/BaseKbd.vue'
-import SearchIcon from '@/icons/SearchIcon.vue'
+import { SearchIcon } from '@/icons'
 import { useCommandPalette } from '@/composables/useCommandPalette'
 
 const { open } = useCommandPalette()

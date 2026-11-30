@@ -9,7 +9,7 @@
           class="absolute inline-flex w-full h-full bg-orange-400 rounded-full opacity-75 -z-1 animate-ping"
         />
       </span>
-      <BellIcon class="fill-current" />
+      <BellIcon class="text-current" />
     </button>
 
     <div
@@ -70,7 +70,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { RouterLink } from 'vue-router'
-import BellIcon from '@/icons/BellIcon.vue'
+import { BellIcon } from '@/icons'
 import BaseCloseButton from '@/components/base/BaseCloseButton.vue'
 import { useClickOutside } from '@/composables/useClickOutside'
 import { notifications as notificationData } from '@/data/notifications'

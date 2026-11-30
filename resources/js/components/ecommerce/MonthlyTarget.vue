@@ -15,7 +15,7 @@
         <div>
           <DropdownMenu :menu-items="menuItems">
             <template #icon>
-              <HorizontalDots class="fill-current" />
+              <HorizontalDots class="text-current" />
             </template>
           </DropdownMenu>
         </div>
@@ -90,7 +90,7 @@ import type { ApexOptions } from 'apexcharts'
 import BaseBadge from '@/components/base/BaseBadge.vue'
 import BaseVerticalDivider from '@/components/base/BaseVerticalDivider.vue'
 import DropdownMenu from '../shared/DropdownMenu.vue'
-import HorizontalDots from '@/icons/HorizontalDots.vue'
+import { HorizontalDots } from '@/icons'
 import TrendArrowIcon from '@/icons/TrendArrowIcon.vue'
 
 const menuItems = [

@@ -4,7 +4,7 @@
     <button :class="buttonClass" @click="toggleDropdown">
       <slot name="icon">
         <!-- Default icon -->
-        <HorizontalDots class="fill-current" />
+        <HorizontalDots class="text-current" />
       </slot>
     </button>
 
@@ -39,7 +39,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import HorizontalDots from '@/icons/HorizontalDots.vue'
+import { HorizontalDots } from '@/icons'
 import { useClickOutside } from '@/composables/useClickOutside'
 
 interface MenuItem {

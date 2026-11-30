@@ -1,131 +1,69 @@
-import ArrowDownIcon from "./ArrowDownIcon.vue";
-import ArrowUpIcon from "./ArrowUpIcon.vue";
-import ArchiveIcon from "./ArchiveIcon.vue";
-import BarChartIcon from "./BarChartIcon.vue";
-import BellIcon from "./BellIcon.vue";
-import BoxCubeIcon from "./BoxCubeIcon.vue";
-import BoxIcon from "./BoxIcon.vue";
-import Calendar2Line from "./Calendar2Line.vue";
-import CalenderIcon from "./CalenderIcon.vue";
-import ChatIcon from "./ChatIcon.vue";
-import CheckIcon from "./CheckIcon.vue";
-import ChevronDownIcon from "./ChevronDownIcon.vue";
-import ChevronLeftIcon from "./ChevronLeftIcon.vue";
-import ChevronRightIcon from "./ChevronRightIcon.vue";
-import CloseIcon from "./CloseIcon.vue";
-import DocsIcon from "./DocsIcon.vue";
-import DraftIcon from "./DraftIcon.vue";
-import EditIcon from "./EditIcon.vue";
-import ErrorHexaIcon from "./ErrorHexaIcon.vue";
-import ErrorIcon from "./ErrorIcon.vue";
-import EyeIcon from "./EyeIcon.vue";
-import EyeOffIcon from "./EyeOffIcon.vue";
-import FacebookIcon from "./FacebookIcon.vue";
-import FlagIcon from "./FlagIcon.vue";
-import FolderIcon from "./FolderIcon.vue";
-import GoogleIcon from "./GoogleIcon.vue";
-import GridIcon from "./GridIcon.vue";
-import HomeIcon from "./HomeIcon.vue";
-import HorizontalDots from "./HorizontalDots.vue";
-import InfoCircleIcon from "./InfoCircleIcon.vue";
-import InfoIcon from "./InfoIcon.vue";
-import LayoutDashboardIcon from "./LayoutDashboardIcon.vue";
-import LinkedInIcon from "./LinkedInIcon.vue";
-import ListIcon from "./ListIcon.vue";
-import LogoutIcon from "./LogoutIcon.vue";
-import MailBox from "./MailBox.vue";
-import MailIcon from "./MailIcon.vue";
-import MenuIcon from "./MenuIcon.vue";
-import Message2Line from "./Message2Line.vue";
-import MoonIcon from "./MoonIcon.vue";
-import PageIcon from "./PageIcon.vue";
-import PaperclipIcon from "./PaperclipIcon.vue";
-import PieChartIcon from "./PieChartIcon.vue";
-import PlugInIcon from "./PlugInIcon.vue";
-import PlusIcon from "./PlusIcon.vue";
-import QuestionIcon from "./QuestionIcon.vue";
-import RefreshIcon from "./RefreshIcon.vue";
-import SearchIcon from "./SearchIcon.vue";
-import SendIcon from "./SendIcon.vue";
-import SettingsIcon from "./SettingsIcon.vue";
-import StaredIcon from "./StaredIcon.vue";
-import SuccessIcon from "./SuccessIcon.vue";
-import SunIcon from "./SunIcon.vue";
-import SupportIcon from "./SupportIcon.vue";
-import TableIcon from "./TableIcon.vue";
-import TaskIcon from "./TaskIcon.vue";
-import TrashIcon from "./TrashIcon.vue";
-import TrashIconLg from "./TrashIconLg.vue";
-import TrendArrowIcon from "./TrendArrowIcon.vue";
-import UploadIcon from "./UploadIcon.vue";
-import UserCircleIcon from "./UserCircleIcon.vue";
-import UserGroupIcon from "./UserGroupIcon.vue";
-import WarningIcon from "./WarningIcon.vue";
-import XLogoIcon from "./XLogoIcon.vue";
-
 export {
-  ArchiveIcon,
-  ArrowDownIcon,
-  ArrowUpIcon,
-  BarChartIcon,
-  BellIcon,
-  BoxCubeIcon,
-  BoxIcon,
-  Calendar2Line,
-  CalenderIcon,
-  ChatIcon,
-  CheckIcon,
-  ChevronDownIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  CloseIcon,
-  DocsIcon,
-  DraftIcon,
-  EditIcon,
-  ErrorHexaIcon,
-  ErrorIcon,
-  EyeIcon,
-  EyeOffIcon,
-  FacebookIcon,
-  FlagIcon,
-  FolderIcon,
-  GoogleIcon,
-  GridIcon,
-  HomeIcon,
-  HorizontalDots,
-  InfoCircleIcon,
-  InfoIcon,
-  LayoutDashboardIcon,
-  LinkedInIcon,
-  ListIcon,
-  LogoutIcon,
-  MailBox,
-  MailIcon,
-  MenuIcon,
-  Message2Line,
-  MoonIcon,
-  PageIcon,
-  PaperclipIcon,
-  PieChartIcon,
-  PlugInIcon,
-  PlusIcon,
-  QuestionIcon,
-  RefreshIcon,
-  SearchIcon,
-  SendIcon,
-  SettingsIcon,
-  StaredIcon,
-  SuccessIcon,
-  SunIcon,
-  SupportIcon,
-  TableIcon,
-  TaskIcon,
-  TrashIcon,
-  TrashIconLg,
-  TrendArrowIcon,
-  UploadIcon,
-  UserCircleIcon,
-  UserGroupIcon,
-  WarningIcon,
-  XLogoIcon,
-}
+  AlertCircle as ErrorIcon,
+  AlertTriangle as WarningIcon,
+  Archive as ArchiveIcon,
+  ArrowDown as ArrowDownIcon,
+  ArrowUp as ArrowUpIcon,
+  BarChart3 as BarChartIcon,
+  Bell as BellIcon,
+  Box as BoxIcon,
+  Calendar as CalenderIcon,
+  CalendarDays as Calendar2Line,
+  Check as CheckIcon,
+  CheckCircle2 as SuccessIcon,
+  CheckSquare as TaskIcon,
+  ChevronDown as ChevronDownIcon,
+  ChevronLeft as ChevronLeftIcon,
+  ChevronRight as ChevronRightIcon,
+  CircleHelp as QuestionIcon,
+  CircleUser as UserCircleIcon,
+  Eye as EyeIcon,
+  EyeOff as EyeOffIcon,
+  File as PageIcon,
+  FileEdit as DraftIcon,
+  FileText as DocsIcon,
+  Flag as FlagIcon,
+  Folder as FolderIcon,
+  Home as HomeIcon,
+  Inbox as MailBox,
+  Info as InfoCircleIcon,
+  Info as InfoIcon,
+  LayoutDashboard as LayoutDashboardIcon,
+  LayoutGrid as GridIcon,
+  LifeBuoy as SupportIcon,
+  List as ListIcon,
+  LogOut as LogoutIcon,
+  Mail as MailIcon,
+  Menu as MenuIcon,
+  MessageCircle as ChatIcon,
+  MessageSquare as Message2Line,
+  Moon as MoonIcon,
+  MoreHorizontal as HorizontalDots,
+  OctagonAlert as ErrorHexaIcon,
+  Package as BoxCubeIcon,
+  Paperclip as PaperclipIcon,
+  Pencil as EditIcon,
+  PieChart as PieChartIcon,
+  Plug as PlugInIcon,
+  Plus as PlusIcon,
+  RefreshCw as RefreshIcon,
+  Search as SearchIcon,
+  Send as SendIcon,
+  Settings as SettingsIcon,
+  Star as StaredIcon,
+  Sun as SunIcon,
+  Table as TableIcon,
+  Trash2 as TrashIcon,
+  Trash2 as TrashIconLg,
+  Upload as UploadIcon,
+  Users as UserGroupIcon,
+  X as CloseIcon,
+} from '@lucide/vue'
+
+import FacebookIcon from './FacebookIcon.vue'
+import GoogleIcon from './GoogleIcon.vue'
+import LinkedInIcon from './LinkedInIcon.vue'
+import TrendArrowIcon from './TrendArrowIcon.vue'
+import XLogoIcon from './XLogoIcon.vue'
+
+export { FacebookIcon, GoogleIcon, LinkedInIcon, TrendArrowIcon, XLogoIcon }

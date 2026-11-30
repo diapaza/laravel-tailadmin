@@ -3,7 +3,7 @@
     <div v-if="filterable" class="mb-4 max-w-sm">
       <BaseInput v-model="searchQuery" type="text" :placeholder="filterPlaceholder">
         <template #prepend>
-          <SearchIcon class="h-4 w-4 fill-gray-400" />
+          <SearchIcon class="h-4 w-4 text-gray-400" />
         </template>
       </BaseInput>
     </div>
@@ -139,9 +139,9 @@
 import { computed, toRef, type Component } from 'vue'
 import BaseInput from './BaseInput.vue'
 import { useTreeState } from '@/composables/useTreeState'
-import CheckIcon from '@/icons/CheckIcon.vue'
-import ChevronRightIcon from '@/icons/ChevronRightIcon.vue'
-import SearchIcon from '@/icons/SearchIcon.vue'
+import { CheckIcon } from '@/icons'
+import { ChevronRightIcon } from '@/icons'
+import { SearchIcon } from '@/icons'
 
 export interface TreeTableColumn {
   key: string

@@ -29,7 +29,7 @@
             :disabled="disabled"
             @click.stop="removeItem(item)"
           >
-            <CloseIcon class="fill-current" width="14" height="14" />
+            <CloseIcon class="text-current" width="14" height="14" />
           </button>
         </div>
       </div>
@@ -80,9 +80,9 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import CloseIcon from '@/icons/CloseIcon.vue'
-import ChevronDownIcon from '@/icons/ChevronDownIcon.vue'
-import CheckIcon from '@/icons/CheckIcon.vue'
+import { CloseIcon } from '@/icons'
+import { ChevronDownIcon } from '@/icons'
+import { CheckIcon } from '@/icons'
 import { useClickOutside } from '@/composables/useSelect'
 import type { SelectOption } from '@/composables/useSelect'
 

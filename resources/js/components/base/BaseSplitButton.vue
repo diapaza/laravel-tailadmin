@@ -54,7 +54,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useClickOutside } from '@/composables/useClickOutside'
-import ChevronDownIcon from '@/icons/ChevronDownIcon.vue'
+import { ChevronDownIcon } from '@/icons'
 
 export interface SplitButtonItem {
   key: string

@@ -44,7 +44,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import ChevronDownIcon from '@/icons/ChevronDownIcon.vue'
+import { ChevronDownIcon } from '@/icons'
 
 export interface AccordionItem {
   key: string

@@ -23,8 +23,8 @@
         :aria-label="showPassword ? 'Hide password' : 'Show password'"
         @click="toggleVisibility"
       >
-        <EyeOffIcon v-if="!showPassword" class="fill-gray-500 dark:fill-gray-400" />
-        <EyeIcon v-else class="fill-gray-500 dark:fill-gray-400" />
+        <EyeOffIcon v-if="!showPassword" class="text-gray-500 dark:text-gray-400" />
+        <EyeIcon v-else class="text-gray-500 dark:text-gray-400" />
       </span>
     </template>
   </BaseInput>
@@ -33,8 +33,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import BaseInput from './BaseInput.vue'
-import EyeIcon from '@/icons/EyeIcon.vue'
-import EyeOffIcon from '@/icons/EyeOffIcon.vue'
+import { EyeIcon } from '@/icons'
+import { EyeOffIcon } from '@/icons'
 
 withDefaults(
   defineProps<{

@@ -74,7 +74,7 @@
 
 <script setup lang="ts">
 import { ref, type Component } from 'vue'
-import ChevronRightIcon from '@/icons/ChevronRightIcon.vue'
+import { ChevronRightIcon } from '@/icons'
 
 defineOptions({ name: 'BaseContextMenuList' })
 

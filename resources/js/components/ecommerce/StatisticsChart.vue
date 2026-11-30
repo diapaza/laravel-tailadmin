@@ -23,7 +23,7 @@
           <span
             class="absolute text-gray-500 -translate-y-1/2 pointer-events-none left-1/2 -translate-x-1/2 sm:left-3 sm:translate-x-0 top-1/2 dark:text-gray-400"
           >
-            <CalenderIcon class="fill-current" />
+            <CalenderIcon class="text-current" />
           </span>
         </div>
       </div>
@@ -44,7 +44,7 @@ import { ref } from 'vue'
 import flatPickr from 'vue-flatpickr-component'
 import BaseChart from '@/components/base/BaseChart.vue'
 import BaseSegmentedControl from '@/components/base/BaseSegmentedControl.vue'
-import CalenderIcon from '@/icons/CalenderIcon.vue'
+import { CalenderIcon } from '@/icons'
 import { createAreaChartOptions } from '@/components/charts/chart-options'
 
 const options = [

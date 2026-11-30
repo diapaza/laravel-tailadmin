@@ -12,7 +12,7 @@
           @update:model-value="emit('update:search', String($event))"
         >
           <template #prepend>
-            <SearchIcon class="h-4 w-4 fill-gray-400" />
+            <SearchIcon class="h-4 w-4 text-gray-400" />
           </template>
         </BaseInput>
       </div>
@@ -38,7 +38,7 @@
 import BaseBadge from '@/components/base/BaseBadge.vue'
 import BaseButton from '@/components/base/BaseButton.vue'
 import BaseInput from '@/components/base/BaseInput.vue'
-import SearchIcon from '@/icons/SearchIcon.vue'
+import { SearchIcon } from '@/icons'
 
 withDefaults(
   defineProps<{

@@ -23,7 +23,7 @@
 </template>
 
 <script setup lang="ts">
-import ChevronRightIcon from '@/icons/ChevronRightIcon.vue'
+import { ChevronRightIcon } from '@/icons'
 
 interface BreadcrumbProps {
   pageTitle: string

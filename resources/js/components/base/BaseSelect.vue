@@ -75,8 +75,8 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import ChevronDownIcon from '@/icons/ChevronDownIcon.vue'
-import CheckIcon from '@/icons/CheckIcon.vue'
+import { ChevronDownIcon } from '@/icons'
+import { CheckIcon } from '@/icons'
 import { useClickOutside, useSelectKeyboard } from '@/composables/useSelect'
 import type { SelectOption } from '@/composables/useSelect'
 

@@ -122,7 +122,7 @@
 
 <script setup lang="ts">
 import { computed, ref, watch, type Component } from 'vue'
-import CheckIcon from '@/icons/CheckIcon.vue'
+import { CheckIcon } from '@/icons'
 
 export interface StepItem {
   value: string | number

@@ -15,7 +15,7 @@
           <div
             class="flex items-center gap-3 border-b border-gray-200 px-4 py-3 dark:border-gray-800"
           >
-            <SearchIcon class="h-4 w-4 shrink-0 fill-gray-400" />
+            <SearchIcon class="h-4 w-4 shrink-0 text-gray-400" />
             <input
               ref="inputRef"
               v-model="query"
@@ -84,7 +84,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
 import BaseKbd from './BaseKbd.vue'
-import SearchIcon from '@/icons/SearchIcon.vue'
+import { SearchIcon } from '@/icons'
 
 export interface CommandPaletteItem {
   id: string

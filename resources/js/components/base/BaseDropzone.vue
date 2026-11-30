@@ -11,7 +11,7 @@
           <div
             class="flex h-[68px] w-[68px] items-center justify-center rounded-full bg-gray-200 text-gray-700 dark:bg-gray-800 dark:text-gray-400"
           >
-            <UploadIcon class="fill-current" />
+            <UploadIcon class="text-current" />
           </div>
         </div>
 
@@ -36,7 +36,7 @@
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import Dropzone from 'dropzone'
 import 'dropzone/dist/dropzone.css'
-import UploadIcon from '@/icons/UploadIcon.vue'
+import { UploadIcon } from '@/icons'
 
 const props = withDefaults(
   defineProps<{

@@ -92,8 +92,8 @@
 
 <script setup lang="ts">
 import { computed, type Component } from 'vue'
-import CheckIcon from '@/icons/CheckIcon.vue'
-import ChevronRightIcon from '@/icons/ChevronRightIcon.vue'
+import { CheckIcon } from '@/icons'
+import { ChevronRightIcon } from '@/icons'
 
 defineOptions({ name: 'BaseTreeNode' })
 

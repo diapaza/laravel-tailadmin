@@ -8,7 +8,7 @@
       <div class="relative h-fit">
         <DropdownMenu :menu-items="menuItems">
           <template #icon>
-            <HorizontalDots class="fill-current" />
+            <HorizontalDots class="text-current" />
           </template>
         </DropdownMenu>
       </div>
@@ -25,7 +25,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import DropdownMenu from '../shared/DropdownMenu.vue'
-import HorizontalDots from '@/icons/HorizontalDots.vue'
+import { HorizontalDots } from '@/icons'
 import VueApexCharts from 'vue3-apexcharts'
 import { createBarChartOptions } from '@/components/charts/chart-options'
 

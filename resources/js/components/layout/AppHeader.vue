@@ -15,15 +15,15 @@
           ]"
           @click="handleToggle"
         >
-          <CloseIcon v-if="isMobileOpen" class="fill-current" />
-          <MenuIcon v-else class="fill-current" />
+          <CloseIcon v-if="isMobileOpen" class="text-current" />
+          <MenuIcon v-else class="text-current" />
         </button>
         <HeaderLogo />
         <button
           class="flex items-center justify-center w-10 h-10 text-gray-700 rounded-lg z-99999 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800 lg:hidden"
           @click="toggleApplicationMenu"
         >
-          <HorizontalDots class="fill-current" />
+          <HorizontalDots class="text-current" />
         </button>
       </div>
 
@@ -45,9 +45,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useSidebar } from '@/composables/useSidebar'
-import CloseIcon from '@/icons/CloseIcon.vue'
-import MenuIcon from '@/icons/MenuIcon.vue'
-import HorizontalDots from '@/icons/HorizontalDots.vue'
+import { CloseIcon } from '@/icons'
+import { MenuIcon } from '@/icons'
+import { HorizontalDots } from '@/icons'
 import CommandPaletteTrigger from '../shared/CommandPaletteTrigger.vue'
 import ThemeToggler from '../shared/ThemeToggler.vue'
 import HeaderLogo from './header/HeaderLogo.vue'

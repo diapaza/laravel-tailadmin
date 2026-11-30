@@ -1,7 +1,9 @@
 <template>
   <FullScreenLayout>
     <div class="relative p-6 bg-white z-1 dark:bg-gray-900 sm:p-0">
-      <div class="relative flex flex-col justify-center w-full h-screen lg:flex-row dark:bg-gray-900">
+      <div
+        class="relative flex flex-col justify-center w-full h-screen lg:flex-row dark:bg-gray-900"
+      >
         <div class="flex flex-col flex-1 w-full lg:w-1/2">
           <div class="w-full max-w-md pt-10 mx-auto">
             <router-link
@@ -15,10 +17,14 @@
           <div class="flex flex-col justify-center flex-1 w-full max-w-md mx-auto">
             <div>
               <div class="mb-5 sm:mb-8">
-                <h1 class="mb-2 font-semibold text-gray-800 text-title-sm dark:text-white/90 sm:text-title-md">
+                <h1
+                  class="mb-2 font-semibold text-gray-800 text-title-sm dark:text-white/90 sm:text-title-md"
+                >
                   {{ title }}
                 </h1>
-                <p class="text-sm text-gray-500 dark:text-gray-400">{{ description }}</p>
+                <p class="text-sm text-gray-500 dark:text-gray-400">
+                  {{ description }}
+                </p>
               </div>
               <div>
                 <slot />
@@ -26,7 +32,9 @@
             </div>
           </div>
         </div>
-        <div class="relative items-center hidden w-full h-full lg:w-1/2 bg-brand-950 dark:bg-white/5 lg:grid">
+        <div
+          class="relative items-center hidden w-full h-full lg:w-1/2 bg-brand-950 dark:bg-white/5 lg:grid"
+        >
           <div class="flex items-center justify-center z-1">
             <CommonGridShape />
             <div class="flex flex-col items-center max-w-xs">
@@ -47,17 +55,20 @@
 <script setup lang="ts">
 import FullScreenLayout from '@/components/layout/FullScreenLayout.vue'
 import CommonGridShape from '@/components/shared/CommonGridShape.vue'
-import ChevronLeftIcon from '@/icons/ChevronLeftIcon.vue'
+import { ChevronLeftIcon } from '@/icons'
 
-withDefaults(defineProps<{
-  title?: string
-  description?: string
-  backTo?: string
-  backLabel?: string
-}>(), {
-  title: '',
-  description: '',
-  backTo: '/',
-  backLabel: 'Back to dashboard',
-})
+withDefaults(
+  defineProps<{
+    title?: string
+    description?: string
+    backTo?: string
+    backLabel?: string
+  }>(),
+  {
+    title: '',
+    description: '',
+    backTo: '/',
+    backLabel: 'Back to dashboard',
+  },
+)
 </script>

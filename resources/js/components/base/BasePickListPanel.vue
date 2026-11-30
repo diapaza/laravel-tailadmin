@@ -81,7 +81,7 @@
         @update:model-value="emit('update:filterValue', String($event))"
       >
         <template #prepend>
-          <SearchIcon class="h-3.5 w-3.5 fill-gray-400" />
+          <SearchIcon class="h-3.5 w-3.5 text-gray-400" />
         </template>
       </BaseInput>
     </div>
@@ -145,10 +145,10 @@
 
 <script setup lang="ts" generic="T extends Record<string, unknown>">
 import BaseInput from './BaseInput.vue'
-import ArrowDownIcon from '@/icons/ArrowDownIcon.vue'
-import ArrowUpIcon from '@/icons/ArrowUpIcon.vue'
-import CheckIcon from '@/icons/CheckIcon.vue'
-import SearchIcon from '@/icons/SearchIcon.vue'
+import { ArrowDownIcon } from '@/icons'
+import { ArrowUpIcon } from '@/icons'
+import { CheckIcon } from '@/icons'
+import { SearchIcon } from '@/icons'
 
 defineProps<{
   side: 'source' | 'target'

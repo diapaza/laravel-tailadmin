@@ -10,7 +10,7 @@ import {
   PlugInIcon,
   SettingsIcon,
 } from '@/icons'
-import BoxCubeIcon from '@/icons/BoxCubeIcon.vue'
+import { BoxCubeIcon } from '@/icons'
 
 export const menuGroups: MenuGroup[] = [
   {

@@ -45,7 +45,7 @@
           </div>
         </div>
         <button class="edit-button" @click="isProfileInfoModal = true">
-          <EditIcon class="fill-current" />
+          <EditIcon class="text-current" />
           Edit
         </button>
       </div>
@@ -64,7 +64,7 @@ import BaseVerticalDivider from '@/components/base/BaseVerticalDivider.vue'
 import FacebookIcon from '@/icons/FacebookIcon.vue'
 import XLogoIcon from '@/icons/XLogoIcon.vue'
 import LinkedInIcon from '@/icons/LinkedInIcon.vue'
-import EditIcon from '@/icons/EditIcon.vue'
+import { EditIcon } from '@/icons'
 import ProfileEditModal, { type ProfileFormData } from './ProfileEditModal.vue'
 
 const isProfileInfoModal = ref(false)

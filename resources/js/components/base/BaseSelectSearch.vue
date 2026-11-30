@@ -113,11 +113,11 @@
 
 <script setup lang="ts">
 import { ref, computed, nextTick, watch } from 'vue'
-import ChevronDownIcon from '@/icons/ChevronDownIcon.vue'
-import CloseIcon from '@/icons/CloseIcon.vue'
-import SearchIcon from '@/icons/SearchIcon.vue'
-import CheckIcon from '@/icons/CheckIcon.vue'
-import PlusIcon from '@/icons/PlusIcon.vue'
+import { ChevronDownIcon } from '@/icons'
+import { CloseIcon } from '@/icons'
+import { SearchIcon } from '@/icons'
+import { CheckIcon } from '@/icons'
+import { PlusIcon } from '@/icons'
 import { useFilteredOptions, useSelectKeyboard, useClickOutside } from '@/composables/useSelect'
 import type { SelectOption } from '@/composables/useSelect'
 
