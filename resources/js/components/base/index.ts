@@ -45,6 +45,7 @@ import BaseProgressBar from './BaseProgressBar.vue'
 import BaseProgressSpinner from './BaseProgressSpinner.vue'
 import BaseRadio from './BaseRadio.vue'
 import BaseRating from './BaseRating.vue'
+import BaseRichEditor from './BaseRichEditor.vue'
 import BaseSegmentedControl from './BaseSegmentedControl.vue'
 import BaseSelect from './BaseSelect.vue'
 import BaseSelectSearch from './BaseSelectSearch.vue'
@@ -112,6 +113,7 @@ export {
   BaseProgressSpinner,
   BaseRadio,
   BaseRating,
+  BaseRichEditor,
   BaseSegmentedControl,
   BaseSelect,
   BaseSelectSearch,

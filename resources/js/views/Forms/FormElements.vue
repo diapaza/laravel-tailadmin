@@ -46,6 +46,15 @@
         </ComponentCard>
       </div>
     </div>
+
+    <div class="mt-6">
+      <ComponentCard
+        title="Rich Text Editor"
+        desc="Editor enriquecido con formato, listas, alineación, enlaces y tablas editables."
+      >
+        <RichEditorDemo />
+      </ComponentCard>
+    </div>
   </AdminLayout>
 </template>
 
@@ -63,6 +72,7 @@ import DefaultInputs from '@/components/demos/forms/DefaultInputs.vue'
 import InputGroup from '@/components/demos/forms/InputGroup.vue'
 import InputState from '@/components/demos/forms/InputState.vue'
 import OtpInputDemo from '@/components/demos/forms/OtpInputDemo.vue'
+import RichEditorDemo from '@/components/demos/forms/RichEditorDemo.vue'
 import SelectInput from '@/components/demos/forms/SelectInput.vue'
 import SelectSearch from '@/components/demos/forms/SelectSearch.vue'
 import TextArea from '@/components/demos/forms/TextArea.vue'
