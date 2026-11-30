@@ -8,6 +8,7 @@ import {
   TableIcon,
   ListIcon,
   PlugInIcon,
+  SettingsIcon,
 } from '@/icons'
 import BoxCubeIcon from '@/icons/BoxCubeIcon.vue'
 
@@ -31,6 +32,11 @@ export const menuGroups: MenuGroup[] = [
         icon: UserCircleIcon,
         name: 'User Profile',
         path: '/profile',
+      },
+      {
+        icon: SettingsIcon,
+        name: 'Configuration',
+        path: '/configuration',
       },
       {
         name: 'Forms',
@@ -98,7 +104,6 @@ export const menuGroups: MenuGroup[] = [
           { name: 'Tooltips & Popovers', path: '/tooltips-popovers', pro: false },
           { name: 'Navigation & Utilities', path: '/navigation-utilities', pro: false },
           { name: 'Kanban Board', path: '/kanban', pro: false },
-          { name: 'Advanced Controls', path: '/advanced-controls', pro: false },
         ],
       },
       {

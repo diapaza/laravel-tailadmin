@@ -281,11 +281,11 @@ const routes: RouteRecordRaw[] = [
     },
   },
   {
-    path: '/advanced-controls',
-    name: 'AdvancedControls',
-    component: () => import('../views/UiElements/AdvancedControls.vue'),
+    path: '/configuration',
+    name: 'Configuration',
+    component: () => import('../views/Others/Configuration.vue'),
     meta: {
-      title: 'Advanced Controls',
+      title: 'Configuration',
       requiresAuth: false,
     },
   },
