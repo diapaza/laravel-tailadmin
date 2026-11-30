@@ -67,26 +67,24 @@
                     <span
                       v-if="!isOpen && getItemBadgeCount(item) > 0"
                       :class="[
-                        'absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[9px] font-bold text-white ring-2 ring-sidebar-bg dark:ring-sidebar-bg-dark',
+                        'absolute -right-1 -top-1 h-2 w-2 rounded-full ring-2 ring-sidebar-bg dark:ring-sidebar-bg-dark',
                         collapsedDotClass(item.badgeColor),
                       ]"
-                    >
-                      {{ formatBadge(getItemBadgeCount(item)) }}
-                    </span>
+                    />
                   </span>
 
                   <span v-if="isOpen" class="menu-item-text truncate">{{ item.name }}</span>
 
                   <span v-if="isOpen" class="ml-auto flex items-center gap-2">
-                    <BaseBadge
+                    <span
                       v-if="getItemBadgeCount(item) > 0"
-                      variant="solid"
-                      size="sm"
-                      :color="item.badgeColor ?? 'error'"
-                      class-name="!px-1.5 !py-0 h-5 min-w-5 text-[11px] font-semibold tabular-nums"
+                      :class="[
+                        'inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-medium tabular-nums',
+                        sidebarBadgeClass(item.badgeColor),
+                      ]"
                     >
                       {{ formatBadge(getItemBadgeCount(item)) }}
-                    </BaseBadge>
+                    </span>
                     <ChevronDownIcon
                       :class="[
                         'h-5 w-5 transition-transform duration-200',
@@ -121,25 +119,23 @@
                     <span
                       v-if="!isOpen && getItemBadgeCount(item) > 0"
                       :class="[
-                        'absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[9px] font-bold text-white ring-2 ring-sidebar-bg dark:ring-sidebar-bg-dark',
+                        'absolute -right-1 -top-1 h-2 w-2 rounded-full ring-2 ring-sidebar-bg dark:ring-sidebar-bg-dark',
                         collapsedDotClass(item.badgeColor),
                       ]"
-                    >
-                      {{ formatBadge(getItemBadgeCount(item)) }}
-                    </span>
+                    />
                   </span>
 
                   <span v-if="isOpen" class="menu-item-text truncate">{{ item.name }}</span>
 
-                  <BaseBadge
+                  <span
                     v-if="isOpen && getItemBadgeCount(item) > 0"
-                    variant="solid"
-                    size="sm"
-                    :color="item.badgeColor ?? 'error'"
-                    class-name="ml-auto !px-1.5 !py-0 h-5 min-w-5 text-[11px] font-semibold tabular-nums"
+                    :class="[
+                      'ml-auto inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-medium tabular-nums',
+                      sidebarBadgeClass(item.badgeColor),
+                    ]"
                   >
                     {{ formatBadge(getItemBadgeCount(item)) }}
-                  </BaseBadge>
+                  </span>
                 </router-link>
 
                 <!-- Submenu List -->
@@ -164,15 +160,15 @@
                         >
                           <span class="truncate">{{ subItem.name }}</span>
                           <span class="ml-auto flex items-center gap-1.5">
-                            <BaseBadge
+                            <span
                               v-if="getSubItemBadgeCount(subItem) > 0"
-                              variant="solid"
-                              size="sm"
-                              :color="subItem.badgeColor ?? 'error'"
-                              class-name="!px-1.5 !py-0 h-5 min-w-5 text-[11px] font-semibold tabular-nums"
+                              :class="[
+                                'inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-medium tabular-nums',
+                                sidebarBadgeClass(subItem.badgeColor),
+                              ]"
                             >
                               {{ formatBadge(getSubItemBadgeCount(subItem)) }}
-                            </BaseBadge>
+                            </span>
                             <span
                               v-if="subItem.new"
                               :class="[
@@ -215,7 +211,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import BaseBadge from '@/components/base/BaseBadge.vue'
 import { ChevronDownIcon, HorizontalDots } from '@/icons'
 import { useSidebar } from '@/composables/useSidebar'
 import { useSidebarBadges } from '@/composables/useSidebarBadges'
@@ -296,15 +291,26 @@ const getItemBadgeCount = (item: MenuItem): number => {
   return 0
 }
 
+const sidebarBadgeClass = (color?: MenuBadgeColor): string => {
+  const map: Record<MenuBadgeColor, string> = {
+    primary: 'bg-white/10 text-white/85 ring-1 ring-inset ring-white/15',
+    info: 'bg-sky-400/15 text-sky-300 ring-1 ring-inset ring-sky-400/25',
+    success: 'bg-emerald-400/15 text-emerald-300 ring-1 ring-inset ring-emerald-400/25',
+    warning: 'bg-amber-400/15 text-amber-300 ring-1 ring-inset ring-amber-400/25',
+    error: 'bg-rose-500/20 text-rose-300 ring-1 ring-inset ring-rose-400/30',
+  }
+  return map[color ?? 'primary']
+}
+
 const collapsedDotClass = (color?: MenuBadgeColor): string => {
   const map: Record<MenuBadgeColor, string> = {
-    primary: 'bg-brand-500',
-    success: 'bg-success-500',
-    error: 'bg-error-500',
-    warning: 'bg-warning-500',
-    info: 'bg-blue-light-500',
+    primary: 'bg-brand-400',
+    success: 'bg-emerald-400',
+    error: 'bg-rose-400',
+    warning: 'bg-amber-400',
+    info: 'bg-sky-400',
   }
-  return map[color ?? 'error']
+  return map[color ?? 'primary']
 }
 
 const toggleSubmenu = (groupIndex: number, itemIndex: number) => {
