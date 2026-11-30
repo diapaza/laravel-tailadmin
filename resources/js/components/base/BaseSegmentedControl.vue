@@ -15,7 +15,7 @@
       :aria-selected="modelValue === option.value"
       :disabled="option.disabled"
       :class="[
-        'rounded-md font-medium transition-all disabled:cursor-not-allowed disabled:opacity-45',
+        'inline-flex items-center justify-center gap-1.5 rounded-md font-medium transition-all disabled:cursor-not-allowed disabled:opacity-45',
         sizeClasses[size],
         fullWidth ? 'flex-1 text-center' : '',
         modelValue === option.value
@@ -24,15 +24,19 @@
       ]"
       @click="emit('update:modelValue', option.value)"
     >
-      {{ option.label }}
+      <component :is="option.icon" v-if="option.icon" class="h-3.5 w-3.5 shrink-0" />
+      <span>{{ option.label }}</span>
     </button>
   </div>
 </template>
 
 <script setup lang="ts">
+import type { Component } from 'vue'
+
 export interface SegmentedOption {
   value: string
   label: string
+  icon?: Component
   disabled?: boolean
 }
 

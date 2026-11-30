@@ -1,6 +1,12 @@
 <template>
-  <BaseCard :title="title" :description="desc" :cardClass="className" contentClass="space-y-5">
+  <BaseCard :title="title" :description="desc" :card-class="className" content-class="space-y-5">
+    <template v-if="$slots.header" #header>
+      <slot name="header" />
+    </template>
     <slot />
+    <template v-if="$slots.footer" #footer>
+      <slot name="footer" />
+    </template>
   </BaseCard>
 </template>
 
@@ -13,5 +19,5 @@ interface Props {
   desc?: string
 }
 
-const props = defineProps<Props>()
+defineProps<Props>()
 </script>
