@@ -9,7 +9,11 @@
       :group="groupName"
       :items="col.items"
       @update:items="onColumnItemsUpdate(col.id, $event)"
+      @card-click="(card, colId) => emit('card-click', card, colId)"
     >
+      <template v-if="$slots['column-actions']" #column-actions="slotProps">
+        <slot name="column-actions" v-bind="slotProps" />
+      </template>
       <template #card="slotProps">
         <slot name="card" v-bind="slotProps" />
       </template>
@@ -40,6 +44,7 @@ const props = withDefaults(
 
 const emit = defineEmits<{
   (e: 'update:columns', columns: KanbanColumn<T>[]): void
+  (e: 'card-click', card: T, columnId: string): void
 }>()
 
 const groupName = `kanban-${useId()}`
