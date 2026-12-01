@@ -1,41 +1,31 @@
 <template>
   <header
-    class="sticky top-0 flex w-full bg-white border-gray-200 shadow-theme-md z-99999 dark:border-gray-800 dark:bg-gray-900 lg:border-b"
+    class="sticky top-0 z-99999 flex h-16 w-full items-center border-b border-gray-200 bg-white shadow-theme-md dark:border-gray-800 dark:bg-gray-900 lg:h-[72px]"
   >
-    <div class="flex flex-col items-center justify-between grow lg:flex-row lg:px-6">
-      <div
-        class="flex items-center justify-between w-full gap-2 px-3 py-3 border-b border-gray-200 dark:border-gray-800 sm:gap-4 lg:justify-normal lg:border-b-0 lg:px-0 lg:py-4"
-      >
+    <div class="flex w-full items-center justify-between gap-2 px-3 sm:px-4 lg:px-6">
+      <!-- Left: Sidebar Toggle + Mobile Logo -->
+      <div class="flex min-w-0 items-center gap-2 sm:gap-3">
         <button
-          class="flex items-center justify-center w-10 h-10 text-gray-500 border-gray-200 rounded-lg z-99999 dark:border-gray-800 dark:text-gray-400 lg:h-11 lg:w-11 lg:border"
-          :class="[
-            isMobileOpen
-              ? 'lg:bg-transparent dark:lg:bg-transparent bg-gray-100 dark:bg-gray-800'
-              : '',
-          ]"
+          type="button"
+          aria-label="Toggle sidebar"
+          class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gray-200 text-gray-500 transition-colors hover:bg-gray-100 dark:border-gray-800 dark:text-gray-400 dark:hover:bg-gray-800 lg:h-11 lg:w-11"
+          :class="{
+            'bg-gray-100 dark:bg-gray-800 lg:bg-transparent dark:lg:bg-transparent': isMobileOpen,
+          }"
           @click="handleToggle"
         >
-          <CloseIcon v-if="isMobileOpen" class="text-current" />
-          <MenuIcon v-else class="text-current" />
+          <CloseIcon v-if="isMobileOpen" class="h-5 w-5 text-current" />
+          <MenuIcon v-else class="h-5 w-5 text-current" />
         </button>
+
         <HeaderLogo />
-        <button
-          class="flex items-center justify-center w-10 h-10 text-gray-700 rounded-lg z-99999 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800 lg:hidden"
-          @click="toggleApplicationMenu"
-        >
-          <HorizontalDots class="text-current" />
-        </button>
       </div>
 
-      <div
-        :class="[isApplicationMenuOpen ? 'flex' : 'hidden']"
-        class="items-center justify-between w-full gap-4 px-5 py-4 shadow-theme-md lg:flex lg:justify-end lg:px-0 lg:shadow-none"
-      >
-        <div class="flex items-center gap-2 2xsm:gap-3">
-          <CommandPaletteTrigger />
-          <ThemeToggler />
-          <NotificationMenu />
-        </div>
+      <!-- Right: Single-Row Actions -->
+      <div class="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+        <CommandPaletteTrigger />
+        <ThemeToggler />
+        <NotificationMenu />
         <UserMenu />
       </div>
     </div>
@@ -43,11 +33,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
 import { useSidebar } from '@/composables/useSidebar'
-import { CloseIcon } from '@/icons'
-import { MenuIcon } from '@/icons'
-import { HorizontalDots } from '@/icons'
+import { CloseIcon, MenuIcon } from '@/icons'
 import CommandPaletteTrigger from '../shared/CommandPaletteTrigger.vue'
 import ThemeToggler from '../shared/ThemeToggler.vue'
 import HeaderLogo from './header/HeaderLogo.vue'
@@ -62,11 +49,5 @@ const handleToggle = () => {
   } else {
     toggleMobileSidebar()
   }
-}
-
-const isApplicationMenuOpen = ref(false)
-
-const toggleApplicationMenu = () => {
-  isApplicationMenuOpen.value = !isApplicationMenuOpen.value
 }
 </script>

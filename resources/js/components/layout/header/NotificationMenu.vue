@@ -1,20 +1,24 @@
 <template>
   <div ref="dropdownRef" class="relative">
-    <button class="header-icon-button" @click="toggleDropdown">
+    <button
+      class="header-icon-button !h-9 !w-9 lg:!h-11 lg:!w-11"
+      aria-label="Notificaciones"
+      @click="toggleDropdown"
+    >
       <span
         :class="{ hidden: !notifying, flex: notifying }"
-        class="absolute right-0 top-0.5 z-1 h-2 w-2 rounded-full bg-orange-400"
+        class="absolute right-0.5 top-0.5 z-1 h-2 w-2 rounded-full bg-orange-400"
       >
         <span
-          class="absolute inline-flex w-full h-full bg-orange-400 rounded-full opacity-75 -z-1 animate-ping"
+          class="absolute inline-flex h-full w-full animate-ping rounded-full bg-orange-400 opacity-75 -z-1"
         />
       </span>
-      <BellIcon class="text-current" />
+      <BellIcon class="h-4 w-4 text-current lg:h-5 lg:w-5" />
     </button>
 
     <div
       v-if="dropdownOpen"
-      class="absolute -right-[240px] mt-[17px] flex h-[480px] w-[350px] flex-col rounded-2xl border border-gray-200 bg-white p-3 shadow-theme-lg dark:border-gray-800 dark:bg-gray-dark sm:w-[361px] lg:right-0"
+      class="fixed inset-x-3 top-[72px] z-50 flex max-h-[calc(100vh-88px)] flex-col rounded-2xl border border-gray-200 bg-white p-3 shadow-theme-lg dark:border-gray-800 dark:bg-gray-dark sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-3 sm:h-[480px] sm:w-[360px]"
     >
       <div
         class="flex items-center justify-between pb-3 mb-3 border-b border-gray-100 dark:border-gray-800"

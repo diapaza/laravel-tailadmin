@@ -2,21 +2,25 @@
   <div ref="dropdownRef" class="relative">
     <button
       class="flex items-center text-gray-700 dark:text-gray-400"
+      aria-label="Menú de usuario"
       @click.prevent="toggleDropdown"
     >
-      <span class="mr-3 overflow-hidden rounded-full h-11 w-11">
-        <img src="/images/user/owner.jpg" alt="User" />
+      <span class="h-9 w-9 overflow-hidden rounded-full sm:mr-2.5 sm:h-10 sm:w-10">
+        <img src="/images/user/owner.jpg" alt="User" class="h-full w-full object-cover" />
       </span>
 
-      <span class="block mr-1 font-medium text-theme-sm">Musharof </span>
+      <span class="mr-1 hidden font-medium text-theme-sm sm:block">Musharof</span>
 
-      <ChevronDownIcon :class="{ 'rotate-180': dropdownOpen }" />
+      <ChevronDownIcon
+        class="hidden h-4 w-4 transition-transform sm:block"
+        :class="{ 'rotate-180': dropdownOpen }"
+      />
     </button>
 
     <!-- Dropdown Start -->
     <div
       v-if="dropdownOpen"
-      class="absolute right-0 mt-[17px] flex w-[260px] flex-col rounded-2xl border border-gray-200 bg-white p-3 shadow-theme-lg dark:border-gray-800 dark:bg-gray-dark"
+      class="absolute right-0 top-full mt-3 flex w-[250px] flex-col rounded-2xl border border-gray-200 bg-white p-3 shadow-theme-lg dark:border-gray-800 dark:bg-gray-dark sm:w-[260px]"
     >
       <div>
         <span class="block font-medium text-gray-700 text-theme-sm dark:text-gray-400">
@@ -32,6 +36,7 @@
           <router-link
             :to="item.href"
             class="flex items-center gap-3 px-3 py-2 font-medium text-gray-700 rounded-lg group text-theme-sm hover:bg-gray-100 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-gray-300"
+            @click="closeDropdown"
           >
             <!-- SVG icon would go here -->
             <component
