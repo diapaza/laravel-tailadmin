@@ -9,19 +9,22 @@
         <router-link
           v-if="item.to && idx < items.length - 1"
           :to="item.to"
-          class="text-gray-500 transition-colors hover:text-brand-500 dark:text-gray-400 dark:hover:text-brand-400"
+          class="inline-flex items-center gap-1.5 text-gray-500 transition-colors hover:text-brand-500 dark:text-gray-400 dark:hover:text-brand-400"
         >
-          {{ item.label }}
+          <component :is="item.icon" v-if="item.icon" class="h-3.5 w-3.5 shrink-0" />
+          <span>{{ item.label }}</span>
         </router-link>
         <span
           v-else
-          :class="
+          :class="[
+            'inline-flex items-center gap-1.5',
             idx === items.length - 1
               ? 'font-medium text-gray-800 dark:text-white/90'
-              : 'text-gray-500 dark:text-gray-400'
-          "
+              : 'text-gray-500 dark:text-gray-400',
+          ]"
         >
-          {{ item.label }}
+          <component :is="item.icon" v-if="item.icon" class="h-3.5 w-3.5 shrink-0" />
+          <span>{{ item.label }}</span>
         </span>
 
         <span
@@ -37,9 +40,12 @@
 </template>
 
 <script setup lang="ts">
+import type { Component } from 'vue'
+
 export interface BreadcrumbItem {
   label: string
   to?: string
+  icon?: Component
 }
 
 withDefaults(
