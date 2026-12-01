@@ -1,10 +1,6 @@
 <template>
   <div ref="dropdownRef" class="relative">
-    <button
-      class="header-icon-button !h-9 !w-9 lg:!h-11 lg:!w-11"
-      aria-label="Notificaciones"
-      @click="toggleDropdown"
-    >
+    <button class="header-icon-button" aria-label="Notificaciones" @click="toggleDropdown">
       <span
         :class="{ hidden: !notifying, flex: notifying }"
         class="absolute right-0.5 top-0.5 z-1 h-2 w-2 rounded-full bg-orange-400"
